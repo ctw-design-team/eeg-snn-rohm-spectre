@@ -1,0 +1,1122 @@
+
+-- Running command `read_verilog ctw_snn_ctrl_144.v; hierarchy -check -top ctw_snn_ctrl_144; synth -top ctw_snn_ctrl_144 -noabc; check -assert; stat' --
+
+1. Executing Verilog-2005 frontend: ctw_snn_ctrl_144.v
+Parsing Verilog input from `ctw_snn_ctrl_144.v' to AST representation.
+Generating RTLIL representation for module `\ctw_snn_ctrl_144'.
+Warning: Replacing memory \cnt with list of registers. See ctw_snn_ctrl_144.v:249
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \ctw_snn_ctrl_144
+
+2.2. Analyzing design hierarchy..
+Top module:  \ctw_snn_ctrl_144
+Removed 0 unused modules.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \ctw_snn_ctrl_144
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \ctw_snn_ctrl_144
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $proc$ctw_snn_ctrl_144.v:244$139 in module ctw_snn_ctrl_144.
+Marked 20 switch rules as full_case in process $proc$ctw_snn_ctrl_144.v:233$98 in module ctw_snn_ctrl_144.
+Marked 1 switch rules as full_case in process $proc$ctw_snn_ctrl_144.v:212$96 in module ctw_snn_ctrl_144.
+Marked 3 switch rules as full_case in process $proc$ctw_snn_ctrl_144.v:172$63 in module ctw_snn_ctrl_144.
+Marked 5 switch rules as full_case in process $proc$ctw_snn_ctrl_144.v:111$15 in module ctw_snn_ctrl_144.
+Marked 1 switch rules as full_case in process $proc$ctw_snn_ctrl_144.v:83$13 in module ctw_snn_ctrl_144.
+Marked 1 switch rules as full_case in process $proc$ctw_snn_ctrl_144.v:72$5 in module ctw_snn_ctrl_144.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 9 redundant assignments.
+Promoted 5 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+Found async reset \rst_n in `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:212$96'.
+Found async reset \rst_n in `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+Found async reset \rst_n in `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+Found async reset \rst_n in `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:83$13'.
+Found async reset \RST_N in `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:72$5'.
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~78 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+     1/27: $4\i[31:0]
+     2/27: $3\i[31:0]
+     3/27: $2\i[31:0]
+     4/27: $1\i[31:0]
+     5/27: $0\cnt[9][7:0]
+     6/27: $0\cnt[8][7:0]
+     7/27: $0\cnt[7][7:0]
+     8/27: $0\cnt[6][7:0]
+     9/27: $0\cnt[5][7:0]
+    10/27: $0\cnt[4][7:0]
+    11/27: $0\cnt[3][7:0]
+    12/27: $0\cnt[2][7:0]
+    13/27: $0\cnt[1][7:0]
+    14/27: $0\cnt[0][7:0]
+    15/27: $0\finalize_pending[0:0]
+    16/27: $0\bursts_left[4:0]
+    17/27: $0\window_left[16:0]
+    18/27: $0\slot_left[7:0]
+    19/27: $0\pulse_left[7:0]
+    20/27: $0\group_position[15:0]
+    21/27: $0\group_active[15:0]
+    22/27: $0\frame_busy[0:0]
+    23/27: $0\OVERFLOW[0:0]
+    24/27: $0\TIE[0:0]
+    25/27: $0\VALID[0:0]
+    26/27: $0\WIN[3:0]
+    27/27: $0\DONE[0:0]
+Creating decoders for process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:233$98'.
+     1/40: $20\max_tie[0:0]
+     2/40: $19\max_tie[0:0]
+     3/40: $10\max_win[3:0]
+     4/40: $10\max_cnt[7:0]
+     5/40: $18\max_tie[0:0]
+     6/40: $17\max_tie[0:0]
+     7/40: $9\max_win[3:0]
+     8/40: $9\max_cnt[7:0]
+     9/40: $16\max_tie[0:0]
+    10/40: $15\max_tie[0:0]
+    11/40: $8\max_win[3:0]
+    12/40: $8\max_cnt[7:0]
+    13/40: $14\max_tie[0:0]
+    14/40: $13\max_tie[0:0]
+    15/40: $7\max_win[3:0]
+    16/40: $7\max_cnt[7:0]
+    17/40: $12\max_tie[0:0]
+    18/40: $11\max_tie[0:0]
+    19/40: $6\max_win[3:0]
+    20/40: $6\max_cnt[7:0]
+    21/40: $10\max_tie[0:0]
+    22/40: $9\max_tie[0:0]
+    23/40: $5\max_win[3:0]
+    24/40: $5\max_cnt[7:0]
+    25/40: $8\max_tie[0:0]
+    26/40: $7\max_tie[0:0]
+    27/40: $4\max_win[3:0]
+    28/40: $4\max_cnt[7:0]
+    29/40: $6\max_tie[0:0]
+    30/40: $5\max_tie[0:0]
+    31/40: $3\max_win[3:0]
+    32/40: $3\max_cnt[7:0]
+    33/40: $4\max_tie[0:0]
+    34/40: $3\max_tie[0:0]
+    35/40: $2\max_win[3:0]
+    36/40: $2\max_cnt[7:0]
+    37/40: $2\max_tie[0:0]
+    38/40: $1\max_tie[0:0]
+    39/40: $1\max_win[3:0]
+    40/40: $1\max_cnt[7:0]
+Creating decoders for process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:212$96'.
+     1/3: $0\post_d[9:0]
+     2/3: $0\post_sync[9:0]
+     3/3: $0\post_meta[9:0]
+Creating decoders for process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+     1/11: $0\preset_left[6:0]
+     2/11: $0\mask_in[143:0]
+     3/11: $0\N_BURSTS[4:0]
+     4/11: $0\WIN_CYCLES[15:0]
+     5/11: $0\STAGGER_CYC[7:0]
+     6/11: $0\PULSE_W[7:0]
+     7/11: $0\W_INIT[2:0]
+     8/11: $0\W_RST[2:0]
+     9/11: $0\PRESET_GRP[1:0]
+    10/11: $0\LEARN_EN[0:0]
+    11/11: $0\TEACHER_MASK[9:0]
+Creating decoders for process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+     1/8: $0\tx_active[0:0]
+     2/8: $0\tx_shift[87:0]
+     3/8: $0\payload[143:0]
+     4/8: $0\byte_count[5:0]
+     5/8: $0\bit_count[2:0]
+     6/8: $0\opcode[7:0]
+     7/8: $0\rx_byte[7:0]
+     8/8: $0\SDO[0:0]
+Creating decoders for process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:83$13'.
+     1/5: $0\cs_d[0:0]
+     2/5: $0\sclk_d[0:0]
+     3/5: $0\cs_sync[1:0]
+     4/5: $0\sdi_sync[1:0]
+     5/5: $0\sclk_sync[1:0]
+Creating decoders for process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:72$5'.
+     1/1: $0\reset_pipe[1:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ctw_snn_ctrl_144.\max_cnt' from process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:233$98'.
+No latch inferred for signal `\ctw_snn_ctrl_144.\max_win' from process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:233$98'.
+No latch inferred for signal `\ctw_snn_ctrl_144.\max_tie' from process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:233$98'.
+No latch inferred for signal `\ctw_snn_ctrl_144.\k' from process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:233$98'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ctw_snn_ctrl_144.\DONE' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1045' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\WIN' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1046' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\VALID' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1047' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\TIE' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1048' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\OVERFLOW' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1049' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\frame_busy' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1050' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\group_active' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1051' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\group_position' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1052' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\pulse_left' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1053' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\slot_left' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1054' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\window_left' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1055' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\bursts_left' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1056' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\finalize_pending' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1057' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\i' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1058' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cnt[0]' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1059' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cnt[1]' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1060' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cnt[2]' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1061' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cnt[3]' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1062' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cnt[4]' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1063' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cnt[5]' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1064' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cnt[6]' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1065' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cnt[7]' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1066' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cnt[8]' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1067' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cnt[9]' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+  created $adff cell `$procdff$1068' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\post_meta' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:212$96'.
+  created $adff cell `$procdff$1069' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\post_sync' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:212$96'.
+  created $adff cell `$procdff$1070' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\post_d' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:212$96'.
+  created $adff cell `$procdff$1071' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\TEACHER_MASK' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1072' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\LEARN_EN' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1073' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\PRESET_GRP' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1074' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\W_RST' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1075' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\W_INIT' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1076' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\PULSE_W' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1077' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\STAGGER_CYC' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1078' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\WIN_CYCLES' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1079' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\N_BURSTS' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1080' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\mask_in' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1081' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\preset_left' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+  created $adff cell `$procdff$1082' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\SDO' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+  created $adff cell `$procdff$1083' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\rx_byte' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+  created $adff cell `$procdff$1084' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\opcode' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+  created $adff cell `$procdff$1085' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\bit_count' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+  created $adff cell `$procdff$1086' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\byte_count' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+  created $adff cell `$procdff$1087' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\payload' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+  created $adff cell `$procdff$1088' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\tx_shift' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+  created $adff cell `$procdff$1089' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\tx_active' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+  created $adff cell `$procdff$1090' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\sclk_sync' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:83$13'.
+  created $adff cell `$procdff$1091' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\sdi_sync' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:83$13'.
+  created $adff cell `$procdff$1092' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cs_sync' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:83$13'.
+  created $adff cell `$procdff$1093' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\sclk_d' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:83$13'.
+  created $adff cell `$procdff$1094' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\cs_d' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:83$13'.
+  created $adff cell `$procdff$1095' with positive edge clock and negative level reset.
+Creating register for signal `\ctw_snn_ctrl_144.\reset_pipe' using process `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:72$5'.
+  created $adff cell `$procdff$1096' with positive edge clock and negative level reset.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 40 empty switches in `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+Removing empty process `ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:244$139'.
+Found and cleaned up 20 empty switches in `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:233$98'.
+Removing empty process `ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:233$98'.
+Removing empty process `ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:212$96'.
+Found and cleaned up 8 empty switches in `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+Removing empty process `ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:172$63'.
+Found and cleaned up 10 empty switches in `\ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+Removing empty process `ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:111$15'.
+Removing empty process `ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:83$13'.
+Removing empty process `ctw_snn_ctrl_144.$proc$ctw_snn_ctrl_144.v:72$5'.
+Cleaned up 78 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+<suppressed ~37 debug messages>
+
+3.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+Removed 15 unused cells and 553 unused wires.
+<suppressed ~17 debug messages>
+
+3.5. Executing CHECK pass (checking for obvious problems).
+Checking module ctw_snn_ctrl_144...
+Found and reported 0 problems.
+
+3.6. Executing OPT pass (performing simple optimizations).
+
+3.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+3.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ctw_snn_ctrl_144..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$479: \finalize_pending -> 1'0
+      Replacing known input bits on port A of cell $procmux$558: \group_position -> { 1'1 \group_position [14:0] }
+      Replacing known input bits on port A of cell $procmux$604: \frame_busy -> 1'0
+      Replacing known input bits on port A of cell $procmux$602: \frame_busy -> 1'1
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$698.
+    dead port 1/2 on $mux $procmux$713.
+    dead port 1/2 on $mux $procmux$728.
+    dead port 1/2 on $mux $procmux$743.
+    dead port 1/2 on $mux $procmux$758.
+    dead port 1/2 on $mux $procmux$773.
+    dead port 1/2 on $mux $procmux$788.
+    dead port 1/2 on $mux $procmux$803.
+    dead port 1/2 on $mux $procmux$818.
+    dead port 1/2 on $mux $procmux$833.
+Removed 10 multiplexer ports.
+<suppressed ~82 debug messages>
+
+3.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ctw_snn_ctrl_144.
+  Optimizing cells in module \ctw_snn_ctrl_144.
+Performed a total of 1 changes.
+
+3.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+Removed 0 unused cells and 22 unused wires.
+<suppressed ~1 debug messages>
+
+3.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ctw_snn_ctrl_144..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~82 debug messages>
+
+3.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ctw_snn_ctrl_144.
+Performed a total of 0 changes.
+
+3.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+
+3.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.6.16. Finished OPT passes. (There is nothing left to do.)
+
+3.7. Executing FSM pass (extract and optimize FSM).
+
+3.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking ctw_snn_ctrl_144.WIN as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+3.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+
+3.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ctw_snn_ctrl_144..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~82 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ctw_snn_ctrl_144.
+Performed a total of 0 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1090 ($adff) from module ctw_snn_ctrl_144 (D = $0\tx_active[0:0], Q = \tx_active).
+Adding EN signal on $procdff$1089 ($adff) from module ctw_snn_ctrl_144 (D = $procmux$991_Y, Q = \tx_shift).
+Adding EN signal on $procdff$1088 ($adff) from module ctw_snn_ctrl_144 (D = { \payload [135:0] \rx_byte [6:0] \sdi_sync [1] }, Q = \payload).
+Adding EN signal on $procdff$1087 ($adff) from module ctw_snn_ctrl_144 (D = $0\byte_count[5:0], Q = \byte_count).
+Adding EN signal on $procdff$1086 ($adff) from module ctw_snn_ctrl_144 (D = $0\bit_count[2:0], Q = \bit_count).
+Adding EN signal on $procdff$1085 ($adff) from module ctw_snn_ctrl_144 (D = $0\opcode[7:0], Q = \opcode).
+Adding EN signal on $procdff$1084 ($adff) from module ctw_snn_ctrl_144 (D = $0\rx_byte[7:0], Q = \rx_byte).
+Adding EN signal on $procdff$1083 ($adff) from module ctw_snn_ctrl_144 (D = $0\SDO[0:0], Q = \SDO).
+Adding EN signal on $procdff$1081 ($adff) from module ctw_snn_ctrl_144 (D = \payload, Q = \mask_in).
+Adding EN signal on $procdff$1080 ($adff) from module ctw_snn_ctrl_144 (D = \payload [4:0], Q = \N_BURSTS).
+Adding EN signal on $procdff$1079 ($adff) from module ctw_snn_ctrl_144 (D = \payload [15:0], Q = \WIN_CYCLES).
+Adding EN signal on $procdff$1078 ($adff) from module ctw_snn_ctrl_144 (D = $ternary$ctw_snn_ctrl_144.v:193$89_Y, Q = \STAGGER_CYC).
+Adding EN signal on $procdff$1077 ($adff) from module ctw_snn_ctrl_144 (D = $ternary$ctw_snn_ctrl_144.v:192$87_Y, Q = \PULSE_W).
+Adding EN signal on $procdff$1074 ($adff) from module ctw_snn_ctrl_144 (D = \payload [34:33], Q = \PRESET_GRP).
+Adding EN signal on $procdff$1073 ($adff) from module ctw_snn_ctrl_144 (D = \payload [32], Q = \LEARN_EN).
+Adding EN signal on $procdff$1072 ($adff) from module ctw_snn_ctrl_144 (D = \payload [49:40], Q = \TEACHER_MASK).
+Adding EN signal on $procdff$1068 ($adff) from module ctw_snn_ctrl_144 (D = $0\cnt[9][7:0], Q = \cnt[9]).
+Adding EN signal on $procdff$1067 ($adff) from module ctw_snn_ctrl_144 (D = $0\cnt[8][7:0], Q = \cnt[8]).
+Adding EN signal on $procdff$1066 ($adff) from module ctw_snn_ctrl_144 (D = $0\cnt[7][7:0], Q = \cnt[7]).
+Adding EN signal on $procdff$1065 ($adff) from module ctw_snn_ctrl_144 (D = $0\cnt[6][7:0], Q = \cnt[6]).
+Adding EN signal on $procdff$1064 ($adff) from module ctw_snn_ctrl_144 (D = $0\cnt[5][7:0], Q = \cnt[5]).
+Adding EN signal on $procdff$1063 ($adff) from module ctw_snn_ctrl_144 (D = $0\cnt[4][7:0], Q = \cnt[4]).
+Adding EN signal on $procdff$1062 ($adff) from module ctw_snn_ctrl_144 (D = $0\cnt[3][7:0], Q = \cnt[3]).
+Adding EN signal on $procdff$1061 ($adff) from module ctw_snn_ctrl_144 (D = $0\cnt[2][7:0], Q = \cnt[2]).
+Adding EN signal on $procdff$1060 ($adff) from module ctw_snn_ctrl_144 (D = $0\cnt[1][7:0], Q = \cnt[1]).
+Adding EN signal on $procdff$1059 ($adff) from module ctw_snn_ctrl_144 (D = $0\cnt[0][7:0], Q = \cnt[0]).
+Adding EN signal on $procdff$1057 ($adff) from module ctw_snn_ctrl_144 (D = $0\finalize_pending[0:0], Q = \finalize_pending).
+Adding EN signal on $procdff$1056 ($adff) from module ctw_snn_ctrl_144 (D = $0\bursts_left[4:0], Q = \bursts_left).
+Adding EN signal on $procdff$1055 ($adff) from module ctw_snn_ctrl_144 (D = $0\window_left[16:0], Q = \window_left).
+Adding EN signal on $procdff$1054 ($adff) from module ctw_snn_ctrl_144 (D = $0\slot_left[7:0], Q = \slot_left).
+Adding EN signal on $procdff$1053 ($adff) from module ctw_snn_ctrl_144 (D = $0\pulse_left[7:0], Q = \pulse_left).
+Adding EN signal on $procdff$1052 ($adff) from module ctw_snn_ctrl_144 (D = $0\group_position[15:0] [14:0], Q = \group_position [14:0]).
+Adding EN signal on $procdff$1052 ($adff) from module ctw_snn_ctrl_144 (D = $0\group_position[15:0] [15], Q = \group_position [15]).
+Adding EN signal on $procdff$1051 ($adff) from module ctw_snn_ctrl_144 (D = $0\group_active[15:0], Q = \group_active).
+Adding EN signal on $procdff$1049 ($adff) from module ctw_snn_ctrl_144 (D = $0\OVERFLOW[0:0], Q = \OVERFLOW).
+Adding EN signal on $procdff$1048 ($adff) from module ctw_snn_ctrl_144 (D = $0\TIE[0:0], Q = \TIE).
+Adding EN signal on $procdff$1047 ($adff) from module ctw_snn_ctrl_144 (D = $0\VALID[0:0], Q = \VALID).
+Adding EN signal on $procdff$1046 ($adff) from module ctw_snn_ctrl_144 (D = $0\WIN[3:0], Q = \WIN).
+Adding EN signal on $procdff$1045 ($adff) from module ctw_snn_ctrl_144 (D = $0\DONE[0:0], Q = \DONE).
+
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+Removed 35 unused cells and 35 unused wires.
+<suppressed ~36 debug messages>
+
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+<suppressed ~29 debug messages>
+
+3.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ctw_snn_ctrl_144..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~75 debug messages>
+
+3.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ctw_snn_ctrl_144.
+Performed a total of 0 changes.
+
+3.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+<suppressed ~225 debug messages>
+Removed a total of 75 cells.
+
+3.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+Removed 0 unused cells and 75 unused wires.
+<suppressed ~1 debug messages>
+
+3.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ctw_snn_ctrl_144..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~75 debug messages>
+
+3.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ctw_snn_ctrl_144.
+Performed a total of 0 changes.
+
+3.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+
+3.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.8.23. Finished OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 5 bits (of 8) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:126$20 ($eq).
+Removed top 7 bits (of 8) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:134$23 ($eq).
+Removed top 6 bits (of 8) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:134$24 ($eq).
+Removed top 5 bits (of 8) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:134$26 ($eq).
+Removed top 9 bits (of 17) from port B of cell ctw_snn_ctrl_144.$sub$ctw_snn_ctrl_144.v:162$48 ($sub).
+Removed top 9 bits (of 17) from port B of cell ctw_snn_ctrl_144.$add$ctw_snn_ctrl_144.v:162$49 ($add).
+Removed top 15 bits (of 17) from port B of cell ctw_snn_ctrl_144.$add$ctw_snn_ctrl_144.v:162$50 ($add).
+Removed top 1 bits (of 17) from port A of cell ctw_snn_ctrl_144.$ge$ctw_snn_ctrl_144.v:164$51 ($ge).
+Removed top 1 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1105 ($ne).
+Removed top 6 bits (of 8) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:170$59 ($eq).
+Removed top 5 bits (of 6) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:170$61 ($eq).
+Removed top 6 bits (of 7) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:180$67 ($eq).
+Removed top 1 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1103 ($ne).
+Removed top 1 bits (of 6) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:183$73 ($eq).
+Removed top 1 bits (of 3) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1101 ($ne).
+Removed top 4 bits (of 6) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:185$76 ($eq).
+Removed top 2 bits (of 6) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:188$83 ($eq).
+Removed top 2 bits (of 3) from port A of cell ctw_snn_ctrl_144.$shl$ctw_snn_ctrl_144.v:196$91 ($shl).
+Removed top 7 bits (of 8) from port B of cell ctw_snn_ctrl_144.$gt$ctw_snn_ctrl_144.v:236$99 ($gt).
+Removed top 7 bits (of 8) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:271$174 ($eq).
+Removed top 7 bits (of 8) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:275$177 ($eq).
+Removed top 31 bits (of 32) from port B of cell ctw_snn_ctrl_144.$gt$ctw_snn_ctrl_144.v:281$181 ($gt).
+Removed top 16 bits (of 17) from port B of cell ctw_snn_ctrl_144.$eq$ctw_snn_ctrl_144.v:290$183 ($eq).
+Removed top 2 bits (of 3) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1382 ($ne).
+Removed top 1 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1316 ($ne).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1314 ($ne).
+Removed top 1 bits (of 7) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1312 ($ne).
+Removed top 2 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1298 ($ne).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1296 ($ne).
+Removed top 2 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1287 ($ne).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1285 ($ne).
+Removed top 2 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1276 ($ne).
+Removed top 3 bits (of 4) from mux cell ctw_snn_ctrl_144.$procmux$824 ($mux).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1274 ($ne).
+Removed top 1 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1122 ($ne).
+Removed top 2 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1265 ($ne).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1263 ($ne).
+Removed top 2 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1254 ($ne).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1252 ($ne).
+Removed top 2 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1243 ($ne).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1241 ($ne).
+Removed top 2 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1232 ($ne).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1230 ($ne).
+Removed top 2 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1221 ($ne).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1219 ($ne).
+Removed top 2 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1210 ($ne).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1208 ($ne).
+Removed top 2 bits (of 5) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1199 ($ne).
+Removed top 3 bits (of 4) from port B of cell ctw_snn_ctrl_144.$auto$opt_dff.cc:195:make_patterns_logic$1197 ($ne).
+Removed top 1 bits (of 8) from FF cell ctw_snn_ctrl_144.$auto$ff.cc:266:slice$1137 ($adffe).
+Removed top 1 bits (of 8) from mux cell ctw_snn_ctrl_144.$procmux$1035 ($mux).
+Removed top 1 bits (of 8) from mux cell ctw_snn_ctrl_144.$procmux$1032 ($mux).
+Removed top 1 bits (of 8) from wire ctw_snn_ctrl_144.$0\rx_byte[7:0].
+Removed top 3 bits (of 4) from wire ctw_snn_ctrl_144.$2\max_win[3:0].
+Removed top 1 bits (of 8) from wire ctw_snn_ctrl_144.$procmux$1032_Y.
+Removed top 1 bits (of 8) from wire ctw_snn_ctrl_144.rx_byte.
+
+3.10. Executing PEEPOPT pass (run peephole optimizers).
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module ctw_snn_ctrl_144:
+  creating $macc model for $add$ctw_snn_ctrl_144.v:122$17 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:137$29 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:162$49 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:162$50 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:265$143 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:265$146 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:265$149 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:265$152 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:265$155 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:265$158 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:265$161 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:265$164 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:265$167 ($add).
+  creating $macc model for $add$ctw_snn_ctrl_144.v:265$170 ($add).
+  creating $macc model for $mul$ctw_snn_ctrl_144.v:161$47 ($mul).
+  creating $macc model for $sub$ctw_snn_ctrl_144.v:162$48 ($sub).
+  creating $macc model for $sub$ctw_snn_ctrl_144.v:179$66 ($sub).
+  creating $macc model for $sub$ctw_snn_ctrl_144.v:196$90 ($sub).
+  creating $macc model for $sub$ctw_snn_ctrl_144.v:270$173 ($sub).
+  creating $macc model for $sub$ctw_snn_ctrl_144.v:274$176 ($sub).
+  creating $macc model for $sub$ctw_snn_ctrl_144.v:282$182 ($sub).
+  creating $macc model for $sub$ctw_snn_ctrl_144.v:293$184 ($sub).
+  merging $macc model for $add$ctw_snn_ctrl_144.v:162$49 into $add$ctw_snn_ctrl_144.v:162$50.
+  merging $macc model for $sub$ctw_snn_ctrl_144.v:162$48 into $add$ctw_snn_ctrl_144.v:162$50.
+  creating $alu model for $macc $sub$ctw_snn_ctrl_144.v:274$176.
+  creating $alu model for $macc $sub$ctw_snn_ctrl_144.v:270$173.
+  creating $alu model for $macc $sub$ctw_snn_ctrl_144.v:196$90.
+  creating $alu model for $macc $sub$ctw_snn_ctrl_144.v:179$66.
+  creating $alu model for $macc $sub$ctw_snn_ctrl_144.v:293$184.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:265$170.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:265$167.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:265$164.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:265$161.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:265$158.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:265$155.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:265$152.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:265$149.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:265$146.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:265$143.
+  creating $alu model for $macc $sub$ctw_snn_ctrl_144.v:282$182.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:137$29.
+  creating $alu model for $macc $add$ctw_snn_ctrl_144.v:122$17.
+  creating $macc cell for $add$ctw_snn_ctrl_144.v:162$50: $auto$alumacc.cc:365:replace_macc$1410
+  creating $macc cell for $mul$ctw_snn_ctrl_144.v:161$47: $auto$alumacc.cc:365:replace_macc$1411
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:164$51 ($ge): new $alu
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:266$144 ($ge): new $alu
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:266$147 ($ge): new $alu
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:266$150 ($ge): new $alu
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:266$153 ($ge): new $alu
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:266$156 ($ge): new $alu
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:266$159 ($ge): new $alu
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:266$162 ($ge): new $alu
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:266$165 ($ge): new $alu
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:266$168 ($ge): new $alu
+  creating $alu model for $ge$ctw_snn_ctrl_144.v:266$171 ($ge): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:159$45 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:236$103 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:236$107 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:236$111 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:236$115 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:236$119 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:236$123 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:236$127 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:236$131 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:236$135 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:236$99 ($gt): new $alu
+  creating $alu model for $gt$ctw_snn_ctrl_144.v:281$181 ($gt): new $alu
+  creating $alu model for $eq$ctw_snn_ctrl_144.v:238$104 ($eq): merged with $gt$ctw_snn_ctrl_144.v:236$103.
+  creating $alu model for $eq$ctw_snn_ctrl_144.v:238$108 ($eq): merged with $gt$ctw_snn_ctrl_144.v:236$107.
+  creating $alu model for $eq$ctw_snn_ctrl_144.v:238$112 ($eq): merged with $gt$ctw_snn_ctrl_144.v:236$111.
+  creating $alu model for $eq$ctw_snn_ctrl_144.v:238$116 ($eq): merged with $gt$ctw_snn_ctrl_144.v:236$115.
+  creating $alu model for $eq$ctw_snn_ctrl_144.v:238$120 ($eq): merged with $gt$ctw_snn_ctrl_144.v:236$119.
+  creating $alu model for $eq$ctw_snn_ctrl_144.v:238$124 ($eq): merged with $gt$ctw_snn_ctrl_144.v:236$123.
+  creating $alu model for $eq$ctw_snn_ctrl_144.v:238$128 ($eq): merged with $gt$ctw_snn_ctrl_144.v:236$127.
+  creating $alu model for $eq$ctw_snn_ctrl_144.v:238$132 ($eq): merged with $gt$ctw_snn_ctrl_144.v:236$131.
+  creating $alu model for $eq$ctw_snn_ctrl_144.v:238$136 ($eq): merged with $gt$ctw_snn_ctrl_144.v:236$135.
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:281$181: $auto$alumacc.cc:485:replace_alu$1435
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:236$99: $auto$alumacc.cc:485:replace_alu$1440
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:236$135, $eq$ctw_snn_ctrl_144.v:238$136: $auto$alumacc.cc:485:replace_alu$1445
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:236$131, $eq$ctw_snn_ctrl_144.v:238$132: $auto$alumacc.cc:485:replace_alu$1452
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:236$127, $eq$ctw_snn_ctrl_144.v:238$128: $auto$alumacc.cc:485:replace_alu$1459
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:236$123, $eq$ctw_snn_ctrl_144.v:238$124: $auto$alumacc.cc:485:replace_alu$1466
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:236$119, $eq$ctw_snn_ctrl_144.v:238$120: $auto$alumacc.cc:485:replace_alu$1473
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:236$115, $eq$ctw_snn_ctrl_144.v:238$116: $auto$alumacc.cc:485:replace_alu$1480
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:236$111, $eq$ctw_snn_ctrl_144.v:238$112: $auto$alumacc.cc:485:replace_alu$1487
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:236$107, $eq$ctw_snn_ctrl_144.v:238$108: $auto$alumacc.cc:485:replace_alu$1494
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:236$103, $eq$ctw_snn_ctrl_144.v:238$104: $auto$alumacc.cc:485:replace_alu$1501
+  creating $alu cell for $gt$ctw_snn_ctrl_144.v:159$45: $auto$alumacc.cc:485:replace_alu$1508
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:266$171: $auto$alumacc.cc:485:replace_alu$1519
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:266$168: $auto$alumacc.cc:485:replace_alu$1532
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:266$165: $auto$alumacc.cc:485:replace_alu$1545
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:266$162: $auto$alumacc.cc:485:replace_alu$1558
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:266$159: $auto$alumacc.cc:485:replace_alu$1571
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:266$156: $auto$alumacc.cc:485:replace_alu$1584
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:266$153: $auto$alumacc.cc:485:replace_alu$1597
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:266$150: $auto$alumacc.cc:485:replace_alu$1610
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:266$147: $auto$alumacc.cc:485:replace_alu$1623
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:266$144: $auto$alumacc.cc:485:replace_alu$1636
+  creating $alu cell for $ge$ctw_snn_ctrl_144.v:164$51: $auto$alumacc.cc:485:replace_alu$1649
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:122$17: $auto$alumacc.cc:485:replace_alu$1662
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:137$29: $auto$alumacc.cc:485:replace_alu$1665
+  creating $alu cell for $sub$ctw_snn_ctrl_144.v:282$182: $auto$alumacc.cc:485:replace_alu$1668
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:265$143: $auto$alumacc.cc:485:replace_alu$1671
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:265$146: $auto$alumacc.cc:485:replace_alu$1674
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:265$149: $auto$alumacc.cc:485:replace_alu$1677
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:265$152: $auto$alumacc.cc:485:replace_alu$1680
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:265$155: $auto$alumacc.cc:485:replace_alu$1683
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:265$158: $auto$alumacc.cc:485:replace_alu$1686
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:265$161: $auto$alumacc.cc:485:replace_alu$1689
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:265$164: $auto$alumacc.cc:485:replace_alu$1692
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:265$167: $auto$alumacc.cc:485:replace_alu$1695
+  creating $alu cell for $add$ctw_snn_ctrl_144.v:265$170: $auto$alumacc.cc:485:replace_alu$1698
+  creating $alu cell for $sub$ctw_snn_ctrl_144.v:293$184: $auto$alumacc.cc:485:replace_alu$1701
+  creating $alu cell for $sub$ctw_snn_ctrl_144.v:179$66: $auto$alumacc.cc:485:replace_alu$1704
+  creating $alu cell for $sub$ctw_snn_ctrl_144.v:196$90: $auto$alumacc.cc:485:replace_alu$1707
+  creating $alu cell for $sub$ctw_snn_ctrl_144.v:270$173: $auto$alumacc.cc:485:replace_alu$1710
+  creating $alu cell for $sub$ctw_snn_ctrl_144.v:274$176: $auto$alumacc.cc:485:replace_alu$1713
+  created 41 $alu and 2 $macc cells.
+
+3.13. Executing SHARE pass (SAT-based resource sharing).
+
+3.14. Executing OPT pass (performing simple optimizations).
+
+3.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+<suppressed ~34 debug messages>
+
+3.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ctw_snn_ctrl_144..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~75 debug messages>
+
+3.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ctw_snn_ctrl_144.
+Performed a total of 0 changes.
+
+3.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+Removed 13 unused cells and 45 unused wires.
+<suppressed ~14 debug messages>
+
+3.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ctw_snn_ctrl_144..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~75 debug messages>
+
+3.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ctw_snn_ctrl_144.
+Performed a total of 0 changes.
+
+3.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+
+3.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.14.16. Finished OPT passes. (There is nothing left to do.)
+
+3.15. Executing MEMORY pass.
+
+3.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+
+3.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+
+3.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+
+3.17. Executing OPT pass (performing simple optimizations).
+
+3.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+<suppressed ~127 debug messages>
+
+3.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+Removed 1 unused cells and 95 unused wires.
+<suppressed ~2 debug messages>
+
+3.17.5. Finished fast OPT passes.
+
+3.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.19. Executing OPT pass (performing simple optimizations).
+
+3.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+<suppressed ~2 debug messages>
+
+3.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ctw_snn_ctrl_144..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~60 debug messages>
+
+3.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ctw_snn_ctrl_144.
+    Consolidated identical input bits for $mux cell $procmux$558:
+      Old ports: A=16'0000000000000001, B=16'1xxxxxxxxxxxxxxx, Y=$procmux$558_Y
+      New ports: A=3'001, B=3'1xx, Y={ $procmux$558_Y [15] $procmux$558_Y [1:0] }
+      New connections: $procmux$558_Y [14:2] = { $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] $procmux$558_Y [1] }
+    Consolidated identical input bits for $mux cell $procmux$809:
+      Old ports: A=4'0010, B={ 3'000 $2\max_win[3:0] }, Y=$3\max_win[3:0]
+      New ports: A=2'10, B={ 1'0 $2\max_win[3:0] }, Y=$3\max_win[3:0] [1:0]
+      New connections: $3\max_win[3:0] [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $procmux$978:
+      Old ports: A=88'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B={ \VALID \TIE \OVERFLOW 1'0 \WIN \cnt[0] \cnt[1] \cnt[2] \cnt[3] \cnt[4] \cnt[5] \cnt[6] \cnt[7] \cnt[8] \cnt[9] }, Y=$procmux$978_Y
+      New ports: A=87'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B={ \VALID \TIE \OVERFLOW \WIN \cnt[0] \cnt[1] \cnt[2] \cnt[3] \cnt[4] \cnt[5] \cnt[6] \cnt[7] \cnt[8] \cnt[9] }, Y={ $procmux$978_Y [87:85] $procmux$978_Y [83:0] }
+      New connections: $procmux$978_Y [84] = 1'0
+  Optimizing cells in module \ctw_snn_ctrl_144.
+    Consolidated identical input bits for $mux cell $procmux$794:
+      Old ports: A=4'0011, B=$3\max_win[3:0], Y=$4\max_win[3:0]
+      New ports: A=2'11, B=$3\max_win[3:0] [1:0], Y=$4\max_win[3:0] [1:0]
+      New connections: $4\max_win[3:0] [3:2] = 2'00
+  Optimizing cells in module \ctw_snn_ctrl_144.
+    Consolidated identical input bits for $mux cell $procmux$779:
+      Old ports: A=4'0100, B=$4\max_win[3:0], Y=$5\max_win[3:0]
+      New ports: A=3'100, B={ 1'0 $4\max_win[3:0] [1:0] }, Y=$5\max_win[3:0] [2:0]
+      New connections: $5\max_win[3:0] [3] = 1'0
+  Optimizing cells in module \ctw_snn_ctrl_144.
+    Consolidated identical input bits for $mux cell $procmux$764:
+      Old ports: A=4'0101, B=$5\max_win[3:0], Y=$6\max_win[3:0]
+      New ports: A=3'101, B=$5\max_win[3:0] [2:0], Y=$6\max_win[3:0] [2:0]
+      New connections: $6\max_win[3:0] [3] = 1'0
+  Optimizing cells in module \ctw_snn_ctrl_144.
+    Consolidated identical input bits for $mux cell $procmux$749:
+      Old ports: A=4'0110, B=$6\max_win[3:0], Y=$7\max_win[3:0]
+      New ports: A=3'110, B=$6\max_win[3:0] [2:0], Y=$7\max_win[3:0] [2:0]
+      New connections: $7\max_win[3:0] [3] = 1'0
+  Optimizing cells in module \ctw_snn_ctrl_144.
+    Consolidated identical input bits for $mux cell $procmux$734:
+      Old ports: A=4'0111, B=$7\max_win[3:0], Y=$8\max_win[3:0]
+      New ports: A=3'111, B=$7\max_win[3:0] [2:0], Y=$8\max_win[3:0] [2:0]
+      New connections: $8\max_win[3:0] [3] = 1'0
+  Optimizing cells in module \ctw_snn_ctrl_144.
+Performed a total of 8 changes.
+
+3.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.19.6. Executing OPT_SHARE pass.
+
+3.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ctw_snn_ctrl_144..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~60 debug messages>
+
+3.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ctw_snn_ctrl_144.
+Performed a total of 0 changes.
+
+3.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+Removed a total of 0 cells.
+
+3.19.14. Executing OPT_SHARE pass.
+
+3.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+
+3.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+
+3.19.18. Finished OPT passes. (There is nothing left to do.)
+
+3.20. Executing TECHMAP pass (map to technology primitives).
+
+3.20.1. Executing Verilog-2005 frontend: /tmp/ctw3tools/ys/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/ctw3tools/ys/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+3.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc.
+  add \slot_eff * \N_BURSTS (8x5 bits, unsigned)
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_90_alu for cells of type $alu.
+Using template $paramod$constmap:172fcd64e62af134fdfec0561b7a67c814cb35e9$paramod$acab91008190b32924112bf46c28a6a0c7beedd7\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$d66a711d7e97d14a7c7a9fd9e900c39b1fc36cfa\_90_alu for cells of type $alu.
+Using template $paramod$b52bd7d9c9f7528eea96dbf9fa48ed18ac637bc8\_90_alu for cells of type $alu.
+Using template $paramod$10ed987432f06055e5279101f9ec60a49861b43c\_90_alu for cells of type $alu.
+  add { \burst_slots_product 4'0000 } (17 bits, unsigned)
+  add \width_eff (8 bits, unsigned)
+  sub \slot_eff (8 bits, unsigned)
+  add 17'00000000000000011 (17 bits, unsigned)
+Using template $paramod$6b90a16b6f3b57b9c9d958838204f952a01dc262\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod$2780480d52179e2db572a6e5133edf36e733d32e\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010001 for cells of type $fa.
+Using template $paramod$3bb72ad0665cdca279bbc49ed6a39f403f16497f\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3641 debug messages>
+
+3.21. Executing OPT pass (performing simple optimizations).
+
+3.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ctw_snn_ctrl_144.
+<suppressed ~2263 debug messages>
+
+3.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ctw_snn_ctrl_144'.
+<suppressed ~1287 debug messages>
+Removed a total of 429 cells.
+
+3.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ctw_snn_ctrl_144..
+Removed 363 unused cells and 2056 unused wires.
+<suppressed ~364 debug messages>
+
+3.21.5. Finished fast OPT passes.
+
+3.22. Executing HIERARCHY pass (managing design hierarchy).
+
+3.22.1. Analyzing design hierarchy..
+Top module:  \ctw_snn_ctrl_144
+
+3.22.2. Analyzing design hierarchy..
+Top module:  \ctw_snn_ctrl_144
+Removed 0 unused modules.
+
+3.23. Printing statistics.
+
+=== ctw_snn_ctrl_144 ===
+
+   Number of wires:               1126
+   Number of wire bits:           4783
+   Number of public wires:          82
+   Number of public wire bits:    1080
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4108
+     $_AND_                        965
+     $_DFFE_PN0N_                   88
+     $_DFFE_PN0P_                  519
+     $_DFFE_PN1P_                    4
+     $_DFF_PN0_                     51
+     $_DFF_PN1_                      3
+     $_MUX_                       1281
+     $_NOT_                        263
+     $_OR_                         611
+     $_XOR_                        323
+
+3.24. Executing CHECK pass (checking for obvious problems).
+Checking module ctw_snn_ctrl_144...
+Found and reported 0 problems.
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module ctw_snn_ctrl_144...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== ctw_snn_ctrl_144 ===
+
+   Number of wires:               1126
+   Number of wire bits:           4783
+   Number of public wires:          82
+   Number of public wire bits:    1080
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4108
+     $_AND_                        965
+     $_DFFE_PN0N_                   88
+     $_DFFE_PN0P_                  519
+     $_DFFE_PN1P_                    4
+     $_DFF_PN0_                     51
+     $_DFF_PN1_                      3
+     $_MUX_                       1281
+     $_NOT_                        263
+     $_OR_                         611
+     $_XOR_                        323
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 69f789aaaf, CPU: user 1.26s system 0.14s, MEM: 43.07 MB peak
+Yosys 0.23 (git sha1 7ce5011c24b)
+Time spent: 26% 37x opt_expr (0 sec), 15% 1x techmap (0 sec), ...

@@ -1,2 +1,61 @@
-# eeg-snn-rohm-spectre
-Cadence Spectre simulation notes and ROHM NMOS characterization for the EEG/SNN project.
+# CTW EEG/SNN — ROHM180 4-layer 2D patch classifier
+
+**Snapshot: 12/12/2026 (VN).** Dự án chuyển từ EEG 1D sang benchmark nhận diện chữ số viết tay 2D 0–9. Công nghệ mục tiêu ROHM 180 nm, core 1.8 V, I/O 3.3 V. Chưa tape-out; chưa có kết quả Spectre lõi LIF18, STDP hoặc full-chip.
+
+## Kiến trúc đã chốt
+
+Input 12 × 12 px = 144, 16 patch 3 × 3 không chồng lấp. 58 LIF cho ba tầng học; mục tiêu 960 crosspoint STDP 2.2 on-chip (chưa xác nhận ở PDK mới).
+
+| Kết nối | Cấu trúc | Crosspoint | Fan-in | PRE fan-out | POST fan-out |
+|---|---|---:|---:|---:|---:|
+| 144 → 32 | 2 LIF/patch, STDP unsupervised + WTA | 288 | 9 | 2 | 9 |
+| 32 → 16 | dense competitive STDP | 512 | 32 | 16 | 32 |
+| 16 → 10 | dense teacher-supervised STDP | 160 | 16 | 10 | 16 |
+| Tổng / max | 58 LIF | 960 | 32 | 16 | 32 |
+
+L4 sử dụng đếm spike 8 bit bão hòa, argmax, VALID/TIE/OVERFLOW. SPI mode 0, CLK 50 MHz, dự kiến 28 pad (bao gồm IOVDD 3.3 V/IOVSS).
+
+## Trạng thái 12/12/2026
+
+| Khối | Trạng thái | Bằng chứng / việc còn lại |
+|---|---|---|
+| Bước 0 MOS | ĐANG THỰC HIỆN | ID–VGS tại 3 corner đã có thật; chưa đủ dcOp/ID–VDS, AC MIM, DRC/LVS/PEX |
+| Bước 1 LIF18 V0.2 | PRE-DESIGN | Excel dự toán; cần kiểm tra bias, headroom, timing và 5 test Spectre |
+| RTL V0.3 | ĐÓNG BĂNG logic | Icarus 6/6 PASS; Yosys generic check 0 lỗi, chưa mapped ROHM |
+| Behavioral V0.3 | ỨNG VIÊN PRE-LAYOUT | 74.44% accuracy (268/360), TIE 8.61%, VALID 100%; accuracy chưa đạt ≥75% |
+| Mini Spectre vectors | V0.2 chuẩn bị | Python CNT 5–0/0–8; chưa chạy Spectre hay revalidate V0.3 |
+| Physical design | CHƯA THỰC HIỆN | Chờ lab, Liberty, schematic, PVT/MC, layout |
+
+Chi tiết: [PROGRESS.md](PROGRESS.md) · [CHANGELOG.md](CHANGELOG.md).
+
+## Cấu trúc
+
+- `lab/`: DC summary do dự án đo và checklist, không chứa PDK.
+- `predesign/`: workbook LIF18 V0.2 đã lược bỏ ghi chú công nghệ chi tiết, các phép tính chưa xác nhận.
+- `rtl/`: RTL Verilog-2001, testbench và log gốc V0.3.
+- `behavioral/`: Python V0.3, warm-start V0.2, kết quả V0.1–V0.3 và vectors mini V0.2.
+
+## Chạy lại
+
+```bash
+cd rtl
+iverilog -g2001 -s tb_ctw_snn_ctrl_144 -o simv ctw_snn_ctrl_144.v tb_ctw_snn_ctrl_144.v
+vvp simv
+yosys -p 'read_verilog ctw_snn_ctrl_144.v; hierarchy -check -top ctw_snn_ctrl_144; synth -top ctw_snn_ctrl_144 -noabc; check -assert; stat'
+```
+
+```bash
+cd behavioral
+python -m pip install -r requirements.txt
+python ctw_snn_behavior_144.py --out my_run
+# Replay checkpoint (không huấn luyện lại):
+python ctw_snn_behavior_144.py --load-weights results/v03/frozen_weights.npz --out my_replay
+```
+
+Hình kết quả Python V0.3:
+
+![Confusion matrix and VW histogram](behavioral/results/v03/behavioral_results.png)
+
+## NDA / phân loại bằng chứng
+
+Không commit PDK gốc, model cards, skew files, thư viện, deck, netlist chứa include/model proprietary, ảnh/trích đoạn tài liệu công nghệ. Chỉ mã tự viết, số liệu tổng hợp do dự án tạo, dự toán và kết quả mô phỏng do dự án chạy. Các giá trị analog dự toán phải ghi **[Ước lượng khởi điểm — chờ xác nhận Spectre trên lab]**. Python và RTL không thay thế Spectre/DRC/LVS/PEX.
