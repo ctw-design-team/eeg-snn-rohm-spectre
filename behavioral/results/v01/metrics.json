@@ -1,0 +1,137 @@
+{
+  "status": "[Ước lượng khởi điểm — chờ xác nhận Spectre trên lab]",
+  "dataset": "sklearn load_digits 8x8 resized to 12x12; not MNIST",
+  "exploratory_test": "Test split was inspected during initial baseline; tuning subsequent choices used validation only. Independent future test recommended.",
+  "seed": 20261212,
+  "split": {
+    "train": 1257,
+    "validation": 180,
+    "test": 360
+  },
+  "epochs": [
+    6,
+    6,
+    1
+  ],
+  "pulse_cycles": 3,
+  "stagger_cycles": 3,
+  "slot_cycles": 3,
+  "parameters": {
+    "CMEM_fF": 100.0,
+    "CW_fF": 300.0,
+    "VREF_V": 0.65,
+    "VRESET_V": 0.1,
+    "ILEAK_nA": 5.0,
+    "dt_ns": 20,
+    "VW_MIN": 0.25,
+    "VW_MAX": 1.35,
+    "STDP_window_us": 5.0,
+    "tau_us": 2.0,
+    "synapse_IMAX_nA": [
+      600.0,
+      320.0,
+      600.0
+    ],
+    "mini_IMAX_nA": [
+      600.0,
+      650.0,
+      900.0
+    ],
+    "post_width_ns": 100,
+    "inhibition_V": [
+      0.25,
+      0.18,
+      0.0
+    ],
+    "min_rise_separation_ns": 140,
+    "optional_synaptic_scaling": true
+  },
+  "validation": {
+    "accuracy": 0.2222222222222222,
+    "valid": 1.0,
+    "tie": 0.6333333333333333,
+    "events": [
+      3015,
+      1835,
+      3241
+    ]
+  },
+  "test": {
+    "accuracy": 0.20555555555555555,
+    "valid": 1.0,
+    "tie": 0.6361111111111111,
+    "events": [
+      5983,
+      3575,
+      6320
+    ]
+  },
+  "weights": [
+    {
+      "layer": 1,
+      "count": 288,
+      "min": 0.2923118770122528,
+      "max": 1.2006170749664307,
+      "mean": 0.777999997138977,
+      "std": 0.18499022722244263,
+      "p10": 0.4629571735858917,
+      "p50": 0.796393871307373,
+      "p90": 1.0021007061004639,
+      "clipped": 0,
+      "near_bound": 0
+    },
+    {
+      "layer": 2,
+      "count": 512,
+      "min": 0.26100000739097595,
+      "max": 1.3389999866485596,
+      "mean": 0.5905933380126953,
+      "std": 0.3658546507358551,
+      "p10": 0.26100000739097595,
+      "p50": 0.45142361521720886,
+      "p90": 1.2947685718536377,
+      "clipped": 0,
+      "near_bound": 153
+    },
+    {
+      "layer": 3,
+      "count": 160,
+      "min": 0.26100000739097595,
+      "max": 1.3389999866485596,
+      "mean": 0.5799435377120972,
+      "std": 0.3185610771179199,
+      "p10": 0.26100000739097595,
+      "p50": 0.4995949864387512,
+      "p90": 1.08939790725708,
+      "clipped": 0,
+      "near_bound": 45
+    }
+  ],
+  "mini": {
+    "patches": [
+      10,
+      11
+    ],
+    "mini_train_accuracy": 0.8286852589641435,
+    "cases": [
+      {
+        "label": 0,
+        "dataset_index": 1463,
+        "expected_behavioral_counts": [
+          1,
+          0
+        ],
+        "expected_behavioral_winner": 0
+      },
+      {
+        "label": 1,
+        "dataset_index": 777,
+        "expected_behavioral_counts": [
+          0,
+          1
+        ],
+        "expected_behavioral_winner": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,1682 @@
+{
+  "status": "[Ước lượng khởi điểm — chờ xác nhận Spectre trên lab]",
+  "CW_fF": 300.0,
+  "patches_original": [
+    11,
+    15
+  ],
+  "pixel_map": [
+    81,
+    82,
+    83,
+    93,
+    94,
+    95,
+    105,
+    106,
+    107,
+    117,
+    118,
+    119,
+    129,
+    130,
+    131,
+    141,
+    142,
+    143
+  ],
+  "topology": [
+    18,
+    4,
+    4,
+    2
+  ],
+  "counts": [
+    36,
+    16,
+    8
+  ],
+  "pre_csv_offset_ns": 1000,
+  "pulse_width_ns": 60,
+  "slot_ns": 60,
+  "N_BURSTS": 16,
+  "burst_period_ns": 960,
+  "teacher_mode": "only during training; inference teacher disabled",
+  "mini_train_accuracy": 0.5976095617529881,
+  "preset_type": "diagnostic hand preset; NOT trained STDP mini-classifier",
+  "mini_IMAX_nA": [
+    250.0,
+    250.0,
+    250.0
+  ],
+  "mini_inhibition_V": [
+    0.12,
+    0.07,
+    0.0
+  ],
+  "mini_l3_post_width_ns": 200,
+  "cases": [
+    {
+      "label": 0,
+      "dataset_index": 334,
+      "mask18_hex": "012db",
+      "mask18": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pixel_intensity": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "teacher_mask_hex": "001",
+      "expected_behavioral_counts": [
+        5,
+        0
+      ],
+      "expected_behavioral_winner": 0,
+      "behavioral_valid": true,
+      "behavioral_tie": false,
+      "pre_events": [
+        {
+          "channel": 0,
+          "time_ns": 0
+        },
+        {
+          "channel": 1,
+          "time_ns": 0
+        },
+        {
+          "channel": 3,
+          "time_ns": 0
+        },
+        {
+          "channel": 4,
+          "time_ns": 0
+        },
+        {
+          "channel": 6,
+          "time_ns": 0
+        },
+        {
+          "channel": 7,
+          "time_ns": 0
+        },
+        {
+          "channel": 9,
+          "time_ns": 60
+        },
+        {
+          "channel": 12,
+          "time_ns": 60
+        },
+        {
+          "channel": 0,
+          "time_ns": 960
+        },
+        {
+          "channel": 1,
+          "time_ns": 960
+        },
+        {
+          "channel": 3,
+          "time_ns": 960
+        },
+        {
+          "channel": 4,
+          "time_ns": 960
+        },
+        {
+          "channel": 6,
+          "time_ns": 960
+        },
+        {
+          "channel": 7,
+          "time_ns": 960
+        },
+        {
+          "channel": 9,
+          "time_ns": 1020
+        },
+        {
+          "channel": 12,
+          "time_ns": 1020
+        },
+        {
+          "channel": 0,
+          "time_ns": 1920
+        },
+        {
+          "channel": 1,
+          "time_ns": 1920
+        },
+        {
+          "channel": 3,
+          "time_ns": 1920
+        },
+        {
+          "channel": 4,
+          "time_ns": 1920
+        },
+        {
+          "channel": 6,
+          "time_ns": 1920
+        },
+        {
+          "channel": 7,
+          "time_ns": 1920
+        },
+        {
+          "channel": 9,
+          "time_ns": 1980
+        },
+        {
+          "channel": 12,
+          "time_ns": 1980
+        },
+        {
+          "channel": 0,
+          "time_ns": 2880
+        },
+        {
+          "channel": 1,
+          "time_ns": 2880
+        },
+        {
+          "channel": 3,
+          "time_ns": 2880
+        },
+        {
+          "channel": 4,
+          "time_ns": 2880
+        },
+        {
+          "channel": 6,
+          "time_ns": 2880
+        },
+        {
+          "channel": 7,
+          "time_ns": 2880
+        },
+        {
+          "channel": 9,
+          "time_ns": 2940
+        },
+        {
+          "channel": 12,
+          "time_ns": 2940
+        },
+        {
+          "channel": 0,
+          "time_ns": 3840
+        },
+        {
+          "channel": 1,
+          "time_ns": 3840
+        },
+        {
+          "channel": 3,
+          "time_ns": 3840
+        },
+        {
+          "channel": 4,
+          "time_ns": 3840
+        },
+        {
+          "channel": 6,
+          "time_ns": 3840
+        },
+        {
+          "channel": 7,
+          "time_ns": 3840
+        },
+        {
+          "channel": 9,
+          "time_ns": 3900
+        },
+        {
+          "channel": 12,
+          "time_ns": 3900
+        },
+        {
+          "channel": 0,
+          "time_ns": 4800
+        },
+        {
+          "channel": 1,
+          "time_ns": 4800
+        },
+        {
+          "channel": 3,
+          "time_ns": 4800
+        },
+        {
+          "channel": 4,
+          "time_ns": 4800
+        },
+        {
+          "channel": 6,
+          "time_ns": 4800
+        },
+        {
+          "channel": 7,
+          "time_ns": 4800
+        },
+        {
+          "channel": 9,
+          "time_ns": 4860
+        },
+        {
+          "channel": 12,
+          "time_ns": 4860
+        },
+        {
+          "channel": 0,
+          "time_ns": 5760
+        },
+        {
+          "channel": 1,
+          "time_ns": 5760
+        },
+        {
+          "channel": 3,
+          "time_ns": 5760
+        },
+        {
+          "channel": 4,
+          "time_ns": 5760
+        },
+        {
+          "channel": 6,
+          "time_ns": 5760
+        },
+        {
+          "channel": 7,
+          "time_ns": 5760
+        },
+        {
+          "channel": 9,
+          "time_ns": 5820
+        },
+        {
+          "channel": 12,
+          "time_ns": 5820
+        },
+        {
+          "channel": 0,
+          "time_ns": 6720
+        },
+        {
+          "channel": 1,
+          "time_ns": 6720
+        },
+        {
+          "channel": 3,
+          "time_ns": 6720
+        },
+        {
+          "channel": 4,
+          "time_ns": 6720
+        },
+        {
+          "channel": 6,
+          "time_ns": 6720
+        },
+        {
+          "channel": 7,
+          "time_ns": 6720
+        },
+        {
+          "channel": 9,
+          "time_ns": 6780
+        },
+        {
+          "channel": 12,
+          "time_ns": 6780
+        },
+        {
+          "channel": 0,
+          "time_ns": 7680
+        },
+        {
+          "channel": 1,
+          "time_ns": 7680
+        },
+        {
+          "channel": 3,
+          "time_ns": 7680
+        },
+        {
+          "channel": 4,
+          "time_ns": 7680
+        },
+        {
+          "channel": 6,
+          "time_ns": 7680
+        },
+        {
+          "channel": 7,
+          "time_ns": 7680
+        },
+        {
+          "channel": 9,
+          "time_ns": 7740
+        },
+        {
+          "channel": 12,
+          "time_ns": 7740
+        },
+        {
+          "channel": 0,
+          "time_ns": 8640
+        },
+        {
+          "channel": 1,
+          "time_ns": 8640
+        },
+        {
+          "channel": 3,
+          "time_ns": 8640
+        },
+        {
+          "channel": 4,
+          "time_ns": 8640
+        },
+        {
+          "channel": 6,
+          "time_ns": 8640
+        },
+        {
+          "channel": 7,
+          "time_ns": 8640
+        },
+        {
+          "channel": 9,
+          "time_ns": 8700
+        },
+        {
+          "channel": 12,
+          "time_ns": 8700
+        },
+        {
+          "channel": 0,
+          "time_ns": 9600
+        },
+        {
+          "channel": 1,
+          "time_ns": 9600
+        },
+        {
+          "channel": 3,
+          "time_ns": 9600
+        },
+        {
+          "channel": 4,
+          "time_ns": 9600
+        },
+        {
+          "channel": 6,
+          "time_ns": 9600
+        },
+        {
+          "channel": 7,
+          "time_ns": 9600
+        },
+        {
+          "channel": 9,
+          "time_ns": 9660
+        },
+        {
+          "channel": 12,
+          "time_ns": 9660
+        },
+        {
+          "channel": 0,
+          "time_ns": 10560
+        },
+        {
+          "channel": 1,
+          "time_ns": 10560
+        },
+        {
+          "channel": 3,
+          "time_ns": 10560
+        },
+        {
+          "channel": 4,
+          "time_ns": 10560
+        },
+        {
+          "channel": 6,
+          "time_ns": 10560
+        },
+        {
+          "channel": 7,
+          "time_ns": 10560
+        },
+        {
+          "channel": 9,
+          "time_ns": 10620
+        },
+        {
+          "channel": 12,
+          "time_ns": 10620
+        },
+        {
+          "channel": 0,
+          "time_ns": 11520
+        },
+        {
+          "channel": 1,
+          "time_ns": 11520
+        },
+        {
+          "channel": 3,
+          "time_ns": 11520
+        },
+        {
+          "channel": 4,
+          "time_ns": 11520
+        },
+        {
+          "channel": 6,
+          "time_ns": 11520
+        },
+        {
+          "channel": 7,
+          "time_ns": 11520
+        },
+        {
+          "channel": 9,
+          "time_ns": 11580
+        },
+        {
+          "channel": 12,
+          "time_ns": 11580
+        },
+        {
+          "channel": 0,
+          "time_ns": 12480
+        },
+        {
+          "channel": 1,
+          "time_ns": 12480
+        },
+        {
+          "channel": 3,
+          "time_ns": 12480
+        },
+        {
+          "channel": 4,
+          "time_ns": 12480
+        },
+        {
+          "channel": 6,
+          "time_ns": 12480
+        },
+        {
+          "channel": 7,
+          "time_ns": 12480
+        },
+        {
+          "channel": 9,
+          "time_ns": 12540
+        },
+        {
+          "channel": 12,
+          "time_ns": 12540
+        },
+        {
+          "channel": 0,
+          "time_ns": 13440
+        },
+        {
+          "channel": 1,
+          "time_ns": 13440
+        },
+        {
+          "channel": 3,
+          "time_ns": 13440
+        },
+        {
+          "channel": 4,
+          "time_ns": 13440
+        },
+        {
+          "channel": 6,
+          "time_ns": 13440
+        },
+        {
+          "channel": 7,
+          "time_ns": 13440
+        },
+        {
+          "channel": 9,
+          "time_ns": 13500
+        },
+        {
+          "channel": 12,
+          "time_ns": 13500
+        },
+        {
+          "channel": 0,
+          "time_ns": 14400
+        },
+        {
+          "channel": 1,
+          "time_ns": 14400
+        },
+        {
+          "channel": 3,
+          "time_ns": 14400
+        },
+        {
+          "channel": 4,
+          "time_ns": 14400
+        },
+        {
+          "channel": 6,
+          "time_ns": 14400
+        },
+        {
+          "channel": 7,
+          "time_ns": 14400
+        },
+        {
+          "channel": 9,
+          "time_ns": 14460
+        },
+        {
+          "channel": 12,
+          "time_ns": 14460
+        }
+      ],
+      "hidden1_events": [
+        {
+          "channel": 0,
+          "time_ns": 40
+        },
+        {
+          "channel": 1,
+          "time_ns": 980
+        },
+        {
+          "channel": 0,
+          "time_ns": 1020
+        },
+        {
+          "channel": 0,
+          "time_ns": 1980
+        },
+        {
+          "channel": 2,
+          "time_ns": 2000
+        },
+        {
+          "channel": 1,
+          "time_ns": 2920
+        },
+        {
+          "channel": 0,
+          "time_ns": 2940
+        },
+        {
+          "channel": 0,
+          "time_ns": 3900
+        },
+        {
+          "channel": 3,
+          "time_ns": 3960
+        },
+        {
+          "channel": 1,
+          "time_ns": 4840
+        },
+        {
+          "channel": 0,
+          "time_ns": 4860
+        },
+        {
+          "channel": 2,
+          "time_ns": 4920
+        },
+        {
+          "channel": 0,
+          "time_ns": 5820
+        },
+        {
+          "channel": 1,
+          "time_ns": 6760
+        },
+        {
+          "channel": 0,
+          "time_ns": 6780
+        },
+        {
+          "channel": 0,
+          "time_ns": 7740
+        },
+        {
+          "channel": 2,
+          "time_ns": 7780
+        },
+        {
+          "channel": 1,
+          "time_ns": 8680
+        },
+        {
+          "channel": 0,
+          "time_ns": 8700
+        },
+        {
+          "channel": 0,
+          "time_ns": 9660
+        },
+        {
+          "channel": 3,
+          "time_ns": 9720
+        },
+        {
+          "channel": 1,
+          "time_ns": 10600
+        },
+        {
+          "channel": 0,
+          "time_ns": 10620
+        },
+        {
+          "channel": 2,
+          "time_ns": 10680
+        },
+        {
+          "channel": 0,
+          "time_ns": 11580
+        },
+        {
+          "channel": 1,
+          "time_ns": 12520
+        },
+        {
+          "channel": 0,
+          "time_ns": 12540
+        },
+        {
+          "channel": 0,
+          "time_ns": 13500
+        },
+        {
+          "channel": 2,
+          "time_ns": 13540
+        },
+        {
+          "channel": 1,
+          "time_ns": 14440
+        },
+        {
+          "channel": 0,
+          "time_ns": 14460
+        }
+      ],
+      "hidden2_events": [
+        {
+          "channel": 0,
+          "time_ns": 1100
+        },
+        {
+          "channel": 1,
+          "time_ns": 1120
+        },
+        {
+          "channel": 1,
+          "time_ns": 3020
+        },
+        {
+          "channel": 0,
+          "time_ns": 3940
+        },
+        {
+          "channel": 1,
+          "time_ns": 5860
+        },
+        {
+          "channel": 0,
+          "time_ns": 6800
+        },
+        {
+          "channel": 1,
+          "time_ns": 8720
+        },
+        {
+          "channel": 0,
+          "time_ns": 9700
+        },
+        {
+          "channel": 1,
+          "time_ns": 11620
+        },
+        {
+          "channel": 0,
+          "time_ns": 12560
+        },
+        {
+          "channel": 1,
+          "time_ns": 14480
+        }
+      ],
+      "output_events": [
+        {
+          "channel": 0,
+          "time_ns": 1260
+        },
+        {
+          "channel": 0,
+          "time_ns": 4040
+        },
+        {
+          "channel": 0,
+          "time_ns": 6900
+        },
+        {
+          "channel": 0,
+          "time_ns": 9800
+        },
+        {
+          "channel": 0,
+          "time_ns": 12660
+        }
+      ]
+    },
+    {
+      "label": 1,
+      "dataset_index": 609,
+      "mask18_hex": "3fe00",
+      "mask18": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "pixel_intensity": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "teacher_mask_hex": "002",
+      "expected_behavioral_counts": [
+        0,
+        8
+      ],
+      "expected_behavioral_winner": 1,
+      "behavioral_valid": true,
+      "behavioral_tie": false,
+      "pre_events": [
+        {
+          "channel": 9,
+          "time_ns": 60
+        },
+        {
+          "channel": 10,
+          "time_ns": 60
+        },
+        {
+          "channel": 11,
+          "time_ns": 60
+        },
+        {
+          "channel": 12,
+          "time_ns": 60
+        },
+        {
+          "channel": 13,
+          "time_ns": 60
+        },
+        {
+          "channel": 14,
+          "time_ns": 60
+        },
+        {
+          "channel": 15,
+          "time_ns": 60
+        },
+        {
+          "channel": 16,
+          "time_ns": 60
+        },
+        {
+          "channel": 17,
+          "time_ns": 60
+        },
+        {
+          "channel": 9,
+          "time_ns": 1020
+        },
+        {
+          "channel": 10,
+          "time_ns": 1020
+        },
+        {
+          "channel": 11,
+          "time_ns": 1020
+        },
+        {
+          "channel": 12,
+          "time_ns": 1020
+        },
+        {
+          "channel": 13,
+          "time_ns": 1020
+        },
+        {
+          "channel": 14,
+          "time_ns": 1020
+        },
+        {
+          "channel": 15,
+          "time_ns": 1020
+        },
+        {
+          "channel": 16,
+          "time_ns": 1020
+        },
+        {
+          "channel": 17,
+          "time_ns": 1020
+        },
+        {
+          "channel": 9,
+          "time_ns": 1980
+        },
+        {
+          "channel": 10,
+          "time_ns": 1980
+        },
+        {
+          "channel": 11,
+          "time_ns": 1980
+        },
+        {
+          "channel": 12,
+          "time_ns": 1980
+        },
+        {
+          "channel": 13,
+          "time_ns": 1980
+        },
+        {
+          "channel": 14,
+          "time_ns": 1980
+        },
+        {
+          "channel": 15,
+          "time_ns": 1980
+        },
+        {
+          "channel": 16,
+          "time_ns": 1980
+        },
+        {
+          "channel": 17,
+          "time_ns": 1980
+        },
+        {
+          "channel": 9,
+          "time_ns": 2940
+        },
+        {
+          "channel": 10,
+          "time_ns": 2940
+        },
+        {
+          "channel": 11,
+          "time_ns": 2940
+        },
+        {
+          "channel": 12,
+          "time_ns": 2940
+        },
+        {
+          "channel": 13,
+          "time_ns": 2940
+        },
+        {
+          "channel": 14,
+          "time_ns": 2940
+        },
+        {
+          "channel": 15,
+          "time_ns": 2940
+        },
+        {
+          "channel": 16,
+          "time_ns": 2940
+        },
+        {
+          "channel": 17,
+          "time_ns": 2940
+        },
+        {
+          "channel": 9,
+          "time_ns": 3900
+        },
+        {
+          "channel": 10,
+          "time_ns": 3900
+        },
+        {
+          "channel": 11,
+          "time_ns": 3900
+        },
+        {
+          "channel": 12,
+          "time_ns": 3900
+        },
+        {
+          "channel": 13,
+          "time_ns": 3900
+        },
+        {
+          "channel": 14,
+          "time_ns": 3900
+        },
+        {
+          "channel": 15,
+          "time_ns": 3900
+        },
+        {
+          "channel": 16,
+          "time_ns": 3900
+        },
+        {
+          "channel": 17,
+          "time_ns": 3900
+        },
+        {
+          "channel": 9,
+          "time_ns": 4860
+        },
+        {
+          "channel": 10,
+          "time_ns": 4860
+        },
+        {
+          "channel": 11,
+          "time_ns": 4860
+        },
+        {
+          "channel": 12,
+          "time_ns": 4860
+        },
+        {
+          "channel": 13,
+          "time_ns": 4860
+        },
+        {
+          "channel": 14,
+          "time_ns": 4860
+        },
+        {
+          "channel": 15,
+          "time_ns": 4860
+        },
+        {
+          "channel": 16,
+          "time_ns": 4860
+        },
+        {
+          "channel": 17,
+          "time_ns": 4860
+        },
+        {
+          "channel": 9,
+          "time_ns": 5820
+        },
+        {
+          "channel": 10,
+          "time_ns": 5820
+        },
+        {
+          "channel": 11,
+          "time_ns": 5820
+        },
+        {
+          "channel": 12,
+          "time_ns": 5820
+        },
+        {
+          "channel": 13,
+          "time_ns": 5820
+        },
+        {
+          "channel": 14,
+          "time_ns": 5820
+        },
+        {
+          "channel": 15,
+          "time_ns": 5820
+        },
+        {
+          "channel": 16,
+          "time_ns": 5820
+        },
+        {
+          "channel": 17,
+          "time_ns": 5820
+        },
+        {
+          "channel": 9,
+          "time_ns": 6780
+        },
+        {
+          "channel": 10,
+          "time_ns": 6780
+        },
+        {
+          "channel": 11,
+          "time_ns": 6780
+        },
+        {
+          "channel": 12,
+          "time_ns": 6780
+        },
+        {
+          "channel": 13,
+          "time_ns": 6780
+        },
+        {
+          "channel": 14,
+          "time_ns": 6780
+        },
+        {
+          "channel": 15,
+          "time_ns": 6780
+        },
+        {
+          "channel": 16,
+          "time_ns": 6780
+        },
+        {
+          "channel": 17,
+          "time_ns": 6780
+        },
+        {
+          "channel": 9,
+          "time_ns": 7740
+        },
+        {
+          "channel": 10,
+          "time_ns": 7740
+        },
+        {
+          "channel": 11,
+          "time_ns": 7740
+        },
+        {
+          "channel": 12,
+          "time_ns": 7740
+        },
+        {
+          "channel": 13,
+          "time_ns": 7740
+        },
+        {
+          "channel": 14,
+          "time_ns": 7740
+        },
+        {
+          "channel": 15,
+          "time_ns": 7740
+        },
+        {
+          "channel": 16,
+          "time_ns": 7740
+        },
+        {
+          "channel": 17,
+          "time_ns": 7740
+        },
+        {
+          "channel": 9,
+          "time_ns": 8700
+        },
+        {
+          "channel": 10,
+          "time_ns": 8700
+        },
+        {
+          "channel": 11,
+          "time_ns": 8700
+        },
+        {
+          "channel": 12,
+          "time_ns": 8700
+        },
+        {
+          "channel": 13,
+          "time_ns": 8700
+        },
+        {
+          "channel": 14,
+          "time_ns": 8700
+        },
+        {
+          "channel": 15,
+          "time_ns": 8700
+        },
+        {
+          "channel": 16,
+          "time_ns": 8700
+        },
+        {
+          "channel": 17,
+          "time_ns": 8700
+        },
+        {
+          "channel": 9,
+          "time_ns": 9660
+        },
+        {
+          "channel": 10,
+          "time_ns": 9660
+        },
+        {
+          "channel": 11,
+          "time_ns": 9660
+        },
+        {
+          "channel": 12,
+          "time_ns": 9660
+        },
+        {
+          "channel": 13,
+          "time_ns": 9660
+        },
+        {
+          "channel": 14,
+          "time_ns": 9660
+        },
+        {
+          "channel": 15,
+          "time_ns": 9660
+        },
+        {
+          "channel": 16,
+          "time_ns": 9660
+        },
+        {
+          "channel": 17,
+          "time_ns": 9660
+        },
+        {
+          "channel": 9,
+          "time_ns": 10620
+        },
+        {
+          "channel": 10,
+          "time_ns": 10620
+        },
+        {
+          "channel": 11,
+          "time_ns": 10620
+        },
+        {
+          "channel": 12,
+          "time_ns": 10620
+        },
+        {
+          "channel": 13,
+          "time_ns": 10620
+        },
+        {
+          "channel": 14,
+          "time_ns": 10620
+        },
+        {
+          "channel": 15,
+          "time_ns": 10620
+        },
+        {
+          "channel": 16,
+          "time_ns": 10620
+        },
+        {
+          "channel": 17,
+          "time_ns": 10620
+        },
+        {
+          "channel": 9,
+          "time_ns": 11580
+        },
+        {
+          "channel": 10,
+          "time_ns": 11580
+        },
+        {
+          "channel": 11,
+          "time_ns": 11580
+        },
+        {
+          "channel": 12,
+          "time_ns": 11580
+        },
+        {
+          "channel": 13,
+          "time_ns": 11580
+        },
+        {
+          "channel": 14,
+          "time_ns": 11580
+        },
+        {
+          "channel": 15,
+          "time_ns": 11580
+        },
+        {
+          "channel": 16,
+          "time_ns": 11580
+        },
+        {
+          "channel": 17,
+          "time_ns": 11580
+        },
+        {
+          "channel": 9,
+          "time_ns": 12540
+        },
+        {
+          "channel": 10,
+          "time_ns": 12540
+        },
+        {
+          "channel": 11,
+          "time_ns": 12540
+        },
+        {
+          "channel": 12,
+          "time_ns": 12540
+        },
+        {
+          "channel": 13,
+          "time_ns": 12540
+        },
+        {
+          "channel": 14,
+          "time_ns": 12540
+        },
+        {
+          "channel": 15,
+          "time_ns": 12540
+        },
+        {
+          "channel": 16,
+          "time_ns": 12540
+        },
+        {
+          "channel": 17,
+          "time_ns": 12540
+        },
+        {
+          "channel": 9,
+          "time_ns": 13500
+        },
+        {
+          "channel": 10,
+          "time_ns": 13500
+        },
+        {
+          "channel": 11,
+          "time_ns": 13500
+        },
+        {
+          "channel": 12,
+          "time_ns": 13500
+        },
+        {
+          "channel": 13,
+          "time_ns": 13500
+        },
+        {
+          "channel": 14,
+          "time_ns": 13500
+        },
+        {
+          "channel": 15,
+          "time_ns": 13500
+        },
+        {
+          "channel": 16,
+          "time_ns": 13500
+        },
+        {
+          "channel": 17,
+          "time_ns": 13500
+        },
+        {
+          "channel": 9,
+          "time_ns": 14460
+        },
+        {
+          "channel": 10,
+          "time_ns": 14460
+        },
+        {
+          "channel": 11,
+          "time_ns": 14460
+        },
+        {
+          "channel": 12,
+          "time_ns": 14460
+        },
+        {
+          "channel": 13,
+          "time_ns": 14460
+        },
+        {
+          "channel": 14,
+          "time_ns": 14460
+        },
+        {
+          "channel": 15,
+          "time_ns": 14460
+        },
+        {
+          "channel": 16,
+          "time_ns": 14460
+        },
+        {
+          "channel": 17,
+          "time_ns": 14460
+        }
+      ],
+      "hidden1_events": [
+        {
+          "channel": 2,
+          "time_ns": 100
+        },
+        {
+          "channel": 3,
+          "time_ns": 120
+        },
+        {
+          "channel": 2,
+          "time_ns": 1060
+        },
+        {
+          "channel": 3,
+          "time_ns": 1080
+        },
+        {
+          "channel": 2,
+          "time_ns": 2020
+        },
+        {
+          "channel": 3,
+          "time_ns": 2040
+        },
+        {
+          "channel": 2,
+          "time_ns": 2980
+        },
+        {
+          "channel": 3,
+          "time_ns": 3000
+        },
+        {
+          "channel": 2,
+          "time_ns": 3940
+        },
+        {
+          "channel": 3,
+          "time_ns": 3960
+        },
+        {
+          "channel": 2,
+          "time_ns": 4900
+        },
+        {
+          "channel": 3,
+          "time_ns": 4920
+        },
+        {
+          "channel": 2,
+          "time_ns": 5860
+        },
+        {
+          "channel": 3,
+          "time_ns": 5880
+        },
+        {
+          "channel": 2,
+          "time_ns": 6820
+        },
+        {
+          "channel": 3,
+          "time_ns": 6840
+        },
+        {
+          "channel": 2,
+          "time_ns": 7780
+        },
+        {
+          "channel": 3,
+          "time_ns": 7800
+        },
+        {
+          "channel": 2,
+          "time_ns": 8740
+        },
+        {
+          "channel": 3,
+          "time_ns": 8760
+        },
+        {
+          "channel": 2,
+          "time_ns": 9700
+        },
+        {
+          "channel": 3,
+          "time_ns": 9720
+        },
+        {
+          "channel": 2,
+          "time_ns": 10660
+        },
+        {
+          "channel": 3,
+          "time_ns": 10680
+        },
+        {
+          "channel": 2,
+          "time_ns": 11620
+        },
+        {
+          "channel": 3,
+          "time_ns": 11640
+        },
+        {
+          "channel": 2,
+          "time_ns": 12580
+        },
+        {
+          "channel": 3,
+          "time_ns": 12600
+        },
+        {
+          "channel": 2,
+          "time_ns": 13540
+        },
+        {
+          "channel": 3,
+          "time_ns": 13560
+        },
+        {
+          "channel": 2,
+          "time_ns": 14500
+        },
+        {
+          "channel": 3,
+          "time_ns": 14520
+        }
+      ],
+      "hidden2_events": [
+        {
+          "channel": 2,
+          "time_ns": 1120
+        },
+        {
+          "channel": 3,
+          "time_ns": 1140
+        },
+        {
+          "channel": 3,
+          "time_ns": 3040
+        },
+        {
+          "channel": 2,
+          "time_ns": 3060
+        },
+        {
+          "channel": 2,
+          "time_ns": 4960
+        },
+        {
+          "channel": 3,
+          "time_ns": 4980
+        },
+        {
+          "channel": 3,
+          "time_ns": 6880
+        },
+        {
+          "channel": 2,
+          "time_ns": 6900
+        },
+        {
+          "channel": 2,
+          "time_ns": 8800
+        },
+        {
+          "channel": 3,
+          "time_ns": 8820
+        },
+        {
+          "channel": 3,
+          "time_ns": 10720
+        },
+        {
+          "channel": 2,
+          "time_ns": 10740
+        },
+        {
+          "channel": 2,
+          "time_ns": 12640
+        },
+        {
+          "channel": 3,
+          "time_ns": 12660
+        },
+        {
+          "channel": 3,
+          "time_ns": 14560
+        },
+        {
+          "channel": 2,
+          "time_ns": 14580
+        }
+      ],
+      "output_events": [
+        {
+          "channel": 1,
+          "time_ns": 1280
+        },
+        {
+          "channel": 1,
+          "time_ns": 3200
+        },
+        {
+          "channel": 1,
+          "time_ns": 5120
+        },
+        {
+          "channel": 1,
+          "time_ns": 7040
+        },
+        {
+          "channel": 1,
+          "time_ns": 8960
+        },
+        {
+          "channel": 1,
+          "time_ns": 10880
+        },
+        {
+          "channel": 1,
+          "time_ns": 12800
+        },
+        {
+          "channel": 1,
+          "time_ns": 14720
+        }
+      ]
+    }
+  ]
+}

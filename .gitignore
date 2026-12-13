@@ -1,0 +1,22 @@
+# Never store PDK assets or raw proprietary simulation data
+Rule.pdf
+*.mdl
+*.skw
+vdecRO180PDK/
+pdk/
+PDK/
+*.scs
+*.psf
+psf/
+psfbin/
+*.raw
+*.gds
+*.gdsii
+*.oas
+*.cds
+__pycache__/
+*.pyc
+simv
+*.vcd
+my_run/
+my_replay/

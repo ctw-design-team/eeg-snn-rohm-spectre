@@ -1,0 +1,66 @@
+Self-check: STDP ±5us cutoff, selective teacher gates, PRE burst count PASS
+[Ước lượng khởi điểm — chờ xác nhận Spectre trên lab]
+sklearn digits 8x8 -> bilinear 12x12; RATE= False threshold 0.3 train/val/test 1257 180 360
+Slot ns 60 CW fF 300.0 synapse current hypothesis (250.0, 150.0, 120.0)
+V03 train-only teacher epoch 5
+V03 train-only teacher epoch 10
+V03 train-only teacher epoch 15
+V03 train-only teacher epoch 20
+V03 train-only teacher epoch 25
+V03 train-only teacher epoch 30
+Validation accuracy: 67.22%; valid 100.00%; tie 7.78%
+Validation accuracy: 67.22%
+Test accuracy: 74.44%; valid 100.00%; tie 8.61%
+Confusion rows=true (0..9), cols=prediction (0..9, INVALID)
+ [[35  0  0  0  0  1  0  0  0  0  0]
+ [ 0 15  2  0  0  1  2  0 13  4  0]
+ [ 0  1 28  5  0  0  0  0  1  0  0]
+ [ 0  2  4 24  0  3  0  1  2  1  0]
+ [ 0  1  0  0 31  0  2  0  0  2  0]
+ [ 1  1  0  0  0 28  0  0  2  4  0]
+ [ 0  1  0  0  6  0 28  0  1  0  0]
+ [ 0  1  0  2  0  3  0 27  1  2  0]
+ [ 0  8  3  0  1  0  0  1 21  1  0]
+ [ 1  3  0  0  0  0  0  0  1 31  0]]
+Weight distributions: [
+  {
+    "layer": 1,
+    "count": 288,
+    "min": 0.32074111700057983,
+    "max": 1.2971760034561157,
+    "mean": 0.9194316864013672,
+    "std": 0.1729545295238495,
+    "p10": 0.6788648962974548,
+    "p50": 0.9185712337493896,
+    "p90": 1.1536465883255005,
+    "clipped": 0,
+    "near_bound": 0
+  },
+  {
+    "layer": 2,
+    "count": 512,
+    "min": 0.27794548869132996,
+    "max": 1.2949999570846558,
+    "mean": 0.539643406867981,
+    "std": 0.294533371925354,
+    "p10": 0.31977972388267517,
+    "p50": 0.3492682874202728,
+    "p90": 1.0168732404708862,
+    "clipped": 0,
+    "near_bound": 0
+  },
+  {
+    "layer": 3,
+    "count": 160,
+    "min": 0.2554999887943268,
+    "max": 1.3445000648498535,
+    "mean": 0.7093456983566284,
+    "std": 0.47643378376960754,
+    "p10": 0.25550970435142517,
+    "p50": 0.4516453742980957,
+    "p90": 1.3443019390106201,
+    "clipped": 0,
+    "near_bound": 93
+  }
+]
+Saved /workspace/scratch/9cbd6d769148/outputs/snn_behavior_v03/release

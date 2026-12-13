@@ -1,0 +1,11 @@
+  peak PRE concurrency=9 (all-144, 1/3-clock widths, sparse mask)
+PASS (1) Stagger, patch mapping, strict <=9 and atomic mask
+PASS (2) Wide analog spike edge counting and winner 7
+PASS (3) Tie, valid, lowest-index winner 2
+PASS (4) No spikes, no valid/tie; read during BUSY
+  preset widths: W_INIT=64 CLK, W_RST=64 CLK
+PASS (5) 255 saturation, overflow, teacher/learn/preset 64 CLK
+  multi-burst slots=256, peak PRE=9, CNT5=16
+PASS (6) 16 bursts / 256 slots, accumulated counts, config bounds
+SUMMARY: 6/6 PASS, 0 errors
+ALL TESTS PASS
