@@ -35,6 +35,25 @@ Chi tiết: [PROGRESS.md](PROGRESS.md) · [CHANGELOG.md](CHANGELOG.md).
 - Chi tiết cấu hình, số liệu 5 corner, lưu ý layout và việc tiếp theo: [Stage A Progress Log — 14/12/2026](docs/stage_a_bias18_lif18_log_2026-12-14.md).
 - Kiểm chứng ngspice 44.2 riêng (ứng viên `r5-C7` trên bộ dựng nội bộ): **10/10 Gate danh định (50/50)**, Gate 9 FF ripple VREF 13,760 mVpp tại maxstep 0,125 ns. Fan-out, dòng mạnh, tích lũy xung, góc chéo và offset đều đạt trong các ca đã đo; **stress HOLD** do TT ×R=0,85 có FWHM 78,700–78,937 ns, dưới 80 ns. Chưa phải kết quả Spectre LIF hoặc sign-off. [Bảng kết quả stress ngspice — 14/12/2026](docs/stage_a_ngspice_stress_2026-12-14.md).
 
+## Cập nhật 14/12/2026 — Progress / Stage B
+
+**Stage B Pre-design Rev E hoàn tất (ngspice 44.2) — Đạt điều kiện dựng schematic trên Cadence Virtuoso (`tai_eeg_snn`), CHƯA freeze layout / CHƯA Spectre sign-off.**
+
+- `syn18_v02` + `stdp18_v02`: thiết kế và re-size ROHM 180 nm, core 1,8 V; kết quả 5 PVT là pre-design, không phải sign-off.
+- C_load 32 Synapse: 14.174 fF ≤ 16 fF (layout bắt buộc `shared-drain diffusion`); dòng rò FF 125 °C: 0.8826 nA ≤ 1 nA.
+- STDP 2.2: cửa sổ 4.969–5.095 µs, 150/150 điểm đúng dấu LTP/LTD (3 tầng × 5 PVT), sai lệch kẹp ≤ 0.666 mV, retention FF 1 ms trôi ≤ 7.789 mV (MIM lý tưởng).
+- CTM toàn chip: 617,482 / 6,350,400 µm² = 9.7235% ≤ 10% (dư 17,558 µm²; dự phòng hạ CW 448 fF → 400 fF nếu local density DRC căng; phương án dự phòng chưa được kiểm chứng, phải chạy lại STDP/retention trước khi đổi).
+
+**HOLD / cần xác minh trên Cadence Spectre:**
+
+- Undershoot VMEM = −80.2 mV tại FF (32 nhánh đồng thời): kiểm tra với `lif18_v02` thật và staggered firing trên Spectre. Không coi dòng dịch chuyển cạnh PRE là đã loại bỏ hoàn toàn.
+- Chạy ghép trực tiếp 100% POST fan-out 32 ở SS/FF với `bias18_v02` thật trên Spectre (pre-design hiện tách trace tải và 32 writer).
+- Kiểm tra DR71363 (VIA4 ≥ 1% CTM), local CTM density và Post-PEX sau layout.
+
+Hồ sơ [Stage B Rev E](stage_b_syn18_stdp18_revE/) · [báo cáo](stage_b_syn18_stdp18_revE/ROHM180_STAGE_B_PRE_DESIGN_REPORT_2026-12-14.md) · [Excel](stage_b_syn18_stdp18_revE/ROHM180_StageB_PreDesign_Syn18_STDP18_2026-12-14.xlsx) · [ZIP thiết kế đầy đủ](stage_b_syn18_stdp18_revE/ROHM180_StageB_Syn18_STDP18_PRE_DESIGN_2026-12-14.zip) · [104 file đã giải nén, NDA-clean](stage_b_syn18_stdp18_revE/package/README.md).
+
+Stage A7 Stress: [báo cáo](docs/stage_a_ngspice_stress_2026-12-14.md) · [workbook và ZIP 14/12/2026](artifacts/stage_a/2026-12-14/).
+
 ## Cấu trúc
 
 - `lab/`: DC summary do dự án đo và checklist, không chứa PDK.

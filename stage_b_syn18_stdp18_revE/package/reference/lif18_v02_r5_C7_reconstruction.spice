@@ -1,0 +1,106 @@
+* Model-free RECONSTRUCTION benchmark; NOT original/sign-off netlist.
+* External licensed ROHM nmos18/pmos18 cards N/P required; no card text included.
+* Ground pin gnd must connect to 0. C_LOAD is the 20 fF testbench load, not layout.
+.subckt BIAS18 vdd gnd pbias vleak vref vw_min vw_max
+MP_REF550 pbias_ptat pbias_ptat vdd vdd P w=2u l=1u m=2
+MP_LOOP550 vbn pbias_ptat vdd vdd P w=2u l=1u m=2
+MP_PTAT_TAP dpt pbias_ptat vdd vdd P w=2u l=1u m=1
+VPT dpt nbias_550 0
+MN_DIO vbn vbn gnd gnd N w=1u l=1u m=2
+MN_R pbias_ptat vbn vr gnd N w=1u l=1u m=4
+R_PTAT vr gnd 67999.9331706648
+VSSU vdd su_src 0
+MP_SU1 su_m1 vbn su_src vdd P w=0.22u l=5u m=1
+MP_SU2 su_m2 vbn su_m1 vdd P w=0.22u l=5u m=1
+MP_SU3 su_n vbn su_m2 vdd P w=0.22u l=5u m=1
+MN_SU_SENSE su_n vbn gnd gnd N w=2u l=1u m=4
+VSI pbias_ptat dinj 0
+MN_SU_INJ dinj su_n gnd gnd N w=0.5u l=1u m=1
+MP_TAIL vtail pbias_ptat vdd vdd P w=2u l=1u m=1
+MP_IN1 n_l1 vrctat vtail vdd P w=2u l=1u m=2
+MP_IN2 n_l2 vbn vtail vdd P w=2u l=1u m=2
+MN_L1 n_l1 n_l1 gnd gnd N w=1u l=2u m=1
+MN_R1 vota n_l1 gnd gnd N w=1u l=2u m=1
+MN_L2 n_l2 n_l2 gnd gnd N w=1u l=2u m=1
+MN_R2 n_p n_l2 gnd gnd N w=1u l=2u m=1
+MP_P1 n_p n_p vdd vdd P w=2u l=1u m=1
+MP_P2 vota n_p vdd vdd P w=2u l=1u m=1
+VLOOP vgct vota DC 0
+MP_CTAT_DRV vrctat vgct vdd vdd P w=2u l=1u m=10
+MP_CTAT_OUT dct vgct vdd vdd P w=2u l=1u m=1
+VCT dct nbias_550 0
+R_CTAT_A vrctat rctmid 97995.8207649075
+R_CTAT_B rctmid gnd 97995.8207649075
+MN_BIAS_550 nbias_550 nbias_550 gnd gnd N w=2u l=4u m=12
+MN_PBIAS_M pbias nbias_550 gnd gnd N w=2u l=4u m=12
+MP_PBIAS_DIO pbias pbias vdd vdd P w=4u l=2u m=2
+MN_50N pbias_50n nbias_550 gnd gnd N w=2u l=4u m=1
+MP_50N_DIO pbias_50n pbias_50n vdd vdd P w=2u l=4u m=10
+MP_5N_TAP vleak pbias_50n vdd vdd P w=2u l=4u m=1
+MN_VLEAK_DIO vleak vleak gnd gnd N w=1u l=4u m=1
+MP_VREF_2U75 vref_raw pbias vdd vdd P w=4u l=2u m=10
+R_VREF_A vref_raw rvref1 76420.083958876
+R_VREF_B rvref1 rvref2 76420.083958876
+R_VREF_C rvref2 gnd 76420.083958876
+C_VREF vref_raw gnd 1p
+C_VLEAK vleak gnd 200f
+C_PBIAS pbias vdd 200f
+MP_BUF_TAIL vtail_buf pbias vdd vdd P w=4u l=2u m=16
+MP_BUF_INP n_buf_d1 vref_raw vtail_buf vdd P w=4u l=1u m=2
+MP_BUF_INN vref vref vtail_buf vdd P w=4u l=1u m=2
+MN_BUF_LD1 n_buf_d1 n_buf_d1 gnd gnd N w=1u l=2u m=1
+MN_BUF_LD2 vref n_buf_d1 gnd gnd N w=1u l=2u m=1
+C_VREF_BUF vref gnd 7p
+MN_WMIN_M vw_min nbias_550 gnd gnd N w=2u l=4u m=11
+MP_VW_MIN vw_min vw_min vdd vdd P w=.36u l=1.5u m=1
+MN_WMAX_M vw_max nbias_550 gnd gnd N w=2u l=4u m=1
+MP_VW_MAX vw_max vw_max vdd vdd P w=.36u l=1.5u m=1
+C_COMP vgct vrctat 150f
+.ends BIAS18
+
+.subckt LIF18 vdd gnd pbias vleak vref rst_ext vmem spike_out
+ML_LEAK vmem vleak gnd gnd N w=1u l=4u m=1
+ML_TAIL vtail_cmp pbias vlif vlif P w=4u l=2u m=2
+ML_IN_P n_cmp_d1 vref vtail_cmp vlif P w=4u l=1u m=2
+ML_IN_N v_cmp1 vmem vtail_cmp vlif P w=4u l=1u m=2
+ML_CMP_LD1 n_cmp_d1 n_cmp_d1 gnd gnd N w=1u l=2u m=1
+ML_CMP_LD2 v_cmp1 n_cmp_d1 gnd gnd N w=1u l=2u m=1
+ML_CMP2P cmp_out pbias vlif vlif P w=4u l=2u m=2
+ML_CMP2N cmp_out v_cmp1 gnd gnd N w=1u l=0.5u m=1
+ML_INV_CMP1_P cmp_b cmp_out vlif vlif P w=0.8u l=0.18u m=1
+ML_INV_CMP1_N cmp_b cmp_out gnd gnd N w=0.4u l=0.18u m=1
+ML_INV_CMP2_P cmp_dig cmp_b vlif vlif P w=0.8u l=0.18u m=1
+ML_INV_CMP2_N cmp_dig cmp_b gnd gnd N w=0.4u l=0.18u m=1
+ML_NOR3_Q_P1 l_nor3_q_p1 qb vlif vlif P w=1.2u l=0.18u m=1
+ML_NOR3_Q_P2 l_nor3_q_p2 tmr_done l_nor3_q_p1 vlif P w=1.2u l=0.18u m=1
+ML_NOR3_Q_P3 q rst_ext l_nor3_q_p2 vlif P w=1.2u l=0.18u m=1
+ML_NOR3_Q_N1 q qb gnd gnd N w=0.4u l=0.18u m=1
+ML_NOR3_Q_N2 q tmr_done gnd gnd N w=0.4u l=0.18u m=1
+ML_NOR3_Q_N3 q rst_ext gnd gnd N w=0.4u l=0.18u m=1
+ML_INV_RST_P rst_ext_b rst_ext vlif vlif P w=0.8u l=0.18u m=1
+ML_INV_RST_N rst_ext_b rst_ext gnd gnd N w=0.4u l=0.18u m=1
+ML_AOI21_QB_PQ aoi_qb_p q vlif vlif P w=0.8u l=0.18u m=1
+ML_AOI21_QB_PS qb cmp_dig aoi_qb_p vlif P w=0.8u l=0.18u m=1
+ML_AOI21_QB_PR qb rst_ext_b aoi_qb_p vlif P w=0.8u l=0.18u m=1
+ML_AOI21_QB_NQ qb q gnd gnd N w=0.4u l=0.18u m=1
+ML_AOI21_QB_NS qb cmp_dig aoi_qb_n gnd N w=0.8u l=0.18u m=1
+ML_AOI21_QB_NR aoi_qb_n rst_ext_b gnd gnd N w=0.8u l=0.18u m=1
+ML_TMR_SRC n_tmr_s pbias vlif vlif P w=2.4u l=2u m=2
+ML_TMR_EN v_tmr qb n_tmr_s vlif P w=0.8u l=0.18u m=1
+ML_TMR_DIS v_tmr qb gnd gnd N w=0.8u l=0.18u m=1
+ML_INV_TMR1_P tmr_b v_tmr vlif vlif P w=0.8u l=0.18u m=1
+ML_INV_TMR1_N tmr_b v_tmr gnd gnd N w=0.4u l=0.18u m=1
+ML_INV_TMR2_P tmr_done tmr_b vlif vlif P w=0.8u l=0.18u m=1
+ML_INV_TMR2_N tmr_done tmr_b gnd gnd N w=0.4u l=0.18u m=1
+ML_RST_SELF vmem q gnd gnd N w=1u l=0.5u m=1
+ML_RST_EXT vmem rst_ext gnd gnd N w=1u l=0.5u m=1
+ML_INV_OUT1_P spike_b q vlif vlif P w=0.8u l=0.18u m=1
+ML_INV_OUT1_N spike_b q gnd gnd N w=0.4u l=0.18u m=1
+ML_INV_OUT2_P spike_out spike_b vlif vlif P w=1.6u l=0.18u m=1
+ML_INV_OUT2_N spike_out spike_b gnd gnd N w=0.8u l=0.18u m=1
+V_LIF_RAIL vdd vlif 0
+C_MEM vmem gnd 100f
+C_TIMER_A v_tmr gnd 25f
+C_TIMER_B v_tmr gnd 25f
+C_LOAD spike_out gnd 20f
+.ends LIF18

@@ -1,0 +1,4 @@
+Regenerated circuit netlist byte-identical to final Rev E.
+Export OP preset 1.2559693608800275
+Export syn pulse Q_fC 7.382539945771817
+Export guarded writer dVW_mV -7.362838266772531

@@ -1,0 +1,16 @@
+{
+  "source_sha256": {
+    "archive": "ec141861942fd1e68ca77aff1ddd0d5032c2aa1ddfcdbe788ffd42fcf88fcfb3",
+    "bu40n1.mdl": "ea93afcb735078214cf76301f00477f82431a8d81a11f1b127f1336b21d122e9",
+    "bu40n1.skw": "4bc9fa4c006d7f6287cde2f4329f500c467b8bf31f6af46c4e11900f01db0b7a"
+  },
+  "model": "BSIM3v3 / ngspice LEVEL49 equivalent of original HSPICE LEVEL53, conversion in memory only",
+  "ngspice": "44.2 shared",
+  "LIF_reconstruction_sha256": "aa6426b6e8924be6ddca6d3d43c47f9de603657d3721bd2bcd5b5a7e49c4b7f1",
+  "project_sources_sha256": {
+    "01-Rule.pdf": "55fd166324d64ea77699094df6c5e4b7607cd20d703674b502621dac078ca59f",
+    "03-vdecRO180PDK.zip": "cc9fbb61feb122295f42706e4d66eade0ce7e1bbfe5c225745a59bd4ec30b418",
+    "05-ROHM180_Audit_6_Sources_Stage3_4_2026-12-13.md": "90102a204268779bd638eb66de8709c92c75a88c3814177a03c32e93a5fb3cdd",
+    "04-rohm018_cadence.zip": "ec141861942fd1e68ca77aff1ddd0d5032c2aa1ddfcdbe788ffd42fcf88fcfb3"
+  }
+}

@@ -1,0 +1,280 @@
+* CTW ROHM180 SNN Stage B candidate B. PRE-DESIGN (cho sign-off Cadence Spectre).
+* Original project circuit-only netlist; licensed ROHM core N/P card required externally.
+* GND is exposed explicitly; testbench ties GND to SPICE node 0.
+* MOS instance geometry represents first-pass contacted diffusion; paired VMEM drain mandatory.
+* Each C is nominal equivalent of explicit vdecRO180PDK/mimcap unit shown in MIM_sizing.csv.
+* Each R uses effective lpph value from declared W/L; see LPPH_sizing.csv.
+* The original model card / skew must NOT be included in this deliverable.
+
+.subckt syn18_v02 PRE_SPIKE VW VMEM READY NBIAS VSRC VDD GND
+MS_ctl_p1 S_eb PRE_SPIKE VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_ctl_n1 S_eb PRE_SPIKE S_ctl_s1 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_ctl_p2 S_eb READY VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_ctl_n2 S_ctl_s1 READY GND GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_enable_p S_e S_eb VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_enable_n S_e S_eb GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MS_del1_p S_e1 S_e VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_del1_n S_e1 S_e GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MS_del2_p S_ed S_e1 VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_del2_n S_ed S_e1 GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MS_select_p1 S_selb S_e VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_select_n1 S_selb S_e S_select_s1 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_select_p2 S_selb S_ed VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_select_n2 S_select_s1 S_ed GND GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_off_p1 S_off_s S_e VDD VDD P w=0.88u l=0.18u m=1 ad=0.44p as=0.44p pd=2.76u ps=2.76u
+MS_off_p2 S_nor S_ed S_off_s VDD P w=0.88u l=0.18u m=1 ad=0.44p as=0.44p pd=2.76u ps=2.76u
+MS_off_n1 S_nor S_e GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MS_off_n2 S_nor S_ed GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MS_clctl_p S_cl S_nor VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MS_clctl_n S_cl S_nor GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MS_buf_tail S_buf_t NBIAS GND GND N w=2u l=1.2u m=1 ad=1p as=1p pd=5u ps=5u
+MS_buf_in S_buf_a VW S_buf_t GND N w=2u l=0.78u m=1 ad=1p as=1p pd=5u ps=5u
+MS_buf_fb S_wb S_wb S_buf_t GND N w=2u l=0.78u m=1 ad=1p as=1p pd=5u ps=5u
+MS_buf_pa S_buf_a S_buf_a VDD VDD P w=2.4u l=0.78u m=1 ad=1.2p as=1.2p pd=5.8u ps=5.8u
+MS_buf_pb S_wb S_buf_a VDD VDD P w=2.4u l=0.78u m=1 ad=1.2p as=1.2p pd=5.8u ps=5.8u
+CS_wb_1 S_wb GND 16f
+MS_pass S_wg S_selb S_wb VDD P w=1.2u l=0.28u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MS_clamp S_wg S_cl VDD VDD P w=1.2u l=0.28u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MS_w VMEM S_wg VSRC VDD P w=0.44u l=5u m=1 ad=0.1232p as=0.22p pd=1u ps=1.88u
+.ends syn18_v02
+
+.subckt syn18_current_budget PBIAS VSRC VDD GND
+MB_budget VSRC PBIAS VDD VDD P w=4u l=2u m=3 ad=2p as=2p pd=9u ps=9u
+.ends syn18_current_budget
+
+.subckt stdp18_ctrl LEARN_EN READY W_RST LEARN LEARNB RSTB VDD GND
+MC_rb_p RSTB W_RST VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MC_rb_n RSTB W_RST GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MC_en_p1 LEARNB LEARN_EN VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MC_en_n1 LEARNB LEARN_EN C_en_s1 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MC_en_p2 LEARNB READY VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MC_en_n2 C_en_s1 READY C_en_s2 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MC_en_p3 LEARNB RSTB VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MC_en_n3 C_en_s2 RSTB GND GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MC_eb_p LEARN LEARNB VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MC_eb_n LEARN LEARNB GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+.ends stdp18_ctrl
+
+.subckt stdp18_trace SPIKE LEARN VG0 PTR PBIAS VREF E EB TR VALID VDD GND
+MT_event_p1 EB SPIKE VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_event_n1 EB SPIKE T_event_s1 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_event_p2 EB LEARN VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_event_n2 T_event_s1 LEARN GND GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_e_p E EB VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_e_n E EB GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MT_rn TR E VG0 GND N w=1.2u l=0.18u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MT_rp TR EB VG0 VDD P w=2u l=0.18u m=1 ad=1p as=1p pd=5u ps=5u
+MT_pump TR PTR VDD VDD P w=0.66u l=3u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_park TR LEARN VDD VDD P w=0.66u l=0.38u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_tvreset T_tv E GND GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_tvpump T_tv PTR VDD VDD P w=0.66u l=3u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_tvpark T_tv LEARN VDD VDD P w=0.66u l=0.38u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_cmptail T_cmtail PBIAS VDD VDD P w=1.02u l=2u m=1 ad=0.51p as=0.51p pd=3.04u ps=3.04u
+MT_cmp_p1 T_cma T_tv T_cmtail VDD P w=1.2u l=1u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MT_cmp_p2 T_cmb VREF T_cmtail VDD P w=1.2u l=1u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MT_cmp_n1 T_cma T_cma GND GND N w=0.66u l=1.2u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_cmp_n2 T_cmb T_cma GND GND N w=0.66u l=1.2u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_val_p VALID T_cmb VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MT_val_n VALID T_cmb GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+CT_tr_1 TR GND 64f
+CT_tr_2 TR GND 64f
+CT_tr_3 TR GND 64f
+CT_tr_4 TR GND 64f
+CT_tv_1 T_tv GND 36f
+.ends stdp18_trace
+
+.subckt stdp18_v02 PRE_E PRE_EB POST_E POST_EB TR_PRE TR_POST PRE_OK POST_OK LEARN LEARNB RSTB VWRITE_LO VWRITE_HI VINIT VW VDD GND
+MW_ltp_p1 W_dnb POST_E VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltp_n1 W_dnb POST_E W_ltp_s1 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltp_p2 W_dnb PRE_EB VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltp_n2 W_ltp_s1 PRE_EB W_ltp_s2 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltp_p3 W_dnb PRE_OK VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltp_n3 W_ltp_s2 PRE_OK GND GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltd_p1 W_upb PRE_E VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltd_n1 W_upb PRE_E W_ltd_s1 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltd_p2 W_upb POST_EB VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltd_n2 W_ltd_s1 POST_EB W_ltd_s2 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltd_p3 W_upb POST_OK VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_ltd_n3 W_ltd_s2 POST_OK GND GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_dinv_p W_dn W_dnb VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_dinv_n W_dn W_dnb GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_uinv_p W_up W_upb VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MW_uinv_n W_up W_upb GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_dsel W_wrk W_dnb W_dstep VDD P w=0.44u l=0.78u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_dtr VWRITE_LO TR_PRE W_dstep VDD P w=0.44u l=2u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_dpark W_dstep W_dn VWRITE_LO VDD P w=0.44u l=0.38u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_usel W_wrk W_upb W_ustep VDD P w=0.44u l=0.78u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_utr W_ustep TR_POST VWRITE_HI VDD P w=0.44u l=2u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_upark W_ustep W_up VWRITE_HI VDD P w=0.44u l=0.38u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_iso1 VW LEARNB W_iso VDD P w=0.44u l=3u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_iso2 W_iso LEARNB W_wrk VDD P w=0.44u l=3u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_rst1 VW RSTB W_rst VDD P w=0.44u l=3u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_rst2 W_rst RSTB VINIT VDD P w=0.44u l=3u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_rwrk1 W_wrk RSTB W_rwrk VDD P w=0.44u l=3u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_rwrk2 W_rwrk RSTB VINIT VDD P w=0.44u l=3u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_ddum W_wrk W_dn W_wrk VDD P w=0.22u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_udum W_wrk W_up W_wrk VDD P w=0.22u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MW_isodum VW LEARN VW VDD P w=0.22u l=0.38u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+CW_cw_1 VW GND 64f
+CW_cw_2 VW GND 64f
+CW_cw_3 VW GND 64f
+CW_cw_4 VW GND 64f
+CW_cw_5 VW GND 64f
+CW_cw_6 VW GND 64f
+CW_cw_7 VW GND 64f
+.ends stdp18_v02
+
+.subckt stdp18_clip_guard VW VWRITE_LO VWRITE_HI PRE_OK POST_OK NBIAS PRE_OK_G POST_OK_G VDD GND
+MG_dn__nt G_dn__tail NBIAS GND GND N w=0.66u l=2u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_dn__na G_dn__diode VW G_dn__tail GND N w=1.2u l=0.78u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MG_dn__nb G_dn__outa VWRITE_LO G_dn__tail GND N w=1.2u l=0.78u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MG_dn__pa G_dn__diode G_dn__diode VDD VDD P w=1.2u l=0.78u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MG_dn__pb G_dn__outa G_dn__diode VDD VDD P w=1.2u l=0.78u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MG_dn__p2 G_dn__second G_dn__outa VDD VDD P w=1.2u l=0.78u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MG_dn__n2 G_dn__second NBIAS GND GND N w=0.34u l=2u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MG_dn__1_p G_dn G_dn__second VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_dn__1_n G_dn G_dn__second GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MG_up__nt G_up__tail NBIAS GND GND N w=0.66u l=2u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_up__na G_up__diode VWRITE_HI G_up__tail GND N w=1.2u l=0.78u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MG_up__nb G_up__outa VW G_up__tail GND N w=1.2u l=0.78u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MG_up__pa G_up__diode G_up__diode VDD VDD P w=1.2u l=0.78u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MG_up__pb G_up__outa G_up__diode VDD VDD P w=1.2u l=0.78u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MG_up__p2 G_up__second G_up__outa VDD VDD P w=1.2u l=0.78u m=1 ad=0.6p as=0.6p pd=3.4u ps=3.4u
+MG_up__n2 G_up__second NBIAS GND GND N w=0.34u l=2u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MG_up__1_p G_up G_up__second VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_up__1_n G_up G_up__second GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MG_dp_p1 G_pb G_dn VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_dp_n1 G_pb G_dn G_dp_s1 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_dp_p2 G_pb PRE_OK VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_dp_n2 G_dp_s1 PRE_OK GND GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_di_p PRE_OK_G G_pb VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_di_n PRE_OK_G G_pb GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MG_up_p1 G_ob G_up VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_up_n1 G_ob G_up G_up_s1 GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_up_p2 G_ob POST_OK VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_up_n2 G_up_s1 POST_OK GND GND N w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_ui_p POST_OK_G G_ob VDD VDD P w=0.66u l=0.18u m=1 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+MG_ui_n POST_OK_G G_ob GND GND N w=0.44u l=0.18u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+.ends stdp18_clip_guard
+
+.subckt stdp18_ref_bank VW_MIN VW_MAX PBIAS VWRITE_LO VWRITE_HI VINIT NBIAS VDD GND
+MB_nb_p NBIAS PBIAS VDD VDD P w=4u l=2u m=16 ad=2p as=2p pd=9u ps=9u
+MB_nb_n NBIAS NBIAS GND GND N w=2u l=2u m=8 ad=1p as=1p pd=5u ps=5u
+MB_lo_tail B_lo_t NBIAS GND GND N w=4u l=1u m=1 ad=2p as=2p pd=9u ps=9u
+MB_lo_in1 B_lo_a B_bmin B_lo_t GND N w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_lo_in2 B_lo_x VW_MIN B_lo_t GND N w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_lo_p1 B_lo_a B_lo_a VDD VDD P w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_lo_p2 B_lo_x B_lo_a VDD VDD P w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_lo_outp B_bmin B_lo_x VDD VDD P w=12u l=0.78u m=1 ad=6p as=6p pd=25u ps=25u
+MB_lo_outn B_bmin NBIAS GND GND N w=6u l=0.78u m=2 ad=3p as=3p pd=13u ps=13u
+CB_lo_comp_1 B_lo_x B_bmin 64f
+CB_lo_comp_2 B_lo_x B_bmin 64f
+MB_hi_tail B_hi_t NBIAS GND GND N w=4u l=1u m=1 ad=2p as=2p pd=9u ps=9u
+MB_hi_in1 B_hi_a B_bmax B_hi_t GND N w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_hi_in2 B_hi_x VW_MAX B_hi_t GND N w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_hi_p1 B_hi_a B_hi_a VDD VDD P w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_hi_p2 B_hi_x B_hi_a VDD VDD P w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_hi_outp B_bmax B_hi_x VDD VDD P w=12u l=0.78u m=1 ad=6p as=6p pd=25u ps=25u
+MB_hi_outn B_bmax NBIAS GND GND N w=6u l=0.78u m=2 ad=3p as=3p pd=13u ps=13u
+CB_hi_comp_1 B_hi_x B_bmax 64f
+CB_hi_comp_2 B_hi_x B_bmax 64f
+MB_mid_tail B_mid_t NBIAS GND GND N w=4u l=1u m=1 ad=2p as=2p pd=9u ps=9u
+MB_mid_in1 B_mid_a VINIT B_mid_t GND N w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_mid_in2 B_mid_x B_tapmid B_mid_t GND N w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_mid_p1 B_mid_a B_mid_a VDD VDD P w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_mid_p2 B_mid_x B_mid_a VDD VDD P w=4u l=0.78u m=1 ad=2p as=2p pd=9u ps=9u
+MB_mid_outp VINIT B_mid_x VDD VDD P w=12u l=0.78u m=1 ad=6p as=6p pd=25u ps=25u
+MB_mid_outn VINIT NBIAS GND GND N w=6u l=0.78u m=2 ad=3p as=3p pd=13u ps=13u
+CB_mid_comp_1 B_mid_x VINIT 64f
+CB_mid_comp_2 B_mid_x VINIT 64f
+RB_lo B_bmin VWRITE_LO 5993.07916107
+RB_midlo VWRITE_LO B_tapmid 23999.2477697
+RB_midhi B_tapmid VWRITE_HI 23999.2477697
+RB_hi VWRITE_HI B_bmax 5993.07916107
+CB_nb_1 NBIAS GND 64f
+CB_nb_2 NBIAS GND 64f
+CB_nb_3 NBIAS GND 64f
+CB_nb_4 NBIAS GND 64f
+CB_nb_5 NBIAS GND 64f
+CB_nb_6 NBIAS GND 64f
+CB_nb_7 NBIAS GND 64f
+CB_nb_8 NBIAS GND 64f
+CB_lo_1 B_bmin GND 64f
+CB_lo_2 B_bmin GND 64f
+CB_lo_3 B_bmin GND 64f
+CB_lo_4 B_bmin GND 64f
+CB_hi_1 B_bmax GND 64f
+CB_hi_2 B_bmax GND 64f
+CB_hi_3 B_bmax GND 64f
+CB_hi_4 B_bmax GND 64f
+CB_init_1 VINIT GND 64f
+CB_init_2 VINIT GND 64f
+CB_init_3 VINIT GND 64f
+CB_init_4 VINIT GND 64f
+CB_wl_1 VWRITE_LO GND 64f
+CB_wl_2 VWRITE_LO GND 64f
+CB_wh_1 VWRITE_HI GND 64f
+CB_wh_2 VWRITE_HI GND 64f
+.ends stdp18_ref_bank
+
+.subckt stdp18_trace_ref_pre VINIT PBIAS VLEAK VG0 PTR VDD GND
+MR_vg_p R_vgraw R_vgraw VINIT VDD P w=0.44u l=2u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MR_vg_n R_vgraw VLEAK GND GND N w=1.02u l=4u m=12 ad=0.51p as=0.51p pd=3.04u ps=3.04u
+MR_vgdrive_tail R_vgdrive_t PBIAS VDD VDD P w=4u l=1u m=8 ad=2p as=2p pd=9u ps=9u
+MR_vgdrive_p1 R_vgdrive_a VG0 R_vgdrive_t VDD P w=8u l=0.78u m=2 ad=4p as=4p pd=17u ps=17u
+MR_vgdrive_p2 R_vgdrive_x R_vgraw R_vgdrive_t VDD P w=8u l=0.78u m=2 ad=4p as=4p pd=17u ps=17u
+MR_vgdrive_n1 R_vgdrive_a R_vgdrive_a GND GND N w=8u l=0.78u m=1 ad=4p as=4p pd=17u ps=17u
+MR_vgdrive_n2 R_vgdrive_x R_vgdrive_a GND GND N w=8u l=0.78u m=1 ad=4p as=4p pd=17u ps=17u
+MR_vgdrive_outn VG0 R_vgdrive_x GND GND N w=12u l=0.38u m=2 ad=6p as=6p pd=25u ps=25u
+MR_vgdrive_outp VG0 PBIAS VDD VDD P w=8u l=0.78u m=16 ad=4p as=4p pd=17u ps=17u
+CR_vgdrive_comp_1 R_vgdrive_x VG0 64f
+CR_vgdrive_comp_2 R_vgdrive_x VG0 64f
+MR_ptr_n PTR VLEAK GND GND N w=1.02u l=4u m=4 ad=0.51p as=0.51p pd=3.04u ps=3.04u
+MR_ptr_p PTR PTR VDD VDD P w=0.66u l=3u m=4 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+CR_vg_1 VG0 GND 64f
+CR_vg_2 VG0 GND 64f
+CR_ptr_1 PTR GND 64f
+CR_ptr_2 PTR GND 64f
+.ends stdp18_trace_ref_pre
+
+.subckt stdp18_trace_ref_post VWRITE_HI PBIAS VLEAK VG0 PTR VDD GND
+MR_vg_p R_vgraw R_vgraw VWRITE_HI VDD P w=0.44u l=2u m=1 ad=0.22p as=0.22p pd=1.88u ps=1.88u
+MR_vg_n R_vgraw VLEAK GND GND N w=1.02u l=4u m=10 ad=0.51p as=0.51p pd=3.04u ps=3.04u
+MR_vgdrive_tail R_vgdrive_t PBIAS VDD VDD P w=4u l=1u m=8 ad=2p as=2p pd=9u ps=9u
+MR_vgdrive_p1 R_vgdrive_a VG0 R_vgdrive_t VDD P w=8u l=0.78u m=2 ad=4p as=4p pd=17u ps=17u
+MR_vgdrive_p2 R_vgdrive_x R_vgraw R_vgdrive_t VDD P w=8u l=0.78u m=2 ad=4p as=4p pd=17u ps=17u
+MR_vgdrive_n1 R_vgdrive_a R_vgdrive_a GND GND N w=8u l=0.78u m=1 ad=4p as=4p pd=17u ps=17u
+MR_vgdrive_n2 R_vgdrive_x R_vgdrive_a GND GND N w=8u l=0.78u m=1 ad=4p as=4p pd=17u ps=17u
+MR_vgdrive_outn VG0 R_vgdrive_x GND GND N w=12u l=0.38u m=2 ad=6p as=6p pd=25u ps=25u
+MR_vgdrive_outp VG0 PBIAS VDD VDD P w=8u l=0.78u m=16 ad=4p as=4p pd=17u ps=17u
+CR_vgdrive_comp_1 R_vgdrive_x VG0 64f
+CR_vgdrive_comp_2 R_vgdrive_x VG0 64f
+MR_ptr_n PTR VLEAK GND GND N w=1.02u l=4u m=4 ad=0.51p as=0.51p pd=3.04u ps=3.04u
+MR_ptr_p PTR PTR VDD VDD P w=0.66u l=3u m=4 ad=0.33p as=0.33p pd=2.32u ps=2.32u
+CR_vg_1 VG0 GND 64f
+CR_vg_2 VG0 GND 64f
+CR_ptr_1 PTR GND 64f
+CR_ptr_2 PTR GND 64f
+.ends stdp18_trace_ref_post
+
+
+* Crosspoint: row/column traces and shared control/ref bank are external.
+.subckt crosspoint18_v02 PRE_SPIKE PRE_E PRE_EB POST_E POST_EB TR_PRE TR_POST PRE_OK POST_OK LEARN LEARNB RSTB VWRITE_LO VWRITE_HI VINIT VW VMEM READY NBIAS VSRC VDD GND
+XGUARD VW VWRITE_LO VWRITE_HI PRE_OK POST_OK NBIAS PRE_OK_G POST_OK_G VDD GND stdp18_clip_guard
+XSTORE PRE_E PRE_EB POST_E POST_EB TR_PRE TR_POST PRE_OK_G POST_OK_G LEARN LEARNB RSTB VWRITE_LO VWRITE_HI VINIT VW VDD GND stdp18_v02
+XSYN PRE_SPIKE VW VMEM READY NBIAS VSRC VDD GND syn18_v02
+.ends crosspoint18_v02
+
+* Single-pair bench wrapper: production shares the ref bank (32 CW),
+* trace-ref groups (up to four simultaneous trace resets) and row/column trace.
+.subckt pair18_v02 PRE_SPIKE POST_SPIKE LEARN_EN W_RST READY PBIAS VLEAK VREF VW_MIN VW_MAX VW VMEM VDD GND
+XCTRL LEARN_EN READY W_RST LEARN LEARNB RSTB VDD GND stdp18_ctrl
+XREF VW_MIN VW_MAX PBIAS WLO WHI WI NB VDD GND stdp18_ref_bank
+XBUDGET PBIAS VSRC VDD GND syn18_current_budget
+XRPRE WI PBIAS VLEAK VGP PTRP VDD GND stdp18_trace_ref_pre
+XRPOST WHI PBIAS VLEAK VGO PTRO VDD GND stdp18_trace_ref_post
+XTP PRE_SPIKE LEARN VGP PTRP PBIAS VREF PE PEB TP VP VDD GND stdp18_trace
+XTO POST_SPIKE LEARN VGO PTRO PBIAS VREF OE OEB TO VO VDD GND stdp18_trace
+XX PRE_SPIKE PE PEB OE OEB TP TO VP VO LEARN LEARNB RSTB WLO WHI WI VW VMEM READY NB VSRC VDD GND crosspoint18_v02
+.ends pair18_v02
+

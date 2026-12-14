@@ -1,0 +1,5 @@
+cell,instance,device,PLUS,MINUS,W_um,L_um,m,R_eff_ohm,R_input_ohm
+stdp18_ref_bank,RB_lo,lpph,B_bmin,VWRITE_LO,3.0,16.2,1,5993.07916107,6000
+stdp18_ref_bank,RB_midlo,lpph,VWRITE_LO,B_tapmid,3.0,66.24,1,23999.2477697,24000
+stdp18_ref_bank,RB_midhi,lpph,B_tapmid,VWRITE_HI,3.0,66.24,1,23999.2477697,24000
+stdp18_ref_bank,RB_hi,lpph,VWRITE_HI,B_bmax,3.0,16.2,1,5993.07916107,6000

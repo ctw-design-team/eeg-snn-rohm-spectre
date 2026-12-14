@@ -1,0 +1,11 @@
+corner,label,seconds,warning_count,npoints
+FF,limited DC reverse,22.3876,4,41
+FF,limited Q pulse,60.463,4,7054
+FF,limited AC32 0.01,1.744,4,5
+FF,limited OP32 0.01,1.8132,4,1
+FF,limited AC32 0.659,0.6936,4,5
+FF,limited OP32 0.659,0.6095,4,1
+FF,limited AC32 0.809,0.4803,4,5
+FF,limited OP32 0.809,0.4229,4,1
+FF,limited AC32 1.15,1.7033,4,5
+FF,limited OP32 1.15,1.6733,4,1

@@ -1,0 +1,3 @@
+Final generated pair18_v02 DC preset OP success.
+Exported syn18_v02+syn18_current_budget Q first pulse 7.382540 fC.
+Exported stdp18_clip_guard+stdp18_v02 dVW -7.362838 mV.
