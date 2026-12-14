@@ -37,7 +37,7 @@ Chỉ C_VREF_BUF từ 6 lên 7 pF. So sánh 30 tổ hợp netlist, 1 thay đổi
 | SF | 6.370 | 9.889 | 11.869 | 2.126 | 26.085 | 4.004 | 89.869 | 89.895 | 95.228 | 95.515 | 10 |
 | FS | 5.789 | 10.116 | 9.781 | 2.526 | 24.827 | 4.446 | 89.930 | 89.949 | 80.988 | 81.216 | 10 |
 
-Đối chứng FF tại cùng maxstep 0,125 ns: r5 6 pF = 15,071 mVpp (FAIL), C7 7 pF = 13,760 mVpp (PASS), dự phòng khoảng 1,240 mV so với giới hạn 15 mVpp. FF tại maxstep 0,125 ns: 13,759776 mVpp; 0,0625 ns: 13,732542 mVpp; dung sai chặt 0,125 ns: 13,711831 mVpp. FS FWHM 8 LIF maxstep 0,0625 ns là 81,098–81,143 ns. Cả 5 corner startup 0→VDD trong 1 µs, reset nhả 40 µs, không spike giả, 8/8 phát đúng một spike sau kích. PM series voltage-injection ở gate MOS hồi tiếp âm, reset giữ và nhả. Gate 7–9 dùng guardrail VREF <15 mVpp; PBIAS/VLEAK báo đo, ngưỡng riêng harness gốc chưa tìm được. Chi tiết từng Gate có trong `Gate50.csv` của hồ sơ mô phỏng lưu riêng tư; không đính kèm file này lên repo.
+Đối chứng FF tại cùng maxstep 0,125 ns: r5 6 pF = 15,071 mVpp (FAIL), C7 7 pF = 13,760 mVpp (PASS), dự phòng khoảng 1,240 mV so với giới hạn 15 mVpp. FF tại maxstep 0,125 ns: 13,759776 mVpp; 0,0625 ns: 13,732542 mVpp; dung sai chặt 0,125 ns: 13,711831 mVpp. FS FWHM 8 LIF maxstep 0,0625 ns là 81,098–81,143 ns. Cả 5 corner startup 0→VDD trong 1 µs, reset nhả 40 µs, không spike giả, 8/8 phát đúng một spike sau kích. PM series voltage-injection ở gate MOS hồi tiếp âm, reset giữ và nhả. Gate 7–9 dùng guardrail VREF <15 mVpp; PBIAS/VLEAK báo đo, ngưỡng riêng harness gốc chưa tìm được. Chi tiết từng Gate có trong `csv/Gate50.csv` của gói ZIP bàn giao ở mục 8.
 
 ## 3. Fan-out
 
@@ -80,7 +80,7 @@ C_PAR_MEM = 50 fF song song C_MEM=100 fF; C_LOAD vẫn 20 fF (các stress không
 | FF | 0 | 7 | 7, 14, 21 | 7, 7 | 107.691 | 107.913 | 18.906 | PASS |
 | FF | 50 | 9 | 9, 18 | 9 | 107.656 | 107.656 | 15.021 | PASS |
 
-24 xung PWL 200nA, width ở 50%=100ns, period 500ns, cạnh 1ns. 6/6 PASS: 7 xung đầu với tụ rời 100fF, 9 xung với tụ 150fF. `Stair_steps.csv` trong hồ sơ mô phỏng lưu riêng tư chứa giá trị VMEM trước/cuối mỗi input pulse.
+24 xung PWL 200nA, width ở 50%=100ns, period 500ns, cạnh 1ns. 6/6 PASS: 7 xung đầu với tụ rời 100fF, 9 xung với tụ 150fF. `csv/Stair_steps.csv` trong gói ZIP bàn giao ở mục 8 chứa giá trị VMEM trước/cuối mỗi input pulse.
 
 ## 5. Góc chéo và L2
 
@@ -142,15 +142,16 @@ Offset chỉ là V_OFF DC nối tiếp gate ML_IN_P (alias MP_IN_P). Full .dc sw
 
 ## 8. Hồ sơ và NDA
 
-CSV chứa số đo đầy đủ, trace các ca trọng yếu, script tái lập và netlist circuit-only. Không xuất model card gốc/chuyển đổi, PDK, raw log hoặc thông tin lab. Phiên mô phỏng ban đầu không commit/push. Bản cập nhật GitHub 14/12 chỉ lưu bản sao số liệu tổng hợp Markdown theo yêu cầu của người thực hiện; không đính kèm ZIP, netlist, raw waveform, script, PDK hay model. Cảnh báo model-check có trong log riêng, không tự sửa card. Chỉ hai phương án testbench ngoài baseline (R scale và offset) theo yêu cầu, không thay mạch sản xuất. Bản C7 giữ nguyên; nếu 80–120ns là yêu cầu tại R ±15%, phải xử lý timer-bias/tolerance ở một revision riêng trước khi freeze. Có thể mang ứng viên lên lab để đối chiếu Spectre nhưng không tô xanh stress toàn bộ.
+CSV chứa số đo đầy đủ, trace các ca trọng yếu, script tái lập và netlist circuit-only. Không xuất model card gốc/chuyển đổi, PDK, raw log hoặc thông tin lab. Phiên mô phỏng ban đầu không commit/push. Theo xác nhận bổ sung của người thực hiện, repo **private** lưu workbook và gói ZIP bàn giao đã kiểm tra: CSV/waveform số liệu do dự án tạo, đồ thị, netlist circuit-only và script tự viết. Không chứa PDK, model card gốc/chuyển đổi, SKILL, rule deck, GDS hay raw simulator log; script tái lập chỉ nạp archive được cấp phép tại môi trường riêng. Cảnh báo model-check có trong log riêng, không tự sửa card. Chỉ hai phương án testbench ngoài baseline (R scale và offset) theo yêu cầu, không thay mạch sản xuất. Bản C7 giữ nguyên; nếu 80–120ns là yêu cầu tại R ±15%, phải xử lý timer-bias/tolerance ở một revision riêng trước khi freeze. Có thể mang ứng viên lên lab để đối chiếu Spectre nhưng không tô xanh stress toàn bộ.
 
-### Hồ sơ riêng tư và fingerprint
+### Hồ sơ bàn giao và fingerprint
 
 - SHA-256 mã dựng baseline của dự án: `71a5b1132e2e4664e4d58b0d6020be4644366d186e4c6879af49a3d66540feb7`
-- Fingerprint archive/model nguồn được giữ trong hồ sơ riêng tư, không đưa lên repo.
-- Workbook: `ROHM180_StageA_Stress_Results_2026-12-14.xlsx`.
-- Báo cáo gốc: `STAGE_A7_STRESS_REPORT_2026-12-14.md`.
-- Gói tái lập riêng tư: `ROHM180_LIF18_StageA7_Stress_2026-12-14.zip`.
+- Fingerprint archive/model nguồn có trong hồ sơ gốc để đối chiếu tính toàn vẹn; không chứa file archive hoặc model card.
+- Workbook 13 tab: [ROHM180_StageA_Stress_Results_2026-12-14.xlsx](../artifacts/stage_a/2026-12-14/ROHM180_StageA_Stress_Results_2026-12-14.xlsx). SHA-256: `5ec3bd54dd399cdea082ee2134ff9baaa76ea55ad8c6eda30533a248358aa2ba`.
+- Báo cáo gốc: `STAGE_A7_STRESS_REPORT_2026-12-14.md`, có trong ZIP; bản Markdown này phân tách rõ kết quả ngspice và Spectre.
+- Gói bàn giao 36 file: [ROHM180_LIF18_StageA7_Stress_2026-12-14.zip](../artifacts/stage_a/2026-12-14/ROHM180_LIF18_StageA7_Stress_2026-12-14.zip). SHA-256: `b31a0bd4675afb91a1ea6391eb32451caafe0d0f16671065e34e2939579b5c07`.
+- Xác minh ZIP mở được, CRC PASS; workbook trong ZIP trùng byte với workbook riêng. Cả hai file đã được kiểm tra trước khi đưa lên repo.
 
 
 
