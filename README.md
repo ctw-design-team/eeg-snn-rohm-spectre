@@ -28,6 +28,12 @@ L4 sử dụng đếm spike 8 bit bão hòa, argmax, VALID/TIE/OVERFLOW. SPI mod
 
 Chi tiết: [PROGRESS.md](PROGRESS.md) · [CHANGELOG.md](CHANGELOG.md).
 
+## Cập nhật lab 14/12/2026 — Stage A
+
+- Schematic `bias18_v02` và `lif18_v02` đã dựng trong `tai_eeg_snn`; 5 lỗi audit đã sửa theo ghi nhận phiên lab.
+- `tb_bias18_v02`: Spectre DC 5 corner, 0 errors theo log người thực hiện; 9/9 chỉ tiêu dòng/áp tại TT/SS/FF đạt ±5%. SF/FS còn sai lệch; startup transient, `tb_lif18_5func` và sign-off physical vẫn đang chờ. Nhãn `VW_MIN`/`VW_MAX` trong testbench cần đảo lại.
+- Chi tiết cấu hình, số liệu 5 corner, lưu ý layout và việc tiếp theo: [Stage A Progress Log — 14/12/2026](docs/stage_a_bias18_lif18_log_2026-12-14.md).
+
 ## Cấu trúc
 
 - `lab/`: DC summary do dự án đo và checklist, không chứa PDK.
