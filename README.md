@@ -33,6 +33,7 @@ Chi tiết: [PROGRESS.md](PROGRESS.md) · [CHANGELOG.md](CHANGELOG.md).
 - Schematic `bias18_v02` và `lif18_v02` đã dựng trong `tai_eeg_snn`; 5 lỗi audit đã sửa theo ghi nhận phiên lab.
 - `tb_bias18_v02`: Spectre DC 5 corner, 0 errors theo log người thực hiện; 9/9 chỉ tiêu dòng/áp tại TT/SS/FF đạt ±5%. SF/FS còn sai lệch; startup transient, `tb_lif18_5func` và sign-off physical vẫn đang chờ. Nhãn `VW_MIN`/`VW_MAX` trong testbench cần đảo lại.
 - Chi tiết cấu hình, số liệu 5 corner, lưu ý layout và việc tiếp theo: [Stage A Progress Log — 14/12/2026](docs/stage_a_bias18_lif18_log_2026-12-14.md).
+- Kiểm chứng ngspice 44.2 riêng (ứng viên `r5-C7` trên bộ dựng nội bộ): **10/10 Gate danh định (50/50)**, Gate 9 FF ripple VREF 13,760 mVpp tại maxstep 0,125 ns. Fan-out, dòng mạnh, tích lũy xung, góc chéo và offset đều đạt trong các ca đã đo; **stress HOLD** do TT ×R=0,85 có FWHM 78,700–78,937 ns, dưới 80 ns. Chưa phải kết quả Spectre LIF hoặc sign-off. [Bảng kết quả stress ngspice — 14/12/2026](docs/stage_a_ngspice_stress_2026-12-14.md).
 
 ## Cấu trúc
 

@@ -50,3 +50,11 @@
 2. Chạy **Startup Transient 5 corners** cho `tb_bias18_v02` (`vpwl` ramp `1 µs`, `tran stop = 60u`).
 3. Dựng và chạy **`tb_lif18_5func`** (kết hợp `bias18_v02` + `lif18_v02`, 5 chức năng `L1–L5`, ripple 8-LIF, cross-corners).
 4. Khóa schematic + thêm tie-off dummy → bàn giao Layout & cập nhật Google Sheet Tracker.
+
+## 6. Đối chiếu bổ sung ngspice 44.2 (14/12/2026)
+
+- Báo cáo riêng: [Stress-Test Giai đoạn A — ứng viên r5-C7](stage_a_ngspice_stress_2026-12-14.md).
+- Đây là **mô phỏng pre-layout trên bộ dựng nội bộ**, không thay thế schematic gốc Cadence hoặc kết quả Spectre DC ở mục 3. `C_VREF_BUF = 7 pF` đạt 10/10 Gate danh định (50/50 Gate × corner); Gate 9 đạt 5/5 với FF ripple 13,760 mVpp ở maxstep 0,125 ns.
+- Stress fan-out 10/10, dòng mạnh 6/6, tích lũy 6/6, góc chéo 2/2, offset ±10 mV 4/4. Sai số điện trở 4/4 vẫn hoạt động, nhưng chỉ 3/4 đạt FWHM 80–120 ns; TT ×0,85 cho 78,700–78,937 ns và các lượt kiểm tra mịn cũng dưới 80 ns.
+- **Trạng thái Giai đoạn A: HOLD đối với stress ±15% điện trở**. Giữ C7 để đối chiếu lab; chưa ký freeze/pre-layout sign-off. Startup Spectre và `tb_lif18_5func` ở mục 5 vẫn là việc cần chạy. Ước tính 42,21 mA cho 58 lõi là phép nhân dòng đỉnh riêng lẻ, không phải phép đo toàn chip.
+- Repo chỉ lưu tài liệu kết quả tổng hợp; hồ sơ CSV/waveform/netlist/script và PDK/model tiếp tục giữ riêng tư.
