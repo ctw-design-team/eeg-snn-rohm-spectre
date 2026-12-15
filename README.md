@@ -1,6 +1,6 @@
 # CTW EEG/SNN — ROHM180 4-layer 2D patch classifier
 
-**Cập nhật 15/12/2026 (VN).** Dự án chuyển từ EEG 1D sang benchmark nhận diện chữ số viết tay 2D 0–9. Công nghệ mục tiêu ROHM 180 nm, core 1.8 V, I/O 3.3 V. Chưa tape-out; chưa có kết quả Spectre lõi LIF18, STDP hoặc full-chip.
+**Cập nhật 15/12/2026 (VN).** Dự án chuyển từ EEG 1D sang benchmark nhận diện chữ số viết tay 2D 0–9. Công nghệ mục tiêu ROHM 180 nm, core 1.8 V, I/O 3.3 V. Stage A đã khóa sau kiểm chứng Spectre pre-layout ở 5 góc. Bước tiếp theo là dựng schematic Stage B Rev E.
 
 ## Kiến trúc đã chốt
 
@@ -15,12 +15,12 @@ Input 12 × 12 px = 144, 16 patch 3 × 3 không chồng lấp. 58 LIF cho ba t�
 
 L4 sử dụng đếm spike 8 bit bão hòa, argmax, VALID/TIE/OVERFLOW. SPI mode 0, CLK 50 MHz, dự kiến 28 pad (bao gồm IOVDD 3.3 V/IOVSS).
 
-## Trạng thái 12/12/2026
+## Tiến độ (Stage A cập nhật 15/12/2026, các dòng khác theo mốc 12/12/2026)
 
 | Khối | Trạng thái | Bằng chứng / việc còn lại |
 |---|---|---|
 | Bước 0 MOS | ĐANG THỰC HIỆN | ID–VGS tại 3 corner đã có thật; chưa đủ dcOp/ID–VDS, AC MIM, DRC/LVS/PEX |
-| Bước 1 LIF18 V0.2 | PRE-DESIGN | Excel dự toán; cần kiểm tra bias, headroom, timing và 5 test Spectre |
+| Stage A · `bias18_v02` + `lif18_v02` | **LOCKED / SPECTRE PASS 5/5 CORNERS** | [Sign-off pre-layout 15/12/2026](stage_a_bias18_lif18/STAGE_A_SPECTRE_SIGNOFF_2026-12-15.md) · L1–L5, FWHM_2 84.66–105.9 ns |
 | RTL V0.3 | ĐÓNG BĂNG logic | Icarus 6/6 PASS; Yosys generic check 0 lỗi, chưa mapped ROHM |
 | Behavioral V0.3 | ỨNG VIÊN PRE-LAYOUT | 74.44% accuracy (268/360), TIE 8.61%, VALID 100%; accuracy chưa đạt ≥75% |
 | Mini Spectre vectors | V0.2 chuẩn bị | Python CNT 5–0/0–8; chưa chạy Spectre hay revalidate V0.3 |
@@ -39,7 +39,8 @@ Chi tiết: [PROGRESS.md](PROGRESS.md) · [CHANGELOG.md](CHANGELOG.md).
 
 - [bias18_v02 — Cadence Spectre DC và startup 5 góc](stage_a_bias18_lif18/BIAS18_V02_SPECTRE_SIGNOFF_2026-12-15.md) · ADE XL `Interactive.4`, 0 lỗi mô phỏng. Đã sửa nhãn dây `VW_MIN` và `VW_MAX` trong `tb_bias18_v02`.
 - **DC đạt 9/9** chỉ tiêu ±5% tại TT/SS/FF. SF và FS còn sai lệch DC khi chưa trim.
-- **Startup đạt 5/5** với ramp 1 µs. VLEAK tại 40 µs khớp DC ở độ chính xác hiển thị. Đang dựng và chạy `tb_lif18_5func` để đo FWHM và kiểm tra L1–L5.
+- **Startup đạt 5/5** với ramp 1 µs. VLEAK tại 40 µs khớp DC ở độ chính xác hiển thị.
+- **L1–L5 đạt 5/5 góc** trên `tb_lif18_5func` (Interactive.7, 65 µs, 100 fF). Khóa Stage A và chuyển sang dựng schematic `syn18_v02` + `stdp18_v02` Rev E.
 
 ## Cập nhật 14/12/2026 — Progress / Stage B
 
