@@ -1,6 +1,6 @@
 # CTW EEG/SNN — ROHM180 4-layer 2D patch classifier
 
-**Cập nhật 15/12/2026 (VN).** Dự án chuyển từ EEG 1D sang benchmark nhận diện chữ số viết tay 2D 0–9. Công nghệ mục tiêu ROHM 180 nm, core 1.8 V, I/O 3.3 V. Stage A đã khóa sau kiểm chứng Spectre pre-layout ở 5 góc. Bước tiếp theo là dựng schematic Stage B Rev E.
+**Cập nhật 15/12/2026 (VN).** Dự án chuyển từ EEG 1D sang benchmark nhận diện chữ số viết tay 2D 0–9. Công nghệ mục tiêu ROHM 180 nm, core 1.8 V, I/O 3.3 V. Stage A đã khóa sau kiểm chứng Spectre pre-layout ở 5 góc. Synapse Rev E đạt 5/5 góc transient trên Spectre. Bước tiếp theo là dựng và xác minh `stdp18_v02`.
 
 ## Kiến trúc đã chốt
 
@@ -42,16 +42,22 @@ Chi tiết: [PROGRESS.md](PROGRESS.md) · [CHANGELOG.md](CHANGELOG.md).
 - **Startup đạt 5/5** với ramp 1 µs. VLEAK tại 40 µs khớp DC ở độ chính xác hiển thị.
 - **L1–L5 đạt 5/5 góc** trên `tb_lif18_5func` (Interactive.7, 65 µs, 100 fF). Khóa Stage A và chuyển sang dựng schematic `syn18_v02` + `stdp18_v02` Rev E.
 
-## Cập nhật 14/12/2026 — Progress / Stage B
+## Stage B Rev E — 15/12/2026
 
-**Stage B Pre-design Rev E hoàn tất (ngspice 44.2) — Đạt điều kiện dựng schematic trên Cadence Virtuoso (`tai_eeg_snn`), CHƯA freeze layout / CHƯA Spectre sign-off.**
+- [`syn18_v02` + `syn18_current_budget` · Spectre transient PASS 5/5](stage_b_syn18_stdp18_revE/SYN18_V02_SPECTRE_SIGNOFF_2026-12-15.md) · ADE XL Interactive.0, 0 lỗi. I_LEAK_32 lớn nhất 916.4 pA tại FF 125 °C, dưới 1 nA. RATIO_SW đạt 10.88×–11.73×.
+- Cần đối chiếu ánh xạ SF/FS và điều kiện đo I_STRONG với ngspice. Chưa xác nhận sai số dưới 0.6% cho cả năm góc.
+- Tiếp theo dựng và xác minh `stdp18_v02` Rev E. Còn đo C_load của 32 synapse và undershoot VMEM khi ghép `lif18_v02` trên Spectre.
+
+### Mốc pre-design ngspice ngày 14/12/2026
+
+**Đã hoàn tất pre-design Rev E trên ngspice 44.2. Các số liệu dưới đây thuộc mốc 14/12.**
 
 - `syn18_v02` + `stdp18_v02`: thiết kế và re-size ROHM 180 nm, core 1,8 V; kết quả 5 PVT là pre-design, không phải sign-off.
 - C_load 32 Synapse: 14.174 fF ≤ 16 fF (layout bắt buộc `shared-drain diffusion`); dòng rò FF 125 °C: 0.8826 nA ≤ 1 nA.
 - STDP 2.2: cửa sổ 4.969–5.095 µs, 150/150 điểm đúng dấu LTP/LTD (3 tầng × 5 PVT), sai lệch kẹp ≤ 0.666 mV, retention FF 1 ms trôi ≤ 7.789 mV (MIM lý tưởng).
 - CTM toàn chip: 617,482 / 6,350,400 µm² = 9.7235% ≤ 10% (dư 17,558 µm²; dự phòng hạ CW 448 fF → 400 fF nếu local density DRC căng; phương án dự phòng chưa được kiểm chứng, phải chạy lại STDP/retention trước khi đổi).
 
-**HOLD / cần xác minh trên Cadence Spectre:**
+**Các phép kiểm tra còn mở**
 
 - Undershoot VMEM = −80.2 mV tại FF (32 nhánh đồng thời): kiểm tra với `lif18_v02` thật và staggered firing trên Spectre. Không coi dòng dịch chuyển cạnh PRE là đã loại bỏ hoàn toàn.
 - Chạy ghép trực tiếp 100% POST fan-out 32 ở SS/FF với `bias18_v02` thật trên Spectre (pre-design hiện tách trace tải và 32 writer).
