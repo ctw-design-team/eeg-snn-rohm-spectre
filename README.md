@@ -1,6 +1,6 @@
 # CTW EEG/SNN — ROHM180 4-layer 2D patch classifier
 
-**Snapshot: 12/12/2026 (VN).** Dự án chuyển từ EEG 1D sang benchmark nhận diện chữ số viết tay 2D 0–9. Công nghệ mục tiêu ROHM 180 nm, core 1.8 V, I/O 3.3 V. Chưa tape-out; chưa có kết quả Spectre lõi LIF18, STDP hoặc full-chip.
+**Cập nhật 15/12/2026 (VN).** Dự án chuyển từ EEG 1D sang benchmark nhận diện chữ số viết tay 2D 0–9. Công nghệ mục tiêu ROHM 180 nm, core 1.8 V, I/O 3.3 V. Chưa tape-out; chưa có kết quả Spectre lõi LIF18, STDP hoặc full-chip.
 
 ## Kiến trúc đã chốt
 
@@ -31,9 +31,15 @@ Chi tiết: [PROGRESS.md](PROGRESS.md) · [CHANGELOG.md](CHANGELOG.md).
 ## Cập nhật lab 14/12/2026 — Stage A
 
 - Schematic `bias18_v02` và `lif18_v02` đã dựng trong `tai_eeg_snn`; 5 lỗi audit đã sửa theo ghi nhận phiên lab.
-- `tb_bias18_v02`: Spectre DC 5 corner, 0 errors theo log người thực hiện; 9/9 chỉ tiêu dòng/áp tại TT/SS/FF đạt ±5%. SF/FS còn sai lệch; startup transient, `tb_lif18_5func` và sign-off physical vẫn đang chờ. Nhãn `VW_MIN`/`VW_MAX` trong testbench cần đảo lại.
+- Kết quả DC ngày 14/12 đạt 9/9 tại TT/SS/FF. Xem cập nhật ngày 15/12 bên dưới về startup và nhãn dây.
 - Chi tiết cấu hình, số liệu 5 corner, lưu ý layout và việc tiếp theo: [Stage A Progress Log — 14/12/2026](docs/stage_a_bias18_lif18_log_2026-12-14.md).
 - Kiểm chứng ngspice 44.2 riêng (ứng viên `r5-C7` trên bộ dựng nội bộ): **10/10 Gate danh định (50/50)**, Gate 9 FF ripple VREF 13,760 mVpp tại maxstep 0,125 ns. Fan-out, dòng mạnh, tích lũy xung, góc chéo và offset đều đạt trong các ca đã đo; **stress HOLD** do TT ×R=0,85 có FWHM 78,700–78,937 ns, dưới 80 ns. Chưa phải kết quả Spectre LIF hoặc sign-off. [Bảng kết quả stress ngspice — 14/12/2026](docs/stage_a_ngspice_stress_2026-12-14.md).
+
+## Cập nhật lab 15/12/2026 — Stage A
+
+- [bias18_v02 — Cadence Spectre DC và startup 5 góc](stage_a_bias18_lif18/BIAS18_V02_SPECTRE_SIGNOFF_2026-12-15.md) · ADE XL `Interactive.4`, 0 lỗi mô phỏng. Đã sửa nhãn dây `VW_MIN` và `VW_MAX` trong `tb_bias18_v02`.
+- **DC đạt 9/9** chỉ tiêu ±5% tại TT/SS/FF. SF và FS còn sai lệch DC khi chưa trim.
+- **Startup đạt 5/5** với ramp 1 µs. VLEAK tại 40 µs khớp DC ở độ chính xác hiển thị. Đang dựng và chạy `tb_lif18_5func` để đo FWHM và kiểm tra L1–L5.
 
 ## Cập nhật 14/12/2026 — Progress / Stage B
 
