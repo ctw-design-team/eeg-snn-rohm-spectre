@@ -15,7 +15,7 @@ Input 12 × 12 px = 144, 16 patch 3 × 3 không chồng lấp. 58 LIF cho ba t�
 
 L4 sử dụng đếm spike 8 bit bão hòa, argmax, VALID/TIE/OVERFLOW. SPI mode 0, CLK 50 MHz, dự kiến 28 pad (bao gồm IOVDD 3.3 V/IOVSS).
 
-## Tiến độ (Stage A cập nhật 15/12/2026, các dòng khác theo mốc 12/12/2026)
+## Tiến độ (Stage A 15/12/2026, Stage C 16/12/2026, các dòng còn lại theo mốc 12/12/2026)
 
 | Khối | Trạng thái | Bằng chứng / việc còn lại |
 |---|---|---|
@@ -24,6 +24,7 @@ L4 sử dụng đếm spike 8 bit bão hòa, argmax, VALID/TIE/OVERFLOW. SPI mod
 | RTL V0.3 | ĐÓNG BĂNG logic | Icarus 6/6 PASS; Yosys generic check 0 lỗi, chưa mapped ROHM |
 | Behavioral V0.3 | ỨNG VIÊN PRE-LAYOUT | 74.44% accuracy (268/360), TIE 8.61%, VALID 100%; accuracy chưa đạt ≥75% |
 | Mini Spectre vectors | V0.2 chuẩn bị | Python CNT 5–0/0–8; chưa chạy Spectre hay revalidate V0.3 |
+| Stage C mini 4-layer · `18 → 4 → 4 → 2` | **ngspice-42 PASS 5/5 PVT** (TT, SS, FF, SF, FS) | [Báo cáo 16/12/2026](reports/STAGE_C_MINI_4LAYER_NGSPICE_2026-12-16.md) · Trước sign-off Spectre, xác minh `vleak_unity_buf`, kiểm tra ngân sách CTM ≤ 10% và đánh giá dòng đỉnh FF ngoại suy 54.03 mA (5.8× LIF) |
 | Physical design | CHƯA THỰC HIỆN | Chờ lab, Liberty, schematic, PVT/MC, layout |
 
 Chi tiết: [PROGRESS.md](PROGRESS.md) · [CHANGELOG.md](CHANGELOG.md).

@@ -1,0 +1,922 @@
+{
+  "corner": "SS",
+  "vdd_V": 1.62,
+  "temp_C": -40.0,
+  "n_sec": "NS",
+  "p_sec": "PS",
+  "elapsed_s": 1399.67,
+  "npoints": 33229,
+  "klu_active": true,
+  "t_stop_us": 202.58,
+  "pha0_false_spikes": {},
+  "rail_droop": {
+    "VREF": {
+      "settled_39p8us_V": 0.640374,
+      "max_droop_mV": 5.6877,
+      "max_overshoot_mV": 5.9606
+    },
+    "PBIAS": {
+      "settled_39p8us_V": 1.037035,
+      "max_droop_mV": 0.7079,
+      "max_overshoot_mV": 0.8677
+    },
+    "VWRITE_LO": {
+      "settled_39p8us_V": 0.903202,
+      "max_droop_mV": 17.1968,
+      "max_overshoot_mV": 17.4321
+    },
+    "VWRITE_HI": {
+      "settled_39p8us_V": 1.043951,
+      "max_droop_mV": 14.0929,
+      "max_overshoot_mV": 7.6681
+    },
+    "VINIT": {
+      "settled_39p8us_V": 0.972029,
+      "max_droop_mV": 4.8079,
+      "max_overshoot_mV": 5.9673
+    },
+    "VG0_PRE": {
+      "settled_39p8us_V": 0.346154,
+      "max_droop_mV": 67.281,
+      "max_overshoot_mV": 303.3822
+    },
+    "VG0_POST": {
+      "settled_39p8us_V": 0.432455,
+      "max_droop_mV": 65.5812,
+      "max_overshoot_mV": 253.4233
+    }
+  },
+  "pha1_spikes": {
+    "H1": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "H2": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "OUT": [
+      6,
+      7
+    ],
+    "total_H1": 12,
+    "total_H2": 12,
+    "total_OUT": 13
+  },
+  "stdp_metrics": {
+    "max_LTP_dVW_mV": -30.8794,
+    "max_LTD_dVW_mV": 14.4676,
+    "max_infer_drift_mV": 0.8103,
+    "l34_weights": {
+      "H2_0->OUT_0": {
+        "vw_learn_start_V": 0.971136,
+        "vw_learn_end_V": 0.940386,
+        "vw_infer_start_V": 0.949224,
+        "vw_infer_end_V": 0.950031,
+        "dvw_train_mV": -30.7496,
+        "dvw_infer_drift_mV": 0.807
+      },
+      "H2_0->OUT_1": {
+        "vw_learn_start_V": 0.971136,
+        "vw_learn_end_V": 0.985496,
+        "vw_infer_start_V": 0.996222,
+        "vw_infer_end_V": 0.996988,
+        "dvw_train_mV": 14.3609,
+        "dvw_infer_drift_mV": 0.7661
+      },
+      "H2_1->OUT_0": {
+        "vw_learn_start_V": 0.971136,
+        "vw_learn_end_V": 0.940256,
+        "vw_infer_start_V": 0.949089,
+        "vw_infer_end_V": 0.949897,
+        "dvw_train_mV": -30.8794,
+        "dvw_infer_drift_mV": 0.8078
+      },
+      "H2_1->OUT_1": {
+        "vw_learn_start_V": 0.971136,
+        "vw_learn_end_V": 0.985474,
+        "vw_infer_start_V": 0.996198,
+        "vw_infer_end_V": 0.996964,
+        "dvw_train_mV": 14.3381,
+        "dvw_infer_drift_mV": 0.7664
+      },
+      "H2_2->OUT_0": {
+        "vw_learn_start_V": 0.971136,
+        "vw_learn_end_V": 0.9856,
+        "vw_infer_start_V": 0.99633,
+        "vw_infer_end_V": 0.997096,
+        "dvw_train_mV": 14.4645,
+        "dvw_infer_drift_mV": 0.766
+      },
+      "H2_2->OUT_1": {
+        "vw_learn_start_V": 0.971136,
+        "vw_learn_end_V": 0.94091,
+        "vw_infer_start_V": 0.94977,
+        "vw_infer_end_V": 0.950576,
+        "dvw_train_mV": -30.2257,
+        "dvw_infer_drift_mV": 0.8066
+      },
+      "H2_3->OUT_0": {
+        "vw_learn_start_V": 0.971136,
+        "vw_learn_end_V": 0.985603,
+        "vw_infer_start_V": 0.996333,
+        "vw_infer_end_V": 0.9971,
+        "dvw_train_mV": 14.4676,
+        "dvw_infer_drift_mV": 0.7671
+      },
+      "H2_3->OUT_1": {
+        "vw_learn_start_V": 0.971136,
+        "vw_learn_end_V": 0.940643,
+        "vw_infer_start_V": 0.949493,
+        "vw_infer_end_V": 0.950304,
+        "dvw_train_mV": -30.4929,
+        "dvw_infer_drift_mV": 0.8103
+      }
+    },
+    "l23_weights": {
+      "H1_0->H2_0": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.965775,
+        "vw_infer_start_V": 0.975665,
+        "vw_infer_end_V": 0.976449,
+        "dvw_train_mV": -6.1781,
+        "dvw_infer_drift_mV": 0.7842
+      },
+      "H1_0->H2_1": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.965885,
+        "vw_infer_start_V": 0.975779,
+        "vw_infer_end_V": 0.976563,
+        "dvw_train_mV": -6.0684,
+        "dvw_infer_drift_mV": 0.7841
+      },
+      "H1_0->H2_2": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.976053,
+        "vw_infer_start_V": 0.986376,
+        "vw_infer_end_V": 0.987151,
+        "dvw_train_mV": 4.0997,
+        "dvw_infer_drift_mV": 0.7748
+      },
+      "H1_0->H2_3": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.976053,
+        "vw_infer_start_V": 0.986376,
+        "vw_infer_end_V": 0.987151,
+        "dvw_train_mV": 4.0994,
+        "dvw_infer_drift_mV": 0.7748
+      },
+      "H1_1->H2_0": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.965775,
+        "vw_infer_start_V": 0.975665,
+        "vw_infer_end_V": 0.976449,
+        "dvw_train_mV": -6.1781,
+        "dvw_infer_drift_mV": 0.7842
+      },
+      "H1_1->H2_1": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.965885,
+        "vw_infer_start_V": 0.975779,
+        "vw_infer_end_V": 0.976563,
+        "dvw_train_mV": -6.0684,
+        "dvw_infer_drift_mV": 0.7841
+      },
+      "H1_1->H2_2": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.976053,
+        "vw_infer_start_V": 0.986376,
+        "vw_infer_end_V": 0.987151,
+        "dvw_train_mV": 4.0997,
+        "dvw_infer_drift_mV": 0.7748
+      },
+      "H1_1->H2_3": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.976053,
+        "vw_infer_start_V": 0.986376,
+        "vw_infer_end_V": 0.987151,
+        "dvw_train_mV": 4.0994,
+        "dvw_infer_drift_mV": 0.7748
+      },
+      "H1_2->H2_0": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.976053,
+        "vw_infer_start_V": 0.986376,
+        "vw_infer_end_V": 0.987151,
+        "dvw_train_mV": 4.0993,
+        "dvw_infer_drift_mV": 0.7749
+      },
+      "H1_2->H2_1": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.976053,
+        "vw_infer_start_V": 0.986376,
+        "vw_infer_end_V": 0.987151,
+        "dvw_train_mV": 4.0993,
+        "dvw_infer_drift_mV": 0.7749
+      },
+      "H1_2->H2_2": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.965773,
+        "vw_infer_start_V": 0.975662,
+        "vw_infer_end_V": 0.976446,
+        "dvw_train_mV": -6.1807,
+        "dvw_infer_drift_mV": 0.7843
+      },
+      "H1_2->H2_3": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.965886,
+        "vw_infer_start_V": 0.97578,
+        "vw_infer_end_V": 0.976564,
+        "dvw_train_mV": -6.0679,
+        "dvw_infer_drift_mV": 0.7842
+      },
+      "H1_3->H2_0": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.976053,
+        "vw_infer_start_V": 0.986376,
+        "vw_infer_end_V": 0.987151,
+        "dvw_train_mV": 4.0993,
+        "dvw_infer_drift_mV": 0.7749
+      },
+      "H1_3->H2_1": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.976053,
+        "vw_infer_start_V": 0.986376,
+        "vw_infer_end_V": 0.987151,
+        "dvw_train_mV": 4.0993,
+        "dvw_infer_drift_mV": 0.7749
+      },
+      "H1_3->H2_2": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.965773,
+        "vw_infer_start_V": 0.975662,
+        "vw_infer_end_V": 0.976446,
+        "dvw_train_mV": -6.1807,
+        "dvw_infer_drift_mV": 0.7843
+      },
+      "H1_3->H2_3": {
+        "vw_learn_start_V": 0.971953,
+        "vw_learn_end_V": 0.965886,
+        "vw_infer_start_V": 0.97578,
+        "vw_infer_end_V": 0.976564,
+        "dvw_train_mV": -6.0679,
+        "dvw_infer_drift_mV": 0.7842
+      }
+    }
+  },
+  "pha2_inference": [
+    {
+      "true_label": 0,
+      "t_start_us": 153.93,
+      "t_end_us": 158.255,
+      "H1_spikes": [
+        4,
+        4,
+        1,
+        1
+      ],
+      "H2_spikes": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "OUT0_spikes": 3,
+      "OUT1_spikes": 2,
+      "predicted_label": 0,
+      "correct": true,
+      "fwhm_ns": [
+        90.19312586592002,
+        90.38249842568133,
+        90.02175345069227,
+        90.31482600996873,
+        90.1931258662453,
+        90.3824984292863,
+        90.02175347199685,
+        90.31482600994163,
+        89.58375234877883,
+        89.58375235617851,
+        89.87343609430312,
+        89.4238098180422,
+        89.7081325455676,
+        91.06232141671381,
+        89.506021520386,
+        89.35309101323375,
+        90.41132175059306,
+        90.5658193163213,
+        90.25725186657215,
+        90.09663297674742,
+        89.85259229834847,
+        89.97456137953209,
+        91.14388068411019
+      ]
+    },
+    {
+      "true_label": 1,
+      "t_start_us": 178.255,
+      "t_end_us": 182.58,
+      "H1_spikes": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "H2_spikes": [
+        0,
+        0,
+        3,
+        3
+      ],
+      "OUT0_spikes": 2,
+      "OUT1_spikes": 3,
+      "predicted_label": 1,
+      "correct": true,
+      "fwhm_ns": [
+        90.7107581029883,
+        90.22902496623573,
+        88.41798099262125,
+        90.25467507820721,
+        90.7107581030154,
+        90.22902622138947,
+        88.41797907144212,
+        90.25467549340243,
+        89.9079571287445,
+        89.97715695544017,
+        91.04415504373976,
+        89.75388675244159,
+        88.81456149025641,
+        89.94894424937017,
+        89.9072857532459,
+        90.18176021357715,
+        89.77378613137985,
+        89.84812985057604,
+        90.94921602626317
+      ]
+    }
+  ],
+  "pha2_pass": true,
+  "diag": {
+    "pha1_h2_times_us": [
+      [
+        42.989,
+        78.867,
+        114.749
+      ],
+      [
+        42.991,
+        78.869,
+        114.753
+      ],
+      [
+        60.869,
+        96.763,
+        132.659
+      ],
+      [
+        60.87,
+        96.764,
+        132.661
+      ]
+    ],
+    "infer_vmem": [
+      {
+        "label": 0,
+        "h2_vmem_init_V": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "h2_vmem_max_V": [
+          0.7396,
+          0.739,
+          0.5685,
+          0.5671
+        ],
+        "out_vmem_max_V": [
+          0.7199,
+          0.693
+        ]
+      },
+      {
+        "label": 1,
+        "h2_vmem_init_V": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "h2_vmem_max_V": [
+          0.6507,
+          0.6485,
+          0.7019,
+          0.7012
+        ],
+        "out_vmem_max_V": [
+          0.6929,
+          0.7188
+        ]
+      }
+    ]
+  },
+  "vmem_undershoot_min_mV": -28.543,
+  "vmem_max_V": 0.8016,
+  "spike_fwhm_min_ns": 88.164,
+  "spike_fwhm_max_ns": 124.313,
+  "ivdd_mini_peak_mA": 5.8598,
+  "ivdd_mini_avg_mA": 0.4764,
+  "ivdd_fullchip_extrap_5p8x_LIF": {
+    "peak_mA": 33.987,
+    "avg_mA": 2.763
+  },
+  "ivdd_fullchip_extrap_16x_XP": {
+    "peak_mA": 93.756,
+    "avg_mA": 7.623
+  },
+  "vw_all": {
+    "vw_l12_0_0": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_0_1": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_10_2": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976325,
+      "vw_infer_start_V": 0.98666,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2421,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_10_3": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976325,
+      "vw_infer_start_V": 0.98666,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2421,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_11_2": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976325,
+      "vw_infer_start_V": 0.98666,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2421,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_11_3": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976325,
+      "vw_infer_start_V": 0.98666,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2421,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_12_2": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976335,
+      "vw_infer_start_V": 0.98667,
+      "vw_infer_end_V": 0.98747,
+      "dvw_train_mV": 4.2514,
+      "dvw_infer_drift_mV": 0.8003
+    },
+    "vw_l12_12_3": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976335,
+      "vw_infer_start_V": 0.98667,
+      "vw_infer_end_V": 0.98747,
+      "dvw_train_mV": 4.2514,
+      "dvw_infer_drift_mV": 0.8003
+    },
+    "vw_l12_13_2": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976325,
+      "vw_infer_start_V": 0.98666,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2421,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_13_3": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976325,
+      "vw_infer_start_V": 0.98666,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2421,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_14_2": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976325,
+      "vw_infer_start_V": 0.98666,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2421,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_14_3": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976325,
+      "vw_infer_start_V": 0.98666,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2421,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_15_2": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976326,
+      "vw_infer_start_V": 0.986661,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2424,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_15_3": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976326,
+      "vw_infer_start_V": 0.986661,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2424,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_16_2": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976326,
+      "vw_infer_start_V": 0.986661,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2424,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_16_3": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976326,
+      "vw_infer_start_V": 0.986661,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2424,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_17_2": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976326,
+      "vw_infer_start_V": 0.986661,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2424,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_17_3": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976326,
+      "vw_infer_start_V": 0.986661,
+      "vw_infer_end_V": 0.987437,
+      "dvw_train_mV": 4.2424,
+      "dvw_infer_drift_mV": 0.7765
+    },
+    "vw_l12_1_0": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_1_1": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_2_0": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976182,
+      "vw_infer_start_V": 0.986511,
+      "vw_infer_end_V": 0.987286,
+      "dvw_train_mV": 4.099,
+      "dvw_infer_drift_mV": 0.7747
+    },
+    "vw_l12_2_1": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976182,
+      "vw_infer_start_V": 0.986511,
+      "vw_infer_end_V": 0.987286,
+      "dvw_train_mV": 4.099,
+      "dvw_infer_drift_mV": 0.7747
+    },
+    "vw_l12_3_0": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_3_1": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_4_0": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_4_1": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_5_0": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976182,
+      "vw_infer_start_V": 0.986511,
+      "vw_infer_end_V": 0.987286,
+      "dvw_train_mV": 4.099,
+      "dvw_infer_drift_mV": 0.7747
+    },
+    "vw_l12_5_1": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976182,
+      "vw_infer_start_V": 0.986511,
+      "vw_infer_end_V": 0.987286,
+      "dvw_train_mV": 4.099,
+      "dvw_infer_drift_mV": 0.7747
+    },
+    "vw_l12_6_0": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_6_1": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_7_0": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_7_1": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.964538,
+      "vw_infer_start_V": 0.974376,
+      "vw_infer_end_V": 0.975163,
+      "dvw_train_mV": -7.5451,
+      "dvw_infer_drift_mV": 0.7872
+    },
+    "vw_l12_8_0": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976182,
+      "vw_infer_start_V": 0.986511,
+      "vw_infer_end_V": 0.987286,
+      "dvw_train_mV": 4.099,
+      "dvw_infer_drift_mV": 0.7747
+    },
+    "vw_l12_8_1": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976182,
+      "vw_infer_start_V": 0.986511,
+      "vw_infer_end_V": 0.987286,
+      "dvw_train_mV": 4.099,
+      "dvw_infer_drift_mV": 0.7747
+    },
+    "vw_l12_9_2": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976335,
+      "vw_infer_start_V": 0.98667,
+      "vw_infer_end_V": 0.98747,
+      "dvw_train_mV": 4.2514,
+      "dvw_infer_drift_mV": 0.8003
+    },
+    "vw_l12_9_3": {
+      "vw_learn_start_V": 0.972083,
+      "vw_learn_end_V": 0.976335,
+      "vw_infer_start_V": 0.98667,
+      "vw_infer_end_V": 0.98747,
+      "dvw_train_mV": 4.2514,
+      "dvw_infer_drift_mV": 0.8003
+    },
+    "vw_l23_0_0": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.965775,
+      "vw_infer_start_V": 0.975665,
+      "vw_infer_end_V": 0.976449,
+      "dvw_train_mV": -6.1781,
+      "dvw_infer_drift_mV": 0.7842
+    },
+    "vw_l23_0_1": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.965885,
+      "vw_infer_start_V": 0.975779,
+      "vw_infer_end_V": 0.976563,
+      "dvw_train_mV": -6.0684,
+      "dvw_infer_drift_mV": 0.7841
+    },
+    "vw_l23_0_2": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.976053,
+      "vw_infer_start_V": 0.986376,
+      "vw_infer_end_V": 0.987151,
+      "dvw_train_mV": 4.0997,
+      "dvw_infer_drift_mV": 0.7748
+    },
+    "vw_l23_0_3": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.976053,
+      "vw_infer_start_V": 0.986376,
+      "vw_infer_end_V": 0.987151,
+      "dvw_train_mV": 4.0994,
+      "dvw_infer_drift_mV": 0.7748
+    },
+    "vw_l23_1_0": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.965775,
+      "vw_infer_start_V": 0.975665,
+      "vw_infer_end_V": 0.976449,
+      "dvw_train_mV": -6.1781,
+      "dvw_infer_drift_mV": 0.7842
+    },
+    "vw_l23_1_1": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.965885,
+      "vw_infer_start_V": 0.975779,
+      "vw_infer_end_V": 0.976563,
+      "dvw_train_mV": -6.0684,
+      "dvw_infer_drift_mV": 0.7841
+    },
+    "vw_l23_1_2": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.976053,
+      "vw_infer_start_V": 0.986376,
+      "vw_infer_end_V": 0.987151,
+      "dvw_train_mV": 4.0997,
+      "dvw_infer_drift_mV": 0.7748
+    },
+    "vw_l23_1_3": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.976053,
+      "vw_infer_start_V": 0.986376,
+      "vw_infer_end_V": 0.987151,
+      "dvw_train_mV": 4.0994,
+      "dvw_infer_drift_mV": 0.7748
+    },
+    "vw_l23_2_0": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.976053,
+      "vw_infer_start_V": 0.986376,
+      "vw_infer_end_V": 0.987151,
+      "dvw_train_mV": 4.0993,
+      "dvw_infer_drift_mV": 0.7749
+    },
+    "vw_l23_2_1": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.976053,
+      "vw_infer_start_V": 0.986376,
+      "vw_infer_end_V": 0.987151,
+      "dvw_train_mV": 4.0993,
+      "dvw_infer_drift_mV": 0.7749
+    },
+    "vw_l23_2_2": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.965773,
+      "vw_infer_start_V": 0.975662,
+      "vw_infer_end_V": 0.976446,
+      "dvw_train_mV": -6.1807,
+      "dvw_infer_drift_mV": 0.7843
+    },
+    "vw_l23_2_3": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.965886,
+      "vw_infer_start_V": 0.97578,
+      "vw_infer_end_V": 0.976564,
+      "dvw_train_mV": -6.0679,
+      "dvw_infer_drift_mV": 0.7842
+    },
+    "vw_l23_3_0": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.976053,
+      "vw_infer_start_V": 0.986376,
+      "vw_infer_end_V": 0.987151,
+      "dvw_train_mV": 4.0993,
+      "dvw_infer_drift_mV": 0.7749
+    },
+    "vw_l23_3_1": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.976053,
+      "vw_infer_start_V": 0.986376,
+      "vw_infer_end_V": 0.987151,
+      "dvw_train_mV": 4.0993,
+      "dvw_infer_drift_mV": 0.7749
+    },
+    "vw_l23_3_2": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.965773,
+      "vw_infer_start_V": 0.975662,
+      "vw_infer_end_V": 0.976446,
+      "dvw_train_mV": -6.1807,
+      "dvw_infer_drift_mV": 0.7843
+    },
+    "vw_l23_3_3": {
+      "vw_learn_start_V": 0.971953,
+      "vw_learn_end_V": 0.965886,
+      "vw_infer_start_V": 0.97578,
+      "vw_infer_end_V": 0.976564,
+      "dvw_train_mV": -6.0679,
+      "dvw_infer_drift_mV": 0.7842
+    },
+    "vw_l34_0_0": {
+      "vw_learn_start_V": 0.971136,
+      "vw_learn_end_V": 0.940386,
+      "vw_infer_start_V": 0.949224,
+      "vw_infer_end_V": 0.950031,
+      "dvw_train_mV": -30.7496,
+      "dvw_infer_drift_mV": 0.807
+    },
+    "vw_l34_0_1": {
+      "vw_learn_start_V": 0.971136,
+      "vw_learn_end_V": 0.985496,
+      "vw_infer_start_V": 0.996222,
+      "vw_infer_end_V": 0.996988,
+      "dvw_train_mV": 14.3609,
+      "dvw_infer_drift_mV": 0.7661
+    },
+    "vw_l34_1_0": {
+      "vw_learn_start_V": 0.971136,
+      "vw_learn_end_V": 0.940256,
+      "vw_infer_start_V": 0.949089,
+      "vw_infer_end_V": 0.949897,
+      "dvw_train_mV": -30.8794,
+      "dvw_infer_drift_mV": 0.8078
+    },
+    "vw_l34_1_1": {
+      "vw_learn_start_V": 0.971136,
+      "vw_learn_end_V": 0.985474,
+      "vw_infer_start_V": 0.996198,
+      "vw_infer_end_V": 0.996964,
+      "dvw_train_mV": 14.3381,
+      "dvw_infer_drift_mV": 0.7664
+    },
+    "vw_l34_2_0": {
+      "vw_learn_start_V": 0.971136,
+      "vw_learn_end_V": 0.9856,
+      "vw_infer_start_V": 0.99633,
+      "vw_infer_end_V": 0.997096,
+      "dvw_train_mV": 14.4645,
+      "dvw_infer_drift_mV": 0.766
+    },
+    "vw_l34_2_1": {
+      "vw_learn_start_V": 0.971136,
+      "vw_learn_end_V": 0.94091,
+      "vw_infer_start_V": 0.94977,
+      "vw_infer_end_V": 0.950576,
+      "dvw_train_mV": -30.2257,
+      "dvw_infer_drift_mV": 0.8066
+    },
+    "vw_l34_3_0": {
+      "vw_learn_start_V": 0.971136,
+      "vw_learn_end_V": 0.985603,
+      "vw_infer_start_V": 0.996333,
+      "vw_infer_end_V": 0.9971,
+      "dvw_train_mV": 14.4676,
+      "dvw_infer_drift_mV": 0.7671
+    },
+    "vw_l34_3_1": {
+      "vw_learn_start_V": 0.971136,
+      "vw_learn_end_V": 0.940643,
+      "vw_infer_start_V": 0.949493,
+      "vw_infer_end_V": 0.950304,
+      "dvw_train_mV": -30.4929,
+      "dvw_infer_drift_mV": 0.8103
+    }
+  }
+}
