@@ -2,7 +2,7 @@
 
 16/12/2026 · Cadence Virtuoso / Spectre ADE XL · thư viện `tai_eeg_snn` · ROHM 0,18 µm
 
-**Sign-off schematic 5/5 PVT cho bốn core cell.** `bias18_v02` và `lif18_v02` kế thừa hồ sơ Stage A. `syn18_v02` đạt trên testbench ghép 32 synapse với `syn18_current_budget` và LIF. `stdp18_v02` đạt trên testbench cell ở cấu hình chốt `CW = 384 fF` và `MW_isodum W/L = 440 nm/1,50 µm`. Các bảng Spectre dưới đây ghi số đọc ADE XL do nhóm lab cung cấp cho lượt này. [Hồ sơ Spectre Stage A](../stage_a_bias18_lif18/STAGE_A_SPECTRE_SIGNOFF_2026-12-15.md)
+**Sign-off schematic 5/5 PVT cho bốn core cell.** `bias18_v02` và `lif18_v02` kế thừa hồ sơ Stage A. `syn18_v02` đạt trên testbench ghép 32 synapse với `syn18_current_budget` và LIF. Nhóm lab xác nhận baseline `stdp18_v02` ở `Interactive.0` đạt 5/5 PVT. Baseline silicon được chốt ở mục 4. Các bảng Spectre dưới đây ghi số đọc ADE XL do nhóm lab cung cấp cho lượt này. [Hồ sơ Spectre Stage A](../stage_a_bias18_lif18/STAGE_A_SPECTRE_SIGNOFF_2026-12-15.md)
 
 | PVT | Cặp góc N/P | VDD (V) | Nhiệt độ (°C) |
 |---|---|---:|---:|
@@ -40,7 +40,7 @@ FWHM xung đầu nằm trong khoảng **85,26–106,6 ns**. FF cho `VMEM_MIN` th
 | SF | 1.370 V | −97.84 | +88.56 | +39.81 | 1.401 V | 347.7 |
 | FS | 1.211 V | −59.03 | +56.30 | +20.29 | 1.229 V | 378.7 |
 
-### Cấu hình chốt `Interactive.1` · `MW_isodum W/L = 440 nm/1,50 µm`
+### Thử nghiệm `Interactive.1` · `MW_isodum W/L = 440 nm/1,50 µm`
 
 0 lỗi · **PASS 5/5**.
 
@@ -52,7 +52,7 @@ FWHM xung đầu nằm trong khoảng **85,26–106,6 ns**. FF cho `VMEM_MIN` th
 | SF | 1.369 V | −90.05 | +84.68 | +21.75 | 1.386 V | 344.5 | PASS |
 | FS | 1.210 V | −53.09 | +54.17 | +10.13 | 1.222 V | 374.0 | PASS |
 
-Mức chênh biên độ LTP/LTD ở TT giảm từ 5,88 xuống **1,91 mV** (`|DV_LTP|/|DV_LTD| = 1,028` sau tối ưu). `DRIFT_20U` của cấu hình chốt nằm trong khoảng **302,0–420,4 µV**. Bước dương `DV_LEARN_OFF` sau tối ưu lớn nhất ở SF (**+21,75 mV**).
+Mức chênh biên độ LTP/LTD ở TT giảm từ 5,88 xuống **1,91 mV** (`|DV_LTP|/|DV_LTD| = 1,028` sau tối ưu). `DRIFT_20U` của `Interactive.1` nằm trong khoảng **302,0–420,4 µV**. Bước dương `DV_LEARN_OFF` sau tối ưu lớn nhất ở SF (**+21,75 mV**).
 
 ### So sánh `DV_LEARN_OFF` giữa hai lượt
 
@@ -95,11 +95,11 @@ Giữ cùng mạch, lịch và solver. Giảm `tmax` từ 30 xuống 15 ns ở T
 
 TT và FF cho cùng bộ đếm OUT ở 30 và 15 ns. Mẫu lớp 0 tại TT nghiêng về OUT1 (1, 2). Tại FF, cả hai OUT giữ bộ đếm 0 cho mẫu lớp 0. Kết quả hồi quy Stage C vì vậy vẫn là 2/5 góc phân loại đúng cả hai mẫu.
 
-Cadence sign-off trong hồ sơ này áp dụng cho hai testbench cell/mạch ghép ở phần 1–2. Mạng mini ngspice kiểm tra việc đồng bộ hai tham số đã chốt và hồi quy chức năng. Để định lượng mức khớp dạng sóng giữa hai simulator, cần chạy cùng netlist, ký sinh thiết bị và stimulus rồi so theo cùng cửa sổ đo.
+Cadence sign-off trong hồ sơ này áp dụng cho hai testbench cell/mạch ghép ở phần 1–2. Mạng mini ngspice kiểm tra hồi quy chức năng khi áp dụng kích thước `Interactive.1` lên mạng. Để định lượng mức khớp dạng sóng giữa hai simulator, cần chạy cùng netlist, ký sinh thiết bị và stimulus rồi so theo cùng cửa sổ đo.
 
-## 4. Kết luận chốt baseline Stage C
+## 4. Kết luận chốt baseline silicon Stage B/C
 
-**Baseline Stage C đã chốt** dùng `CW = 384 fF` (`6 × 64 fF`), `MW_isodum W/L = 220 nm/380 nm` và `VINIT` danh định cho cả năm góc. Mạng mini `18 → 4 → 4 → 2` đạt **5/5 PVT** trong ngspice 44.2 sau ba cặp học. Ở mỗi góc, baseline phân loại đúng cả hai mẫu và có 0 false spike trước READY. [Bảng kết quả baseline](GPT_FIX_VERIFY_A2_LEARN_CW384_2026-12-16.md#c-cw-384-ff-trên-mạng-mini)
+**Baseline silicon duy nhất cho Stage B/C** dùng `CW = 384 fF` (`6 × 64 fF`), `MW_isodum W/L = 220 nm/380 nm` và `VINIT` danh định cho cả năm góc. Nhóm lab xác nhận Cadence Spectre `Interactive.0` **PASS 5/5 PVT** với cấu hình này. Mạng mini `18 → 4 → 4 → 2` đạt **5/5 PVT** trong ngspice 44.2 sau ba cặp học. Ở mỗi góc, baseline phân loại đúng cả hai mẫu và có 0 false spike trước READY. [Bảng kết quả baseline](GPT_FIX_VERIFY_A2_LEARN_CW384_2026-12-16.md#c-cw-384-ff-trên-mạng-mini)
 
 | PVT | Lớp 0 `(OUT0, OUT1)` | Lớp 1 `(OUT0, OUT1)` | Kết quả |
 |---|---:|---:|---|
@@ -109,6 +109,10 @@ Cadence sign-off trong hồ sơ này áp dụng cho hai testbench cell/mạch gh
 | SF | (1, 0) | (0, 1) | PASS |
 | FS | (2, 1) | (1, 3) | PASS |
 
-Với `MW_isodum = 440n/1.5u` và `VINIT` danh định, cả lượt ba cặp lẫn lượt bốn cặp đều đạt 2/5 PVT. Lượt ba cặp dùng trim tại writer đạt 5/5 PVT với TT −11,5 mV, SS 0 mV, FF −20 mV, SF −15 mV và FS 0 mV.
+Ngân sách CTM danh định của baseline là **9,087%**, hoặc **9,166%** khi dự phòng thêm một MIM 5 pF. Hai con số dùng diện tích die từ frame và bảng tụ danh định. Phần diện tích bổ sung của repeater được ghi theo thiết kế trong báo cáo tổng hợp.
 
-Quyết định baseline áp dụng cho mạng mini Stage C. Kết quả sign-off Spectre `Interactive.1` ở mục 2 dùng `MW_isodum = 440n/1.5u` trên testbench cell.
+Giữ kết quả `440n/1.5u` làm số liệu trade-off. Tại cell `Interactive.1`, cấu hình này giảm `DV_LEARN_OFF` khoảng 45,37–53,19% so với baseline. Trên mạng mini, thay dummy làm thay đổi charge injection ở cạnh bật LEARN. Trước xung học đầu tiên, `VW` cao hơn baseline khoảng 11,5 mV ở TT, 19,9 mV ở FF và 14,8 mV ở SF. H2 im xung trong cả ba lượt học Class 0 tại ba góc này. Ưu thế ở tầng ra đã đảo dấu trước cạnh tắt LEARN.
+
+Với dummy `440n/1.5u` và `VINIT` danh định, cả ba cặp lẫn bốn cặp học đều đạt 2/5 PVT trên hai mẫu Stage C. Ba cặp học với mức bù `VINIT` tại writer theo góc TT −11,5 mV, SS 0 mV, FF −20 mV, SF −15 mV, FS 0 mV đạt 5/5 PVT. Các kết quả này dùng để đối chiếu với baseline silicon chốt ở trên.
+
+[Báo cáo tổng hợp mô hình hành vi và repeater](FINAL_BEHAVIORAL_AND_REPEATER_SIGNOFF_2026-12-16.md)

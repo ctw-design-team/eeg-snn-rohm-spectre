@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""CTW ROHM SNN behavioral V0.3 common-cell multi-burst pre-design, reproducible CPU experiment.
+"""CTW ROHM SNN behavioral model calibrated to the Spectre silicon baseline.
 Dependencies: python -m pip install numpy scipy scikit-learn matplotlib numba
-Run: python ctw_snn_behavior_144.py --out snn_results
-All non-measured analog parameters are hypotheses; no Spectre results.
+Run: python ctw_snn_behavior_144.py --out snn_results --corner TT
+Device-level calibration uses the sign-off measurements. Network predictions
+come from the behavioral model and its offline STDP replay.
 Times: integer ticks at 20 ns. Voltages V, currents nA, caps fF.
 Optional synaptic normalization is an offline training helper requiring
 hardware support or periodic external weight preset. --pure-stdp disables it.
@@ -14,6 +15,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import argparse, csv, json, math
 from pathlib import Path
+from typing import NamedTuple
 import numpy as np
 from scipy.ndimage import zoom
 from numba import njit
@@ -24,22 +26,47 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-EST = "[Ước lượng khởi điểm — chờ xác nhận Spectre trên lab]"
+EST = "[Mô hình hành vi hiệu chuẩn theo số đo Spectre]"
 DT_US = .020
 CMEM = 100.
-VREF, VRESET, ILEAK = .65,.10,5.
-VW_MIN,VW_MAX = .25,1.35
-CW_FF=300.
+
+
+class Corner(NamedTuple):
+    strong_nA: float
+    weak_nA: float
+    ratio_sw: float
+    fwhm_ns: float
+    dv_ltp_mV: float
+    dv_ltd_mV: float
+    drift_20us_uV: float
+    vw_min_V: float
+    vw_max_V: float
+    vref_V: float
+    ileak_nA: float
+
+
+# Synapse Interactive.0, coupled LIF FWHM_1, baseline STDP Interactive.0,
+# and the measured rails and I_5 from the Stage A bias report.
+SPECTRE = {
+    "TT": Corner(170.0, 14.76, 11.52, 93.28, -78.18, 72.30, 364.1, 1.164, 1.354, .6643, 5.053),
+    "SS": Corner(167.2, 15.37, 10.88, 88.46, -36.24, 39.63, 303.8, .8852, 1.063, .6474, 4.920),
+    "FF": Corner(165.5, 14.47, 11.44, 106.6, -118.4, 101.9, 417.3, 1.460, 1.664, .6589, 5.048),
+    "SF": Corner(160.6, 13.69, 11.73, 101.1, -97.84, 88.56, 347.7, 1.236, 1.420, .7130, 5.392),
+    "FS": Corner(180.4, 16.13, 11.19, 85.26, -59.03, 56.30, 378.7, 1.092, 1.288, .6183, 4.730),
+}
+CAL = SPECTRE["TT"]
+VRESET = .10
+VREF, ILEAK = CAL.vref_V, CAL.ileak_nA
+VW_MIN, VW_MAX = CAL.vw_min_V, CAL.vw_max_V
+CW_FF = 384.
 STDP_US=5.
 TAU_US=2.
 POST3_WIDTH=5
-POST_WIDTH_TICKS=5       # 100 ns proxy timer
-REFRACT_TICKS=7         # 140 ns minimum rising-edge separation; 100 ns high + 40 ns low
+POST_WIDTH_TICKS=5
+REFRACT_TICKS=7         # Quantized FWHM plus the model's two-tick reset margin.
 WIN_CYCLES=1024
-# Effective current from a single active crosspoint at max VW. These are
-# deliberately hypotheses, not the independent LIF 20 nA injector.
-IMAX = (250., 150., 120.)
-MINI_IMAX = (250., 250., 160.)
+IMAX = (CAL.strong_nA,) * 3
+MINI_IMAX = IMAX
 INHIBIT = (.12,.10,.60)
 L4_LEAK=5.
 L4_VREF=.70
@@ -151,10 +178,19 @@ def integrate(drive,layer,inhibit,threshold,refract,leak,shunt_ticks):
                     out[b,t,j]=True;v[j]=VRESET;ref[j]=refract-1
     return out
 
-def lif(pre,w,width,layer,window=WIN_CYCLES,threshold=None):
+def synapse_current(w, strong_nA, mask=None):
+    """Affine interpolation in normalized efficacy between the measured endpoints."""
+    weak_nA = CAL.weak_nA * strong_nA / CAL.strong_nA
+    current = weak_nA + (strong_nA - weak_nA) * w
+    return current if mask is None else np.where(mask, current, 0.)
+
+
+def lif(pre,w,width,layer,window=WIN_CYCLES,threshold=None,mask=None):
     B,tin,_=pre.shape; n=w.shape[1]; T=min(window,tin+width+2)
     imax = MINI_IMAX[layer] if (layer==0 and w.shape[0]==18 or layer==1 and w.shape[0]==4 or layer==2 and w.shape[0]==4) else IMAX[layer]
-    q=pre[:,:min(tin,T)].astype(np.float32) @ (w*imax)
+    if layer == 0 and mask is None:
+        mask = w != 0
+    q=pre[:,:min(tin,T)].astype(np.float32) @ synapse_current(w,imax,mask)
     drive=np.zeros((B,T,n),np.float32)
     k=min(q.shape[1],T-1);drive[:,1:1+k]+=q[:,:k]
     k=min(q.shape[1],max(0,T-1-width));drive[:,1+width:1+width+k]-=q[:,:k]
@@ -187,14 +223,26 @@ def pair_terms(pre,post):
 
 def forward(x,groups,weights,pulse,stagger):
     z=encode(x,groups,pulse,stagger)
-    a=lif(z,weights[0],pulse,0)
+    mask=connection(groups,weights[1].shape[1],weights[2].shape[1])[0]
+    a=lif(z,weights[0],pulse,0,mask=mask)
     b=lif(a,weights[1],POST_WIDTH_TICKS,1)
     c=lif(b,weights[2],POST3_WIDTH,2)
     return z,a,b,c
 
 def soft_step(w,m,plus,minus,eta):
-    # Normalized voltage u in [0,1]; soft asymptotes at both rails.
-    return np.where(m,np.clip(w+eta*(plus*(1-w)-minus*w),0,1),0).astype(np.float32)
+    # Factors 2 and 4 localize the measured gains at mid-range after the soft bounds.
+    ltp, ltd = stdp_gains()
+    return np.where(m,np.clip(w+2*eta*(ltp*plus*(1-w)-ltd*minus*w),0,1),0).astype(np.float32)
+
+
+def stdp_gains():
+    scale = (384. / CW_FF) / (1000 * (VW_MAX - VW_MIN))
+    return -CAL.dv_ltp_mV * scale, CAL.dv_ltd_mV * scale
+
+
+def replay_step(w, plus, minus):
+    ltp, ltd = stdp_gains()
+    return np.clip(w + 4 * ETA_OUT * (ltp * plus - ltd * minus) * w * (1 - w), .005, .995).astype(np.float32)
 
 def replay_eligibility(pre,period):
     """Causal and anti-causal traces sampled at teacher events per burst.
@@ -237,16 +285,17 @@ def supervised(pre,y,w2,period,epochs,batch,quiet):
             pp=P[ii].T@(Y[ii]*err[:,None])/len(ii)
             mm=D[ii].T@neg/len(ii)
             # Symmetric soft-bound factor; both signs vanish at rails.
-            w2=np.clip(w2+ETA_OUT*(300./CW_FF)*(pp-mm)*w2*(1-w2),.005,.995).astype(np.float32)
+            w2=replay_step(w2,pp,mm)
         if not quiet:print("Teacher epoch",ep+1,"LTP gates",errors,"wrong rival gates",wrong_events,flush=True)
     return w2
 
 def collect_hidden(X,idx,groups,w,pulse,stagger,batch,level):
     result=[]
+    mask=connection(groups,w[1].shape[1],w[2].shape[1])[0]
     for start in range(0,len(idx),batch):
         z=encode(X[idx[start:start+batch]],groups,pulse,stagger)
         for l in range(level):
-            z=lif(z,w[l],pulse if l==0 else POST_WIDTH_TICKS,l)
+            z=lif(z,w[l],pulse if l==0 else POST_WIDTH_TICKS,l,mask=mask if l==0 else None)
         result.append(z)
     return np.concatenate(result)
 
@@ -290,7 +339,7 @@ def train(X,y,idx,groups,masks,rng,pulse,stagger,epochs,batch,scale=True,quiet=F
                     else: diff=ema-ema.mean()
                     th=VREF+np.clip(.14*diff,-.035,.035)
                 else:th=None
-                post=lif(z,w[layer],pulse if layer==0 else POST_WIDTH_TICKS,layer,threshold=th)
+                post=lif(z,w[layer],pulse if layer==0 else POST_WIDTH_TICKS,layer,threshold=th,mask=masks[layer])
                 cnt=post.sum(1);active+=int(cnt.sum())
                 ema=.9*ema+.1*(cnt.mean(0)/N_BURSTS)
                 # Winner-selective plasticity. Each competing neuron can fire
@@ -308,7 +357,7 @@ def train(X,y,idx,groups,masks,rng,pulse,stagger,epochs,batch,scale=True,quiet=F
                     win=scores.argmax(1)
                     learnpost &= (np.arange(post.shape[2])[None,:]==win[:,None])[:,None,:]
                 pp,mm=pair_terms(z,learnpost)
-                w[layer]=soft_step(w[layer],masks[layer],pp/N_BURSTS,1.10*mm/N_BURSTS,(.018,.012)[layer]*(300./CW_FF))
+                w[layer]=soft_step(w[layer],masks[layer],pp/N_BURSTS,mm/N_BURSTS,(.018,.012)[layer])
                 if scale:
                     # Weak bounded column budget correction; no direct clip to rails
                     mean=(w[layer]*masks[layer]).sum(0)/masks[layer].sum(0)
@@ -339,12 +388,12 @@ def finetune_v03(X,y,tr,base,pulse,stagger,epochs,batch,scale=True):
     Frozen L1; four train-only L3 homeostatic passes; local replay STDP L4.
     Analog preset/weight programming is assumed for the offline calibration.
     """
-    global IMAX,INHIBIT,L4_VREF,SHUNT_TICKS,L4_LEAK
+    global INHIBIT,L4_VREF,SHUNT_TICKS,L4_LEAK
     # The output training configuration was frozen before the separate
     # validation-only inference bias/threshold/shunt sweep.
-    final_cfg=IMAX,INHIBIT,L4_VREF,SHUNT_TICKS,L4_LEAK
-    IMAX=(*IMAX[:2],160.); INHIBIT=(*INHIBIT[:2],.18)
-    L4_VREF=.65; SHUNT_TICKS=3; L4_LEAK=5.
+    final_cfg=INHIBIT,L4_VREF,SHUNT_TICKS,L4_LEAK
+    INHIBIT=(*INHIBIT[:2],.18)
+    L4_VREF=VREF; SHUNT_TICKS=3; L4_LEAK=ILEAK
     w=[a.copy() for a in base]
     l2=collect_hidden(X,tr,PATCHES,w,pulse,stagger,32,1)
     if scale:
@@ -366,10 +415,10 @@ def finetune_v03(X,y,tr,base,pulse,stagger,epochs,batch,scale=True):
             ng=neg/np.maximum(neg.sum(1,keepdims=True),1)
             pp=P[ii].T@(Y[ii]*err[:,None])/len(ii)
             mm=D[ii].T@ng/len(ii)
-            ww=np.clip(ww+ETA_OUT*(300./CW_FF)*(pp-mm)*ww*(1-ww),.005,.995).astype(np.float32)
+            ww=replay_step(ww,pp,mm)
         if ep%5==4 or ep==epochs-1: print("V03 train-only teacher epoch",ep+1,flush=True)
     w[2]=ww
-    IMAX,INHIBIT,L4_VREF,SHUNT_TICKS,L4_LEAK=final_cfg
+    INHIBIT,L4_VREF,SHUNT_TICKS,L4_LEAK=final_cfg
     return w
 
 def evaluate(X,y,idx,groups,w,pulse,stagger,batch):
@@ -387,7 +436,12 @@ def evaluate(X,y,idx,groups,w,pulse,stagger,batch):
                 tie=float(tie.mean()),pred=pred,counts=counts,
                 events=np.sum(layer_activity,axis=0).tolist(), winner_mean=float(counts.max(1).mean()), true_mean=float(counts[np.arange(len(idx)),y[idx]].mean()), wrong_max_mean=float(np.where(np.arange(counts.shape[1])[None,:]==y[idx,None],-1,counts).max(1).mean()))
 
-def vw(w): return VW_MIN+(VW_MAX-VW_MIN)*w
+def vw(w): return VW_MAX-(VW_MAX-VW_MIN)*w
+
+
+def retention_weights(weights, masks, delta_v_uV):
+    delta = delta_v_uV * 1e-6 / (VW_MAX - VW_MIN)
+    return [np.where(m, np.clip(w - delta, 0, 1), 0.).astype(np.float32) for w,m in zip(weights,masks)]
 def save_weights(path,w,masks):
     stats=[]
     for j,(wi,mi) in enumerate(zip(w,masks),1):
@@ -482,6 +536,13 @@ def mini_export(path,X,y,tr,rng,pulse,stagger,batch,scale):
     return patches.tolist(),cases,ev["accuracy"]
 
 def selfcheck():
+    assert abs(CAL.strong_nA / CAL.weak_nA - CAL.ratio_sw) < .015
+    np.testing.assert_allclose(synapse_current(np.array([0.,1.]),CAL.strong_nA),
+                               [CAL.weak_nA,CAL.strong_nA])
+    np.testing.assert_allclose(synapse_current(np.array([0.,1.]),CAL.strong_nA,[False,True]),
+                               [0.,CAL.strong_nA])
+    np.testing.assert_allclose(vw(np.array([0.,1.])),[VW_MAX,VW_MIN])
+    assert min(stdp_gains()) > 0 and POST_WIDTH_TICKS in (4,5,6)
     # One event before/after the exact STDP window, same-time is excluded.
     p=np.zeros((1,253,1),bool); p[0,0,0]=True
     q=np.zeros_like(p);q[0,250,0]=True
@@ -497,12 +558,14 @@ def selfcheck():
     assert neg.tolist()==[[False,False,False],[False,True,False],[False,False,False]]
     z=encode(np.ones((1,144),np.float32),PATCHES,3,3)
     assert z.sum()==144*N_BURSTS and z.shape[1]==48*N_BURSTS
-    print("Self-check: STDP ±5us cutoff, selective teacher gates, PRE burst count PASS",flush=True)
+    print("Self-check: calibration endpoints, STDP cutoff, teacher gates and PRE burst count PASS",flush=True)
 
 def main():
     global IMAX,MINI_IMAX,CW_FF,N_BURSTS,RATE,ETA_OUT,OUT_BASE,INHIBIT,HOME,HID_TARGET,PROTO,ACT_TARGET,ACT_HOME,POST3_WIDTH,L4_LEAK,L4_VREF,SHUNT_TICKS
+    global CAL,VW_MIN,VW_MAX,VREF,ILEAK,POST_WIDTH_TICKS,REFRACT_TICKS
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",default="snn_results");p.add_argument("--seed",type=int,default=SEED)
+    p.add_argument("--corner",type=str.upper,choices=SPECTRE,default="TT")
     p.add_argument("--epochs",type=int,nargs=3,default=[2,2,30])
     p.add_argument("--batch",type=int,default=16)
     p.add_argument("--bursts",type=int,choices=[12,16],default=16)
@@ -515,9 +578,9 @@ def main():
     p.add_argument("--no-proto",action="store_true")
     p.add_argument("--act-target",type=float,default=ACT_TARGET)
     p.add_argument("--act-home",type=float,default=ACT_HOME)
-    p.add_argument("--post3",type=int,choices=[5],default=5)
+    p.add_argument("--post3",type=int,choices=[4,5,6],help="optional L3 pulse width override, in ticks")
     p.add_argument("--l4-inh",type=float,default=INHIBIT[2])
-    p.add_argument("--l4-leak",type=float,default=L4_LEAK)
+    p.add_argument("--l4-leak",type=float,help="optional L4 leakage override, in nA")
     p.add_argument("--l4-vref",type=float,default=L4_VREF)
     p.add_argument("--shunt-ticks",type=int,default=SHUNT_TICKS)
     p.add_argument("--pulse",type=int,choices=[1,2,3],default=3)
@@ -525,16 +588,22 @@ def main():
     p.add_argument("--pure-stdp",action="store_true",help="disable optional offline synaptic-budget normalization")
     p.add_argument("--skip-mini",action="store_true",default=True,help="V03 does not validate the legacy mini preset")
     p.add_argument("--warm-start",type=Path,default=Path(__file__).resolve().parent/"v02_warm_start.npz")
-    p.add_argument("--imax",nargs=3,type=float,default=list(IMAX),help="assumed max synapse currents nA by layer")
-    p.add_argument("--mini-imax",nargs=3,type=float,default=list(MINI_IMAX))
-    p.add_argument("--cw",type=float,choices=[100.,150.,300.],default=300.,help="CW fF; scales learning update inversely at fixed charge")
+    p.add_argument("--imax",nargs=3,type=float,help="optional strong-current override, in nA by layer")
+    p.add_argument("--mini-imax",nargs=3,type=float,help="optional mini strong-current override, in nA by layer")
+    p.add_argument("--cw",type=float,choices=[100.,150.,300.,384.],default=384.,help="CW fF, 384 for silicon baseline")
     p.add_argument("--validation-only",action="store_true")
     p.add_argument("--load-weights",type=Path,default=None,help="reuse frozen validation-selected weights")
     args=p.parse_args()
-    if args.batch<=0 or min(args.epochs)<=0 or min(args.imax+args.mini_imax)<=0: p.error("batch, epochs, currents must be positive")
-    IMAX=tuple(args.imax); MINI_IMAX=tuple(args.mini_imax); CW_FF=args.cw
-    N_BURSTS=args.bursts; RATE=args.rate; ETA_OUT=args.eta_out; OUT_BASE=args.out_base; INHIBIT=tuple(args.inhibit)+(args.l4_inh,);HOME=args.home; HID_TARGET=args.hidden_target; PROTO=not args.no_proto; ACT_TARGET=args.act_target; ACT_HOME=args.act_home; POST3_WIDTH=args.post3; L4_LEAK=args.l4_leak; L4_VREF=args.l4_vref; SHUNT_TICKS=args.shunt_ticks
-    if not all(100<=a<=250 for a in IMAX[:2]+MINI_IMAX[:2]) or not all(80<=a<=160 for a in [IMAX[2],MINI_IMAX[2]]): p.error("Imax: hidden 100–250nA, output 80–160nA")
+    CAL=SPECTRE[args.corner]
+    IMAX=tuple(args.imax) if args.imax else (CAL.strong_nA,)*3
+    MINI_IMAX=tuple(args.mini_imax) if args.mini_imax else (CAL.strong_nA,)*3
+    if args.batch<=0 or min(args.epochs)<=0 or min(IMAX+MINI_IMAX)<=0: p.error("batch, epochs, currents must be positive")
+    VW_MIN,VW_MAX=CAL.vw_min_V,CAL.vw_max_V
+    VREF,ILEAK=CAL.vref_V,CAL.ileak_nA
+    POST_WIDTH_TICKS=round(CAL.fwhm_ns/(DT_US*1000))
+    REFRACT_TICKS=POST_WIDTH_TICKS+2
+    CW_FF=args.cw
+    N_BURSTS=args.bursts; RATE=args.rate; ETA_OUT=args.eta_out; OUT_BASE=args.out_base; INHIBIT=tuple(args.inhibit)+(args.l4_inh,);HOME=args.home; HID_TARGET=args.hidden_target; PROTO=not args.no_proto; ACT_TARGET=args.act_target; ACT_HOME=args.act_home; POST3_WIDTH=args.post3 or POST_WIDTH_TICKS; L4_LEAK=ILEAK if args.l4_leak is None else args.l4_leak; L4_VREF=args.l4_vref; SHUNT_TICKS=args.shunt_ticks
     if SHUNT_TICKS<1: p.error("shunt ticks >= 1")
     selfcheck()
     path=Path(args.out);path.mkdir(parents=True,exist_ok=True)
@@ -543,7 +612,8 @@ def main():
     print(EST,flush=True)
     print("sklearn digits 8x8 -> bilinear 12x12; RATE=",RATE,"threshold",THRESH,
           "train/val/test",len(tr),len(va),len(te),flush=True)
-    print("Slot ns",max(args.pulse,args.stagger)*20,"CW fF",CW_FF,"synapse current hypothesis",IMAX,flush=True)
+    print("Corner",args.corner,"slot ns",max(args.pulse,args.stagger)*20,"CW fF",CW_FF,
+          "strong / weak nA",CAL.strong_nA,CAL.weak_nA,flush=True)
     masks=connection(PATCHES,16,10)
     assert [int(m.sum()) for m in masks]==[288,512,160]
     if args.load_weights is None:
@@ -560,6 +630,13 @@ def main():
     if args.validation_only:
         np.savez(path/"validation_weights.npz",w0=weights[0],w1=weights[1],w2=weights[2]); (path/"validation.json").write_text(json.dumps({k:v for k,v in val.items() if k not in ("pred","counts")},indent=2)); return
     test=evaluate(X,y,te,PATCHES,weights,args.pulse,args.stagger,args.batch)
+    retention={}
+    if args.corner == "FF":
+        for direction in (-1,1):
+            delta=direction*CAL.drift_20us_uV
+            moved=retention_weights(weights,masks,delta)
+            drifted=evaluate(X,y,te,PATCHES,moved,args.pulse,args.stagger,args.batch)
+            retention[f"{delta:+g} uV"]={k:drifted[k] for k in ("accuracy","valid","tie","unique_correct_count")}
     # Separate invalid class. A no-spike classification is an error.
     cm=confusion_matrix(y[te],np.where(test["pred"]<0,10,test["pred"]),labels=list(range(11)))[:10,:]
     assert int(cm.sum())==len(te)
@@ -594,9 +671,11 @@ def main():
     (path/"metrics.json").write_text(json.dumps(dict(status=EST,dataset="sklearn load_digits 8x8 resized to 12x12; not MNIST",exploratory_test="New stratified V0.2 split reused in V0.3, test evaluation after validation selection only; the same test split was already evaluated in V0.2, so it is not a new blind external test.",
         seed=args.seed,split_seed=SPLIT_SEED,bursts=N_BURSTS,rate_encoding=RATE,eta_out=ETA_OUT,out_base=OUT_BASE,home=HOME,hid_target=HID_TARGET,warm_start="V02 frozen STDP weights; L1 frozen, L3 train-only calibration, L4 replay fine-tune",prototype_init=PROTO,activity_target=ACT_TARGET,activity_home=ACT_HOME,home_passes=HOME_PASSES,teacher_seed=TEACH_SEED,teacher_mode=TEACH_MODE,frame_scan_us=N_BURSTS*16*max(args.pulse,args.stagger)*DT_US,split={"train":len(tr),"validation":len(va),"test":len(te)},epochs=args.epochs,v03_new_training_epochs={"L1_L2":0,"L2_L3_homeostasis":HOME_PASSES,"L3_L4":args.epochs[2]},
         pulse_cycles=args.pulse,stagger_cycles=args.stagger,slot_cycles=max(args.pulse,args.stagger),
+        corner=args.corner,spectre_calibration=CAL._asdict(),silicon_MW_isodum_WL="220n/380n",
+        retention_20us_test_sensitivity=retention,
         parameters=dict(CMEM_fF=CMEM,CW_fF=CW_FF,VREF_V=VREF,VRESET_V=VRESET,ILEAK_nA=ILEAK,dt_ns=20,
                         VW_MIN=VW_MIN,VW_MAX=VW_MAX,STDP_window_us=STDP_US,tau_us=TAU_US,
-                        synapse_IMAX_nA=IMAX,mini_IMAX_nA=MINI_IMAX,training_output_config=dict(Imax_nA=160.,vref_V=.65,shunt_drop_V=.18,shunt_ticks=3,leak_nA=5.),post_width_ns=POST_WIDTH_TICKS*20,l3_post_width_ns=POST3_WIDTH*20,inhibition_V=INHIBIT,l4_leak_nA=L4_LEAK,l4_vref_V=L4_VREF,l4_shunt_ticks=SHUNT_TICKS,
+                        synapse_IMAX_nA=IMAX,mini_IMAX_nA=MINI_IMAX,training_output_config=dict(Imax_nA=IMAX[2],vref_V=VREF,shunt_drop_V=.18,shunt_ticks=3,leak_nA=ILEAK),post_width_ns=POST_WIDTH_TICKS*20,l3_post_width_ns=POST3_WIDTH*20,inhibition_V=INHIBIT,l4_leak_nA=L4_LEAK,l4_vref_V=L4_VREF,l4_shunt_ticks=SHUNT_TICKS,
                         min_rise_separation_ns=REFRACT_TICKS*20,l3_min_rise_separation_ns=(POST3_WIDTH+2)*20,optional_synaptic_scaling=not args.pure_stdp),validation=brief(val),test=brief(test),weights=stats,mini=mini),indent=2,ensure_ascii=False))
     print("Saved",path.resolve(),flush=True)
 if __name__=="__main__":main()
