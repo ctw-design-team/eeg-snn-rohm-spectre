@@ -96,3 +96,19 @@ Giữ cùng mạch, lịch và solver. Giảm `tmax` từ 30 xuống 15 ns ở T
 TT và FF cho cùng bộ đếm OUT ở 30 và 15 ns. Mẫu lớp 0 tại TT nghiêng về OUT1 (1, 2). Tại FF, cả hai OUT giữ bộ đếm 0 cho mẫu lớp 0. Kết quả hồi quy Stage C vì vậy vẫn là 2/5 góc phân loại đúng cả hai mẫu.
 
 Cadence sign-off trong hồ sơ này áp dụng cho hai testbench cell/mạch ghép ở phần 1–2. Mạng mini ngspice kiểm tra việc đồng bộ hai tham số đã chốt và hồi quy chức năng. Để định lượng mức khớp dạng sóng giữa hai simulator, cần chạy cùng netlist, ký sinh thiết bị và stimulus rồi so theo cùng cửa sổ đo.
+
+## 4. Kết luận chốt baseline Stage C
+
+**Baseline Stage C đã chốt** dùng `CW = 384 fF` (`6 × 64 fF`), `MW_isodum W/L = 220 nm/380 nm` và `VINIT` danh định cho cả năm góc. Mạng mini `18 → 4 → 4 → 2` đạt **5/5 PVT** trong ngspice 44.2 sau ba cặp học. Ở mỗi góc, baseline phân loại đúng cả hai mẫu và có 0 false spike trước READY. [Bảng kết quả baseline](GPT_FIX_VERIFY_A2_LEARN_CW384_2026-12-16.md#c-cw-384-ff-trên-mạng-mini)
+
+| PVT | Lớp 0 `(OUT0, OUT1)` | Lớp 1 `(OUT0, OUT1)` | Kết quả |
+|---|---:|---:|---|
+| TT | (2, 1) | (1, 2) | PASS |
+| SS | (3, 2) | (2, 3) | PASS |
+| FF | (1, 0) | (0, 1) | PASS |
+| SF | (1, 0) | (0, 1) | PASS |
+| FS | (2, 1) | (1, 3) | PASS |
+
+Với `MW_isodum = 440n/1.5u` và `VINIT` danh định, cả lượt ba cặp lẫn lượt bốn cặp đều đạt 2/5 PVT. Lượt ba cặp dùng trim tại writer đạt 5/5 PVT với TT −11,5 mV, SS 0 mV, FF −20 mV, SF −15 mV và FS 0 mV.
+
+Quyết định baseline áp dụng cho mạng mini Stage C. Kết quả sign-off Spectre `Interactive.1` ở mục 2 dùng `MW_isodum = 440n/1.5u` trên testbench cell.
