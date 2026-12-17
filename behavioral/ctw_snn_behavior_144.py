@@ -49,7 +49,7 @@ class Corner(NamedTuple):
 # and the measured rails and I_5 from the Stage A bias report.
 SPECTRE = {
     "TT": Corner(170.0, 14.76, 11.52, 93.28, -78.18, 72.30, 364.1, 1.164, 1.354, .6643, 5.053),
-    "SS": Corner(167.2, 15.37, 10.88, 88.46, -36.24, 39.63, 303.8, .8852, 1.063, .6474, 4.920),
+    "SS": Corner(167.2, 15.37, 10.88, 88.46, -36.24, 40.77, 303.8, .8852, 1.063, .6474, 4.920),
     "FF": Corner(165.5, 14.47, 11.44, 106.6, -118.4, 101.9, 417.3, 1.460, 1.664, .6589, 5.048),
     "SF": Corner(160.6, 13.69, 11.73, 101.1, -97.84, 88.56, 347.7, 1.236, 1.420, .7130, 5.392),
     "FS": Corner(180.4, 16.13, 11.19, 85.26, -59.03, 56.30, 378.7, 1.092, 1.288, .6183, 4.730),
@@ -240,9 +240,11 @@ def stdp_gains():
     return -CAL.dv_ltp_mV * scale, CAL.dv_ltd_mV * scale
 
 
-def replay_step(w, plus, minus):
+def replay_step(w, plus, minus, eta=None):
     ltp, ltd = stdp_gains()
-    return np.clip(w + 4 * ETA_OUT * (ltp * plus - ltd * minus) * w * (1 - w), .005, .995).astype(np.float32)
+    if eta is None:
+        eta = ETA_OUT
+    return np.clip(w + 4 * eta * (ltp * plus - ltd * minus) * w * (1 - w), .005, .995).astype(np.float32)
 
 def replay_eligibility(pre,period):
     """Causal and anti-causal traces sampled at teacher events per burst.
@@ -383,7 +385,7 @@ def train(X,y,idx,groups,masks,rng,pulse,stagger,epochs,batch,scale=True,quiet=F
     w[2]=supervised(pre_cache,y[idx],w[2],period,epochs[2],batch,quiet)
     return w
 
-def finetune_v03(X,y,tr,base,pulse,stagger,epochs,batch,scale=True):
+def finetune_v03(X,y,tr,base,pulse,stagger,epochs,batch,scale=True, validation=None, sweep_log=None):
     """Reproduce the validation-selected V03 checkpoint (no test access).
     Frozen L1; four train-only L3 homeostatic passes; local replay STDP L4.
     Analog preset/weight programming is assumed for the offline calibration.
@@ -404,22 +406,74 @@ def finetune_v03(X,y,tr,base,pulse,stagger,epochs,batch,scale=True):
     P,D=replay_eligibility(z,16*max(pulse,stagger))
     labels=y[tr]; Y=np.eye(10,dtype=np.float32)[labels]
     ww=np.clip(base[2]*.7+OUT_BASE*.3,.005,.995).astype(np.float32)
-    rng=np.random.default_rng(TEACH_SEED)
-    for ep in range(epochs):
-        for ii in np.array_split(rng.permutation(len(z)),max(1,len(z)//batch)):
-            cnt=lif(z[ii],ww,POST_WIDTH_TICKS,2).sum(1)
-            truth=cnt[np.arange(len(ii)),labels[ii]]
-            wrong=cnt.copy();wrong[np.arange(len(ii)),labels[ii]]=-1
-            err=truth<wrong.max(1)+2
-            neg=(wrong>0)&(((wrong>=np.maximum(truth[:,None]-1,1))&err[:,None]) | (wrong>3))
-            ng=neg/np.maximum(neg.sum(1,keepdims=True),1)
-            pp=P[ii].T@(Y[ii]*err[:,None])/len(ii)
-            mm=D[ii].T@ng/len(ii)
-            ww=replay_step(ww,pp,mm)
-        if ep%5==4 or ep==epochs-1: print("V03 train-only teacher epoch",ep+1,flush=True)
-    w[2]=ww
+    initial = ww
+    best = None
+    best_key = (-1, -1)
+    if validation is not None:
+        # Existing eligibility already includes exponential decay. Scale the
+        # replay gain to the measured effective step without a second decay.
+        zv = collect_hidden(X,validation,PATCHES,w,pulse,stagger,32,2)
+    gains = (.15, .25, .35) if validation is not None else (ETA_OUT,)
+    for gain in gains:
+        rng=np.random.default_rng(TEACH_SEED)
+        ww = initial.copy()
+        for ep in range(epochs):
+            for ii in np.array_split(rng.permutation(len(z)),max(1,len(z)//batch)):
+                cnt=lif(z[ii],ww,POST_WIDTH_TICKS,2).sum(1)
+                truth=cnt[np.arange(len(ii)),labels[ii]]
+                wrong=cnt.copy();wrong[np.arange(len(ii)),labels[ii]]=-1
+                err=truth<wrong.max(1)+2
+                neg=(wrong>0)&(((wrong>=np.maximum(truth[:,None]-1,1))&err[:,None]) | (wrong>3))
+                ng=neg/np.maximum(neg.sum(1,keepdims=True),1)
+                pp=P[ii].T@(Y[ii]*err[:,None])/len(ii)
+                mm=D[ii].T@ng/len(ii)
+                ww=replay_step(ww,pp,mm,gain)
+            if validation is None:
+                if ep%5==4 or ep==epochs-1:
+                    print("V03 train-only teacher epoch",ep+1,flush=True)
+                continue
+
+            INHIBIT,L4_VREF,SHUNT_TICKS,L4_LEAK=final_cfg
+            accuracy, tie, valid = validation_scores(zv,y[validation],ww,batch)
+            row = dict(eta_out=gain, epoch=ep+1, accuracy=accuracy,
+                       tie=tie, valid=valid, near_rail=near_rail_count(ww))
+            sweep_log["epochs"].append(row)
+            key = accuracy, -tie
+            if key > best_key:
+                best_key, best = key, ww.copy()
+                sweep_log["selected"] = row
+            INHIBIT=(*final_cfg[0][:2],.18)
+            L4_VREF=VREF; SHUNT_TICKS=3; L4_LEAK=ILEAK
+        if validation is not None:
+            print("Validation sweep completed for ETA_OUT", gain, flush=True)
+
     INHIBIT,L4_VREF,SHUNT_TICKS,L4_LEAK=final_cfg
+    w[2]=ww if best is None else best
+    if best is not None:
+        sweep_log["threshold_sensitivity"] = {}
+        try:
+            for offset in (-.02, 0., .02):
+                L4_VREF = final_cfg[1] + offset
+                sweep_log["threshold_sensitivity"][f"{L4_VREF:.3f} V"] = validation_scores(
+                    zv,y[validation],best,batch)
+        finally:
+            L4_VREF = final_cfg[1]
     return w
+
+def near_rail_count(weights):
+    return int(np.count_nonzero((weights <= .05) | (weights >= .95)))
+
+
+def validation_scores(pre, labels, weights, batch):
+    counts = np.concatenate([
+        np.minimum(lif(pre[i:i+batch],weights,POST3_WIDTH,2).sum(1),255)
+        for i in range(0,len(pre),batch)
+    ])
+    valid = counts.max(1) > 0
+    pred = np.where(valid,counts.argmax(1),-1)
+    tie = valid & ((counts == counts.max(1,keepdims=True)).sum(1) > 1)
+    return float((pred == labels).mean()), float(tie.mean()), float(valid.mean())
+
 
 def evaluate(X,y,idx,groups,w,pulse,stagger,batch):
     cc=[]; layer_activity=[]
@@ -593,7 +647,10 @@ def main():
     p.add_argument("--cw",type=float,choices=[100.,150.,300.,384.],default=384.,help="CW fF, 384 for silicon baseline")
     p.add_argument("--validation-only",action="store_true")
     p.add_argument("--load-weights",type=Path,default=None,help="reuse frozen validation-selected weights")
+    p.add_argument("--anti-saturation",action="store_true",help="select replay gain and epoch on validation")
     args=p.parse_args()
+    if args.anti_saturation and (args.load_weights is not None or args.epochs[2] > 30):
+        p.error("--anti-saturation requires training for at most 30 epochs")
     CAL=SPECTRE[args.corner]
     IMAX=tuple(args.imax) if args.imax else (CAL.strong_nA,)*3
     MINI_IMAX=tuple(args.mini_imax) if args.mini_imax else (CAL.strong_nA,)*3
@@ -619,7 +676,15 @@ def main():
     if args.load_weights is None:
         if not args.warm_start.exists(): p.error("V02 checkpoint required: use --warm-start or --load-weights")
         with np.load(args.warm_start) as f: base=[f[f"w{i}"] for i in range(3)]
-        weights=finetune_v03(X,y,tr,base,args.pulse,args.stagger,args.epochs[2],args.batch,not args.pure_stdp)
+        sweep = {"epochs": []} if args.anti_saturation else None
+        weights=finetune_v03(X,y,tr,base,args.pulse,args.stagger,args.epochs[2],
+                             args.batch,not args.pure_stdp,
+                             validation=va if args.anti_saturation else None,
+                             sweep_log=sweep)
+        if sweep is not None:
+            (path/"validation_sweep.json").write_text(json.dumps(sweep,indent=2)+"\n")
+            ETA_OUT = sweep["selected"]["eta_out"]
+            args.epochs[2] = sweep["selected"]["epoch"]
     else:
         with np.load(args.load_weights) as f: weights=[f[f"w{i}"] for i in range(3)]
     assert all(wi.shape==mi.shape and np.all(wi[~mi]==0) and np.all((wi[mi]>=0)&(wi[mi]<=1)) for wi,mi in zip(weights,masks))
