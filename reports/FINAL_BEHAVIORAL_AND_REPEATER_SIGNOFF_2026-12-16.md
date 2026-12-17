@@ -78,14 +78,44 @@ Baseline `Interactive.0` báo độ lớn drift FF **417,3 µV**. Mô hình gi�
 | 0 µV | 52,78% | 29,44% | 100% |
 | +417,3 µV | 48,89% | 33,06% | 100% |
 
+### Chống bão hòa STDP · chạy lại 17/12/2026
+
+Giữ nguyên baseline Spectre, transistor và cấu hình suy luận L4/WTA (`L4_VREF = 0,700 V`, shunt `0,60 V / 5 tick`). Sửa giá trị hiệu chuẩn hành vi `DV_LTD` góc SS từ `39,63` thành `40,77 mV` theo `Interactive.0`.
+
+Replay đã áp dụng trace `exp(-|Δt|/τ)` với `τ = 2 µs` và cửa sổ 5 µs của mô hình. Lượt này dùng phương án giảm hệ số học, giữ nguyên trace. Với `ETA_OUT = 0,15 / 0,25 / 0,35`, bước danh định cho một cặp đơn vị tại giữa dải trọng số TT trước hệ số trace lần lượt là `11,73 / 19,55 / 27,36 mV` (LTP) và `10,85 / 18,08 / 25,31 mV` (LTD). Các mức này quét quanh thang bước hiệu dụng Stage C. Bước từng cặp và bước tổng hợp của minibatch còn phụ thuộc trace, cổng học và soft bound. `τ = 2 µs` là tham số behavioral hiện có. [Stage C mini](STAGE_C_MINI_4LAYER_NGSPICE_2026-12-16.md)
+
+Mỗi góc dùng cùng checkpoint V0.2, thứ tự minibatch và split 1.257/180/360 theo seed `926031`. Chọn checkpoint trên 180 mẫu validation bằng `arg max (Acc_val, -TIE_val)` qua 30 epoch cho mỗi mức ETA. Nếu cả hai bằng nhau, giữ ứng viên gặp trước theo ETA tăng dần rồi epoch tăng dần. Giữ checkpoint đã chọn khi đánh giá 360 mẫu test. Baseline dùng `ETA_OUT = 0,8` và epoch 30. Bốn góc TT/FF/SF/FS lấy baseline từ lượt 16/12 ở bảng trên. SS chạy lại baseline với `DV_LTD = 40,77 mV` để so sánh cùng hiệu chuẩn, thay cho số SS lịch sử. Đã đối chiếu các chỉ số train/validation/test giữa hai lượt.
+
+| PVT | ETA / epoch chọn | Val Accuracy sau | Test Accuracy trước → sau | Test TIE trước → sau | Test VALID trước → sau | Ảnh đúng duy nhất trước → sau (/360) | Trọng số L4 gần rail trước → sau (/160) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TT | 0,25 / 7 | 59,44% | 53,61% → 56,67% | 29,17% → 22,50% | 100,00% → 100,00% | 161 → 179 | 137 → 57 |
+| SS | 0,35 / 19 | 64,44% | 60,83% → 61,67% | 23,61% → 23,61% | 100,00% → 100,00% | 190 → 192 | 115 → 90 |
+| FF | 0,25 / 4 | 59,44% | 52,78% → 58,33% | 29,44% → 20,56% | 100,00% → 100,00% | 155 → 190 | 138 → 51 |
+| SF | 0,15 / 1 | 60,00% | 50,83% → 60,28% | 30,83% → 26,94% | 100,00% → 100,00% | 146 → 184 | 148 → 0 |
+| FS | 0,25 / 6 | 68,33% | 56,94% → 65,00% | 23,06% → 20,00% | 100,00% → 100,00% | 192 → 209 | 117 → 45 |
+
+Gần rail được đếm trên trọng số L3→L4 chuẩn hóa ở `w ≤ 0,05` hoặc `w ≥ 0,95`. Trọng số hai tầng trước khớp giữa hai lượt. Accuracy tăng tại cả năm góc, TIE giảm ở TT/FF/SF/FS và bằng baseline chạy lại tại SS. TIE sau tinh chỉnh còn 20,00–26,94%. [Log validation từng epoch](../behavioral/results/validation_anti_saturation_2026-12-17.csv)
+
+Thử độ nhạy ngưỡng behavioral L4 ở ±20 mV trên validation tại checkpoint đã chọn, với dòng nền từng góc giữ theo bảng hiệu chuẩn. Các ô ghi Accuracy / TIE. FF có Accuracy validation cao hơn ở 0,720 V nhưng TIE cũng cao hơn. Tất cả lượt test dùng ngưỡng đã khóa 0,700 V.
+
+| PVT | 0,680 V | 0,700 V | 0,720 V |
+|---|---:|---:|---:|
+| TT | 51,67% / 26,11% | 59,44% / 25,00% | 52,78% / 25,00% |
+| SS | 56,67% / 17,22% | 64,44% / 14,44% | 60,56% / 21,67% |
+| FF | 57,78% / 17,78% | 59,44% / 23,33% | 61,11% / 25,56% |
+| SF | 59,44% / 26,67% | 60,00% / 26,11% | 53,89% / 30,00% |
+| FS | 63,33% / 13,33% | 68,33% / 15,00% | 64,44% / 19,44% |
+
 ## 3. Lệnh chạy lại
 
 ```bash
 for corner in TT SS FF SF FS; do
   OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python behavioral/ctw_snn_behavior_144.py \
-    --corner "$corner" --out "/tmp/ctw_behavior_$corner"
+    --corner "$corner" --anti-saturation --out "/tmp/ctw_behavior_$corner"
 done
 ```
+
+Bỏ `--anti-saturation` để chạy baseline với hiệu chuẩn SS đã sửa. Lượt tinh chỉnh lưu `validation_sweep.json` với log epoch, checkpoint được chọn và khảo sát ngưỡng.
 
 Sau khi cấu hình bộ nạp model cục bộ, chạy phép đo FF như sau.
 
