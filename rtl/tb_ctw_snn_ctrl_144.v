@@ -5,7 +5,7 @@
 module tb_ctw_snn_ctrl_144;
     reg CLK=0, RST_N=0, SCLK=0, SDI=0, CS_N=1;
     reg [9:0] POST_L4_SPIKE=0;
-    wire SDO, LEARN_EN, BUSY, DONE, VALID, TIE, OVERFLOW;
+    wire SDO, LEARN_EN, BUSY, DONE, VALID, TIE, OVERFLOW, ACCUM_MODE;
     wire [143:0] PRE_SPIKE;
     wire [9:0] TEACHER_MASK;
     wire [1:0] PRESET_GRP;
@@ -21,12 +21,14 @@ module tb_ctw_snn_ctrl_144;
         .TEACHER_MASK(TEACHER_MASK),.LEARN_EN(LEARN_EN),.PRESET_GRP(PRESET_GRP),
         .W_RST(W_RST),.W_INIT(W_INIT),.PULSE_W(PULSE_W),.STAGGER_CYC(STAGGER_CYC),
         .WIN_CYCLES(WIN_CYCLES),.N_BURSTS(N_BURSTS),.BUSY(BUSY),.DONE(DONE),.WIN(WIN),
-        .VALID(VALID),.TIE(TIE),.OVERFLOW(OVERFLOW),.CNT_FLAT(CNT_FLAT)
+        .VALID(VALID),.TIE(TIE),.OVERFLOW(OVERFLOW),.CNT_FLAT(CNT_FLAT),
+        .ACCUM_MODE(ACCUM_MODE)
     );
     always #10 CLK=~CLK;
 
     localparam [7:0] CMD_LOAD_MASK=8'h01, CMD_CFG=8'h02,
-                     CMD_START_FRAME=8'h03, CMD_READ_RESULT=8'h04, CMD_SET_BURSTS=8'h05;
+                     CMD_START_FRAME=8'h03, CMD_READ_RESULT=8'h04, CMD_SET_BURSTS=8'h05,
+                     CMD_CLR_CNT=8'h06;
     integer errors=0, passed=0, baseline, max_parallel=0;
     integer reset_strobes=0, init_strobes=0;
     reg [2:0] last_reset=0,last_init=0;
@@ -88,6 +90,11 @@ module tb_ctw_snn_ctrl_144;
         begin
             spi_begin; spi_byte(CMD_START_FRAME,ignored); spi_end;
             check(BUSY===1'b1 && DONE===1'b0,"START must assert BUSY and clear DONE");
+        end
+    endtask
+    task clear_counters;
+        begin
+            spi_begin; spi_byte(CMD_CLR_CNT,ignored); spi_end;
         end
     endtask
     task read_result;
@@ -204,7 +211,7 @@ module tb_ctw_snn_ctrl_144;
     initial begin
         #97; RST_N=1; #123;
         check(PULSE_W==1 && STAGGER_CYC==1 && WIN_CYCLES==1024 && N_BURSTS==16,"Reset defaults");
-        check(!BUSY && !DONE,"Reset status");
+        check(!BUSY && !DONE && ACCUM_MODE===1'b0,"Reset status and ACCUM_MODE");
 
         // (1) ALL-144, default 1-clock slots, then 3-clock pulses with
         // requested stagger=1 (must stretch slot to 3), plus sparse mask.
@@ -320,11 +327,63 @@ module tb_ctw_snn_ctrl_144;
         check(dut.effective_window==17'd126483,"17-bit minimum window overflow");
         set_bursts(16);
         report(6,"16 bursts / 256 slots, accumulated counts, config bounds");
-        $display("SUMMARY: %0d/6 PASS, %0d errors",passed,errors);
-        if(errors==0 && passed==6) $display("ALL TESTS PASS");
+        // (7) Retain saturation and counts across two successive sub-frames.
+        baseline=errors; clear_expected;
+        cfg(0,8'h20,3,3,4096);
+        check(ACCUM_MODE===1'b1,"CFG enables ACCUM_MODE");
+        cfg(0,8'h40,1,1,128);
+        check(ACCUM_MODE===1'b1 && WIN_CYCLES==4096,"Reserved CFG bit rejected");
+        clear_counters;
+        start_frame;
+        repeat(255) pulse(10'h004);
+        pulse(10'h040);
+        expected[2]=255; expected[6]=1;
+        check_result(8'ha2);
+        load_mask(sparse_mask);
+        start_frame;
+        check(CNT_FLAT[2*8+:8]===8'd255 && OVERFLOW,
+              "Accumulating START retains saturated count and overflow");
+        clear_counters;
+        check(BUSY && CNT_FLAT[2*8+:8]===8'd255 && OVERFLOW,
+              "CLR_CNT while BUSY must be ignored");
+        repeat(2) pulse(10'h040);
+        check(CNT_FLAT[6*8+:8]===8'd3,"Counts add across sub-frames");
+        repeat(252) pulse(10'h040);
+        expected[6]=255;
+        check_result(8'he2);
+        spi_begin; spi_byte(CMD_CLR_CNT,ignored); spi_byte(8'h00,ignored); spi_end;
+        check(DONE && TIE && OVERFLOW && CNT_FLAT[6*8+:8]===8'd255,
+              "CLR_CNT rejects payload");
+        clear_counters;
+        check(ACCUM_MODE && !BUSY && CNT_FLAT===80'b0 &&
+              {DONE,VALID,TIE,WIN,OVERFLOW}===8'b0,
+              "Idle CLR_CNT clears counters and every result flag");
+        read_result;
+        check(status_rx===8'b0,"CLR_CNT invalidates SPI status");
+        for(i=0;i<10;i=i+1) check(counts_rx[i]===8'b0,"CLR_CNT clears SPI counts");
+        report(7,"ACCUM_MODE, overflow retention and idle-only CLR_CNT");
+
+        // (8) Turning accumulation off makes START reset the counts again.
+        baseline=errors; clear_expected;
+        start_frame;
+        repeat(255) pulse(10'h008);
+        expected[3]=255;
+        check_result(8'ha3);
+        cfg(0,8'h00,3,3,1024);
+        check(ACCUM_MODE===1'b0,"CFG disables ACCUM_MODE");
+        start_frame;
+        check(CNT_FLAT===80'b0 && OVERFLOW===1'b0,
+              "Legacy START clears counts and overflow");
+        clear_expected;
+        pulse(10'h002); expected[1]=1;
+        check_result(8'h81);
+        report(8,"ACCUM_MODE=0 preserves V0.3 clear-on-START");
+
+        $display("SUMMARY: %0d/8 PASS, %0d errors",passed,errors);
+        if(errors==0 && passed==8) $display("ALL TESTS PASS");
         else $display("REGRESSION FAIL");
 `ifdef __ICARUS__
-        if(errors!=0 || passed!=6) $finish_and_return(1);
+        if(errors!=0 || passed!=8) $finish_and_return(1);
         else $finish_and_return(0);
 `else
         $finish;

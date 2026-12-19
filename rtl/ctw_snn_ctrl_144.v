@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// CTW SNN controller V0.3, Verilog-2001, one synchronous core clock domain.
+// CTW SNN controller V0.4, Verilog-2001, one synchronous core clock domain.
 // 144 -> 32 -> 16 -> 10. All PRE/POST and configuration nets are internal
 // to the chip. Connect SDO to a pad whose output enable is !CS_N if shared.
 //
@@ -11,7 +11,7 @@
 // 01 LOAD_MASK  18 bytes, mask[143:136] first, mask[7:0] last;
 //               pixel bit index = 12*y+x, x,y=0..11.
 // 02 CFG        7 bytes: teacher[9:8] (bits 1:0), teacher[7:0],
-//               control[7:0] = {3'b000, init, reset, grp[1:0], learn},
+//               control[7:0] = {2'b00, accum_mode, init, reset, grp[1:0], learn},
 //               pulse_w, stagger_cyc, win_cycles[15:8], win_cycles[7:0].
 //               Group 0=none, 1=L1->L2, 2=L2->L3, 3=L3->L4.
 //               init/reset mutually exclusive; group must be nonzero.
@@ -24,10 +24,12 @@
 //               Read snapshot is frozen at opcode completion; while BUSY
 //               or before first DONE, reads return eleven zero bytes.
 // 05 SET_BURSTS 1 byte: 1..31 (bits 7:5 zero), default 16.
-// LOAD/CFG/SET_BURSTS/START commit only after CS rises with exact byte length.
+// 06 CLR_CNT    no payload. Clears counters and result flags when idle.
+// START preserves counters and OVERFLOW when ACCUM_MODE is set.
+// LOAD/CFG/SET_BURSTS/START/CLR_CNT commit on CS rising with exact length.
 // Invalid/partial commands, or writes ending while BUSY, are ignored.
-// DONE is sticky (clear on accepted START); BUSY includes frame finalize
-// and preset. Preset does not assert or clear DONE.
+// DONE is sticky until an accepted START or CLR_CNT. BUSY covers frame
+// finalize and preset. Preset does not assert or clear DONE.
 // Zero PULSE_W/STAGGER_CYC -> 1. Effective slot period=max(width,stagger).
 // WIN_CYCLES is from frame start; clamp to >=(16*N_BURSTS-1)*slot+width+3 clocks.
 // Effective internal window is 17-bit to allow maximum 31*16*255 cycles.
@@ -59,13 +61,15 @@ module ctw_snn_ctrl_144 (
     output reg VALID,
     output reg TIE,
     output reg OVERFLOW,
-    output wire [79:0] CNT_FLAT
+    output wire [79:0] CNT_FLAT,
+    output reg ACCUM_MODE
 );
     localparam [7:0] CMD_LOAD_MASK   = 8'h01;
     localparam [7:0] CMD_CFG         = 8'h02;
     localparam [7:0] CMD_START_FRAME = 8'h03;
     localparam [7:0] CMD_READ_RESULT = 8'h04;
     localparam [7:0] CMD_SET_BURSTS = 8'h05;
+    localparam [7:0] CMD_CLR_CNT    = 8'h06;
 
     // Asynchronous assertion, synchronous release of internal reset.
     (* ASYNC_REG = "TRUE" *) reg [1:0] reset_pipe;
@@ -151,7 +155,7 @@ module ctw_snn_ctrl_144 (
     wire [7:0] cfg_hi = payload[55:48];
     wire [7:0] cfg_ctrl = payload[39:32];
     wire [1:0] cfg_group = cfg_ctrl[2:1];
-    wire cfg_valid = (cfg_hi[7:2] == 0) && (cfg_ctrl[7:5] == 0) &&
+    wire cfg_valid = (cfg_hi[7:2] == 0) && (cfg_ctrl[7:6] == 0) &&
         !(cfg_ctrl[4] && cfg_ctrl[3]) &&
         (!(cfg_ctrl[4] || cfg_ctrl[3]) || cfg_group != 0);
     wire [7:0] width_eff = PULSE_W == 0 ? 8'd1 : PULSE_W;
@@ -168,10 +172,12 @@ module ctw_snn_ctrl_144 (
     assign BUSY = frame_busy | (preset_left != 0);
     wire start_req = spi_end && !BUSY && bit_count == 0 &&
                      opcode == CMD_START_FRAME && byte_count == 1;
+    wire clr_cnt_req = spi_end && !BUSY && bit_count == 0 &&
+                       opcode == CMD_CLR_CNT && byte_count == 1;
 
     always @(posedge CLK or negedge rst_n) begin
         if (!rst_n) begin
-            mask_in <= 0; TEACHER_MASK <= 0; LEARN_EN <= 0;
+            mask_in <= 0; TEACHER_MASK <= 0; LEARN_EN <= 0; ACCUM_MODE <= 0;
             PRESET_GRP <= 0; PULSE_W <= 8'd1; STAGGER_CYC <= 8'd1;
             WIN_CYCLES <= 16'd1024; N_BURSTS <= 5'd16; W_RST <= 0; W_INIT <= 0; preset_left <= 0;
         end else begin
@@ -188,6 +194,7 @@ module ctw_snn_ctrl_144 (
                 else if (opcode == CMD_CFG && byte_count == 6'd8 && cfg_valid) begin
                     TEACHER_MASK <= {payload[49:48],payload[47:40]};
                     LEARN_EN <= cfg_ctrl[0];
+                    ACCUM_MODE <= cfg_ctrl[5];
                     PRESET_GRP <= cfg_group;
                     PULSE_W <= payload[31:24] == 0 ? 8'd1 : payload[31:24];
                     STAGGER_CYC <= payload[23:16] == 0 ? 8'd1 : payload[23:16];
@@ -247,12 +254,18 @@ module ctw_snn_ctrl_144 (
             group_active <= 0; group_position <= 0; pulse_left <= 0; slot_left <= 0;
             window_left <= 0; bursts_left <= 0; finalize_pending <= 0;
             for (i=0;i<10;i=i+1) cnt[i] <= 0;
+        end else if (clr_cnt_req) begin
+            DONE <= 0; VALID <= 0; TIE <= 0; WIN <= 0; OVERFLOW <= 0;
+            for (i=0;i<10;i=i+1) cnt[i] <= 0;
         end else if (start_req) begin
-            frame_busy <= 1; DONE <= 0; VALID <= 0; TIE <= 0; WIN <= 0; OVERFLOW <= 0;
+            frame_busy <= 1; DONE <= 0; VALID <= 0; TIE <= 0; WIN <= 0;
             finalize_pending <= 0; window_left <= effective_window; bursts_left <= N_BURSTS;
             group_position <= 16'h0001; group_active <= 16'h0001;
             pulse_left <= width_eff; slot_left <= slot_eff;
-            for (i=0;i<10;i=i+1) cnt[i] <= 0;
+            if (!ACCUM_MODE) begin
+                OVERFLOW <= 0;
+                for (i=0;i<10;i=i+1) cnt[i] <= 0;
+            end
         end else if (frame_busy) begin
             if (finalize_pending) begin
                 // Counters already include events at the final count edge.
